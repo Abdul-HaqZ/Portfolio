@@ -40,6 +40,12 @@ function CardActions({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2.5">
+      {project.live && (
+        <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn-accent">
+          {dict.ui.liveDemo}
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
       {project.detailPage && (
         <Link href={`/${locale}/projects/${project.slug}`} className="btn-primary">
           {dict.ui.caseStudy}

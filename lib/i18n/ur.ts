@@ -19,6 +19,7 @@ export const ur: Dictionary = {
     language: "زبان",
     caseStudy: "کیس اسٹڈی",
     viewCode: "GitHub",
+    liveDemo: "لائیو ڈیمو",
     inDevelopmentBadge: "زیرِ تیاری",
     stackLabel: "ٹیکنالوجی اسٹیک",
     footerRights: "بانی، EvolveMyCo",
@@ -107,6 +108,7 @@ export const ur: Dictionary = {
       ],
       stack: ["Next.js", "TypeScript", "FastAPI", "Python", "SQLAlchemy", "Docker"],
       github: "https://github.com/Abdul-HaqZ/belegpilot",
+      live: "https://belegpilot-eight.vercel.app",
       screenshot: {
         src: "/screenshots/belegpilot-frontend.png",
         alt: "BelegPilot جائزہ انٹرفیس، نکالی گئی انوائس فیلڈز اور اعتماد اسکور کے ساتھ",
@@ -143,6 +145,7 @@ export const ur: Dictionary = {
       ],
       stack: ["Next.js", "TypeScript", "FastAPI", "Python", "MCP", "Docker"],
       github: "https://github.com/Abdul-HaqZ/anfragepilot",
+      live: "https://anfragepilot-eight.vercel.app",
       screenshot: {
         src: "/screenshots/anfragepilot-frontend.png",
         alt: "AnfragePilot منظوری کی قطار، Sie صورت کے جوابی مسودے اور حفاظتی جانچ کے ساتھ",

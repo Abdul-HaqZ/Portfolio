@@ -125,6 +125,17 @@ export default async function ProjectPage({
       </section>
 
       <div className="mt-12 flex flex-wrap gap-3">
+        {project.live && (
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-accent px-6 py-3"
+          >
+            {dict.ui.liveDemo}
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
         {project.github && (
           <a
             href={project.github}

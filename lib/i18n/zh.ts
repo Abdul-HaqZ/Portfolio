@@ -19,6 +19,7 @@ export const zh: Dictionary = {
     language: "语言",
     caseStudy: "案例研究",
     viewCode: "GitHub",
+    liveDemo: "在线演示",
     inDevelopmentBadge: "开发中",
     stackLabel: "技术栈",
     footerRights: "创始人，EvolveMyCo",
@@ -100,6 +101,7 @@ export const zh: Dictionary = {
       ],
       stack: ["Next.js", "TypeScript", "FastAPI", "Python", "SQLAlchemy", "Docker"],
       github: "https://github.com/Abdul-HaqZ/belegpilot",
+      live: "https://belegpilot-eight.vercel.app",
       screenshot: {
         src: "/screenshots/belegpilot-frontend.png",
         alt: "BelegPilot 审核界面，显示提取的发票字段与置信度分数",
@@ -131,6 +133,7 @@ export const zh: Dictionary = {
       ],
       stack: ["Next.js", "TypeScript", "FastAPI", "Python", "MCP", "Docker"],
       github: "https://github.com/Abdul-HaqZ/anfragepilot",
+      live: "https://anfragepilot-eight.vercel.app",
       screenshot: {
         src: "/screenshots/anfragepilot-frontend.png",
         alt: "AnfragePilot 审批队列，含 Sie 形式回复草稿与防护检查",

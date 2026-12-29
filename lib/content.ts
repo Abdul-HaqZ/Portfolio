@@ -39,6 +39,7 @@ export interface Project {
   honestLimits: string[];
   stack: string[];
   github?: string;
+  live?: string;
   screenshot?: { src: string; alt: string };
   detailPage?: boolean;
 }
@@ -69,6 +70,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "FastAPI", "Python", "SQLAlchemy", "Docker"],
     github: "https://github.com/Abdul-HaqZ/belegpilot",
+    live: "https://belegpilot-eight.vercel.app",
     screenshot: {
       src: "/screenshots/belegpilot-frontend.png",
       alt: "BelegPilot review interface with extracted invoice fields and confidence scores",
@@ -100,6 +102,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "FastAPI", "Python", "MCP", "Docker"],
     github: "https://github.com/Abdul-HaqZ/anfragepilot",
+    live: "https://anfragepilot-eight.vercel.app",
     screenshot: {
       src: "/screenshots/anfragepilot-frontend.png",
       alt: "AnfragePilot approval queue with a Sie-form reply draft and guardrail checks",

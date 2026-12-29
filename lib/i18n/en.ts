@@ -23,6 +23,7 @@ export const en = {
     language: "Language",
     caseStudy: "Case study",
     viewCode: "GitHub",
+    liveDemo: "Live demo",
     inDevelopmentBadge: "In development",
     stackLabel: "Technology stack",
     footerRights: "Founder, EvolveMyCo",

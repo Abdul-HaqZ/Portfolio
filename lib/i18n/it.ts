@@ -19,6 +19,7 @@ export const it: Dictionary = {
     language: "Lingua",
     caseStudy: "Caso di studio",
     viewCode: "GitHub",
+    liveDemo: "Demo live",
     inDevelopmentBadge: "In sviluppo",
     stackLabel: "Stack tecnologico",
     footerRights: "Fondatore, EvolveMyCo",
@@ -100,6 +101,7 @@ export const it: Dictionary = {
       ],
       stack: ["Next.js", "TypeScript", "FastAPI", "Python", "SQLAlchemy", "Docker"],
       github: "https://github.com/Abdul-HaqZ/belegpilot",
+      live: "https://belegpilot-eight.vercel.app",
       screenshot: {
         src: "/screenshots/belegpilot-frontend.png",
         alt: "Interfaccia di revisione di BelegPilot con campi di fattura estratti e punteggi di confidenza",
@@ -131,6 +133,7 @@ export const it: Dictionary = {
       ],
       stack: ["Next.js", "TypeScript", "FastAPI", "Python", "MCP", "Docker"],
       github: "https://github.com/Abdul-HaqZ/anfragepilot",
+      live: "https://anfragepilot-eight.vercel.app",
       screenshot: {
         src: "/screenshots/anfragepilot-frontend.png",
         alt: "Coda di approvazione di AnfragePilot con una bozza di risposta in forma Sie e controlli di protezione",

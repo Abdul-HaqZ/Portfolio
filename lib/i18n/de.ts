@@ -19,6 +19,7 @@ export const de: Dictionary = {
     language: "Sprache",
     caseStudy: "Fallstudie",
     viewCode: "GitHub",
+    liveDemo: "Live-Demo",
     inDevelopmentBadge: "In Entwicklung",
     stackLabel: "Technologie-Stack",
     footerRights: "Gründer, EvolveMyCo",
@@ -102,6 +103,7 @@ export const de: Dictionary = {
       ],
       stack: ["Next.js", "TypeScript", "FastAPI", "Python", "SQLAlchemy", "Docker"],
       github: "https://github.com/Abdul-HaqZ/belegpilot",
+      live: "https://belegpilot-eight.vercel.app",
       screenshot: {
         src: "/screenshots/belegpilot-frontend.png",
         alt: "BelegPilot-Prüfoberfläche mit extrahierten Rechnungsfeldern und Konfidenzwerten",
@@ -138,6 +140,7 @@ export const de: Dictionary = {
       ],
       stack: ["Next.js", "TypeScript", "FastAPI", "Python", "MCP", "Docker"],
       github: "https://github.com/Abdul-HaqZ/anfragepilot",
+      live: "https://anfragepilot-eight.vercel.app",
       screenshot: {
         src: "/screenshots/anfragepilot-frontend.png",
         alt: "AnfragePilot-Freigabewarteschlange mit Antwortentwurf in Sie-Form und Schutzprüfungen",
