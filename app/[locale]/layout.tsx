@@ -1,0 +1,119 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { site } from "@/lib/content";
+import { getDictionary, isLocale, locales, rtlLocales } from "@/lib/i18n";
+import "../globals.css";
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  const url = `${site.url.replace(/\/$/, "")}/${locale}`;
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: dict.meta.title, template: `%s — ${site.name}` },
+    description: dict.meta.description,
+    keywords: [
+      "Applied AI",
+      "AI Application Developer",
+      "Germany",
+      "visa support",
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "LLM evaluation",
+      "MCP",
+      "RAG",
+      "EvolveMyCo",
+    ],
+    authors: [{ name: site.name, url: site.github }],
+    alternates: {
+      canonical: url,
+      languages: Object.fromEntries(
+        locales.map((l) => [l, `${site.url.replace(/\/$/, "")}/${l}`]),
+      ),
+    },
+    openGraph: {
+      type: "website",
+      url,
+      title: dict.meta.title,
+      description: dict.meta.description,
+      siteName: site.name,
+      locale,
+      images: [
+        {
+          url: "/screenshots/belegpilot-frontend.png",
+          width: 1440,
+          height: 1100,
+          alt: "BelegPilot — German invoice extraction with human review, by Abdul Haq Zulfiqar",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      images: ["/screenshots/belegpilot-frontend.png"],
+    },
+    robots: { index: true, follow: true },
+  };
+}
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "Junior Application Developer — Applied AI",
+  email: `mailto:${site.email}`,
+  url: site.url,
+  sameAs: [site.github, site.linkedin],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "FAST-NUCES, Islamabad" },
+  // Truthful language list: Urdu native, English professional, German A1–early A2.
+  // Site translations into Arabic/Italian/Mandarin do not imply fluency.
+  knowsLanguage: ["Urdu", "English", "German"],
+  address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+};
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const dict = getDictionary(locale);
+  const dir = rtlLocales.includes(locale) ? "rtl" : "ltr";
+
+  return (
+    <html lang={locale} dir={dir}>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-pine-700 focus:px-4 focus:py-2 focus:text-paper-50"
+        >
+          {dict.ui.skipToContent}
+        </a>
+        <Header locale={locale} dict={dict} />
+        <main id="main">{children}</main>
+        <Footer dict={dict} />
+      </body>
+    </html>
+  );
+}
