@@ -13,6 +13,7 @@ export default function Reveal({
   delay = 0,
   style,
   as: Tag = "div",
+  variant = "story",
 }: {
   children: ReactNode;
   className?: string;
@@ -20,6 +21,8 @@ export default function Reveal({
   delay?: number;
   style?: CSSProperties;
   as?: "div" | "li";
+  /** "drop" = 3D card-drop entrance (rotateX perspective). */
+  variant?: "story" | "drop";
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -32,7 +35,8 @@ export default function Reveal({
     ) {
       return;
     }
-    el.classList.add("reveal", "reveal-story");
+    if (variant === "drop") el.classList.add("reveal-drop");
+    else el.classList.add("reveal", "reveal-story");
     if (delay) el.style.transitionDelay = `${delay}ms`;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -47,7 +51,7 @@ export default function Reveal({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [delay]);
+  }, [delay, variant]);
 
   return (
     // @ts-expect-error polymorphic tag with shared ref

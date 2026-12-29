@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import HeroMouse from "@/components/HeroMouse";
+import HeroCards from "@/components/HeroCards";
 import Reveal from "@/components/Reveal";
 import WorkGrid from "@/components/WorkGrid";
 import { site } from "@/lib/content";
@@ -68,6 +69,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           className="absolute -top-24 end-0 h-80 w-80 rounded-full bg-navy-600/25 blur-3xl"
         />
         <div className="relative mx-auto max-w-site px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+          <div className="min-w-0">
           <p className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-10 bg-accent-400" />
             <span className="eyebrow">{dict.hero.role}</span>
@@ -78,7 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <span className="-mb-[0.14em] inline-block bg-gradient-to-r from-slate-100 via-slate-300 to-slate-500 bg-clip-text pb-[0.14em] pe-[0.05em] text-transparent">
               Zulfiqar
             </span>
-            <span className="-ms-[0.06em] text-accent-400">.</span>
+            <span className="-ms-[0.06em] font-sans text-accent-400">.</span>
           </h1>
           <p className="mt-7 max-w-2xl text-xl leading-relaxed text-slate-300 sm:text-2xl">
             {dict.hero.introLead}{" "}
@@ -109,6 +112,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             >
               LinkedIn <span aria-hidden="true">↗</span>
             </a>
+          </div>
+
+          </div>
+          <HeroCards
+            projects={dict.projects.filter((pr) =>
+              ["belegpilot", "anfragepilot", "modern-rice-mills", "rana-japan-international", "medmappk"].includes(pr.slug),
+            )}
+            labels={{
+              swipe: dict.ui.swipeCards,
+              next: dict.ui.nextCard,
+              prev: dict.ui.prevCard,
+              openWork: dict.ui.openWork,
+              liveDemo: dict.ui.liveDemo,
+            }}
+          />
           </div>
 
           {/* Metrics strip */}
@@ -143,7 +161,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <SectionHeading index="01" eyebrow={s.expertiseEyebrow} title={s.expertiseTitle} />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {dict.expertise.cards.map((card, i) => (
-            <Reveal key={card.title} delay={i * 110} className="h-full">
+            <Reveal key={card.title} delay={i * 110} variant="drop" className="h-full">
               <article className="card group relative h-full overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-400/30 hover:shadow-lift sm:p-8">
                 <div
                   aria-hidden="true"
@@ -219,7 +237,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {dict.building.map((b, i) => (
-            <Reveal key={b.name} delay={i * 90} className="h-full">
+            <Reveal key={b.name} delay={i * 90} variant="drop" className="h-full">
               <article className="card h-full p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/30 hover:shadow-lift">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-white">
@@ -290,7 +308,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             intro={s.skillsIntro || undefined}
           />
           <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
-            <Reveal>
+            <Reveal variant="drop">
               <div className="card divide-y divide-white/[0.07]">
                 {dict.skills.map((g) => (
                   <div
@@ -309,7 +327,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 ))}
               </div>
             </Reveal>
-            <Reveal delay={110}>
+            <Reveal delay={110} variant="drop">
               <div className="card relative overflow-hidden p-7">
                 <div
                   aria-hidden="true"
@@ -350,6 +368,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {dict.experience.map((e, i) => (
               <Reveal
                 as="li"
+                variant="drop"
                 delay={i * 90}
                 key={e.title}
                 className="group relative grid gap-1.5 border-b border-white/[0.06] py-6 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[10rem_1fr] sm:gap-8"
@@ -384,7 +403,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* ---------- Contact ---------- */}
       <section id="contact" className="mx-auto max-w-site scroll-mt-28 px-5 pb-20 sm:px-8 sm:pb-28">
-        <Reveal>
+        <Reveal variant="drop">
           <div className="relative overflow-hidden rounded-3xl border border-accent-400/20 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 shadow-lift sm:p-12 lg:p-16">
             <div
               aria-hidden="true"

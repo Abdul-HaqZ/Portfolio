@@ -54,6 +54,63 @@ body {
   transform: none;
 }
 
+/* 3D card-drop section reveal: drops in with rotateX perspective */
+.reveal-drop {
+  opacity: 0;
+  transform: perspective(1100px) rotateX(9deg) translateY(-38px) scale(0.985);
+  transform-origin: 50% 0%;
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-drop.is-visible {
+  opacity: 1;
+  transform: perspective(1100px) rotateX(0deg) translateY(0) scale(1);
+}
+
+/* Hero card orbit: drop-in on load + gentle continuous float */
+@keyframes hero-card-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-46vh) rotateX(38deg) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+.hero-card-drop {
+  animation: hero-card-drop 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-style: preserve-3d;
+}
+@keyframes hero-card-float {
+  0%,
+  100% {
+    transform: translateY(-7px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+.hero-card-float {
+  animation: hero-card-float 5.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-card-drop,
+  .hero-card-float {
+    animation: none;
+  }
+  .reveal-drop {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
