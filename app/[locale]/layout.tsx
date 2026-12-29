@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import ScrollChrome from "@/components/ScrollChrome";
+import CursorDot from "@/components/CursorDot";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/content";
 import { getDictionary, isLocale, locales, rtlLocales } from "@/lib/i18n";
@@ -115,6 +116,7 @@ export default async function LocaleLayout({
           {dict.ui.skipToContent}
         </a>
         <ScrollChrome topLabel={dict.ui.backToTop} />
+        <CursorDot />
         <Header locale={locale} dict={dict} />
         <main id="main">{children}</main>
         <Footer dict={dict} />

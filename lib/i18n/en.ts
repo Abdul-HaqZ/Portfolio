@@ -13,6 +13,7 @@ export const en = {
   ui: {
     skipToContent: "Skip to content",
     backToTop: "Back to top",
+    menu: "Menu",
     nav: {
       projects: "Work",
       expertise: "Expertise",

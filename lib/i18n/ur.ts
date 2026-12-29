@@ -9,6 +9,7 @@ export const ur: Dictionary = {
   ui: {
     skipToContent: "مواد پر جائیں",
     backToTop: "اوپر جائیں",
+    menu: "مینو",
     nav: {
       projects: "کام",
       expertise: "خصوصی مہارت",

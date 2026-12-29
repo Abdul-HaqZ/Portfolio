@@ -76,7 +76,7 @@ export default async function ProjectPage({
             {project.statusLabel}
           </span>
         </div>
-        <h1 className="mt-4 font-display text-[clamp(2.6rem,7vw,4.75rem)] font-bold leading-[1.02] tracking-tight text-white">
+        <h1 className="mt-4 font-display text-[clamp(2.4rem,7vw,4.75rem)] font-bold leading-[1.12] pb-1 tracking-tight text-white">
           {project.name}
           <span className="text-accent-400">.</span>
         </h1>
@@ -128,7 +128,7 @@ export default async function ProjectPage({
           <section aria-labelledby="problem" className="mt-16 max-w-3xl">
             <h2
               id="problem"
-              className="font-display text-3xl font-bold tracking-tight text-white"
+              className="font-display text-3xl font-bold leading-snug tracking-tight text-white"
             >
               {d.problem}
             </h2>
@@ -140,7 +140,7 @@ export default async function ProjectPage({
           <section aria-labelledby="evidence" className="mt-16">
             <h2
               id="evidence"
-              className="font-display text-3xl font-bold tracking-tight text-white"
+              className="font-display text-3xl font-bold leading-snug tracking-tight text-white"
             >
               {d.evidence}
             </h2>
@@ -158,7 +158,7 @@ export default async function ProjectPage({
           <section aria-labelledby="architecture" className="mt-16 max-w-3xl">
             <h2
               id="architecture"
-              className="font-display text-3xl font-bold tracking-tight text-white"
+              className="font-display text-3xl font-bold leading-snug tracking-tight text-white"
             >
               {d.architecture}
             </h2>
@@ -189,7 +189,7 @@ export default async function ProjectPage({
           >
             <h2
               id="limits"
-              className="font-display text-2xl font-bold tracking-tight text-white"
+              className="font-display text-2xl font-bold leading-snug tracking-tight text-white"
             >
               {d.limits}
             </h2>

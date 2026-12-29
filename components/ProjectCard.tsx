@@ -8,7 +8,7 @@ export function MetricTiles({ project }: { project: Project }) {
     <dl className="grid grid-cols-1 divide-y divide-white/[0.07] rounded-2xl border border-line bg-navy-900/80 shadow-card sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
       {project.evidence.map((m) => (
         <div key={m.label} className="px-6 py-5">
-          <dd className="font-mono text-3xl font-bold tracking-tight text-white" dir="ltr">
+          <dd className="break-words font-mono text-3xl font-bold leading-[1.15] tracking-tight text-white" dir="ltr">
             {m.value}
           </dd>
           <dt className="mt-1 text-sm font-semibold text-slate-200">{m.label}</dt>
@@ -165,7 +165,7 @@ export default function ProjectCard({
       <div className="flex flex-1 flex-col gap-3.5 p-6 sm:p-7">
         <div>
           <p className="eyebrow">{project.kind}</p>
-          <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white">{project.name}</h3>
+          <h3 className="mt-2 font-display text-2xl font-bold leading-snug tracking-tight text-white">{project.name}</h3>
         </div>
         <p className="text-[15px] leading-relaxed text-slate-300">{project.summary}</p>
         <ul className="space-y-1 border-t border-white/[0.07] pt-3.5 text-[13px]">

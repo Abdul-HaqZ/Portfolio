@@ -116,7 +116,7 @@ export default function WorkGrid({
             <div className="flex flex-1 flex-col gap-3.5 p-6 sm:p-7">
               <div>
                 <p className="eyebrow">{project.kind}</p>
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-[1.7rem]">
+                <h3 className="mt-2 font-display text-2xl font-bold leading-snug tracking-tight text-white sm:text-[1.7rem]">
                   {project.name}
                 </h3>
               </div>

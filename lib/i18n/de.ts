@@ -9,6 +9,7 @@ export const de: Dictionary = {
   ui: {
     skipToContent: "Zum Inhalt springen",
     backToTop: "Nach oben",
+    menu: "Menü",
     nav: {
       projects: "Arbeiten",
       expertise: "Expertise",

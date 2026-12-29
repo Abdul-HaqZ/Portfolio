@@ -25,7 +25,7 @@ function SectionHeading({
           </span>
           <p className="eyebrow">{eyebrow}</p>
         </div>
-        <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+        <h2 className="mt-3 pb-1 font-display text-4xl font-bold leading-[1.14] tracking-tight text-white sm:text-5xl">
           {title}
         </h2>
         {intro ? <p className="mt-3 max-w-2xl leading-relaxed text-muted">{intro}</p> : null}
@@ -72,13 +72,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <span aria-hidden="true" className="h-px w-10 bg-accent-400" />
             <span className="eyebrow">{dict.hero.role}</span>
           </p>
-          <h1 className="mt-6 font-display text-[clamp(2.9rem,9vw,6.75rem)] font-bold leading-[0.98] tracking-tight text-white">
+          <h1 dir="ltr" className="mt-6 pb-2 text-start rtl:text-right font-display text-[clamp(2.75rem,9vw,6.75rem)] font-bold leading-[1.06] tracking-tight text-white">
             Abdul Haq
             <br />
-            <span className="bg-gradient-to-r from-slate-100 via-slate-300 to-slate-500 bg-clip-text text-transparent">
+            <span className="-mb-[0.14em] inline-block bg-gradient-to-r from-slate-100 via-slate-300 to-slate-500 bg-clip-text pb-[0.14em] pe-[0.05em] text-transparent">
               Zulfiqar
             </span>
-            <span className="text-accent-400">.</span>
+            <span className="-ms-[0.06em] text-accent-400">.</span>
           </h1>
           <p className="mt-7 max-w-2xl text-xl leading-relaxed text-slate-300 sm:text-2xl">
             {dict.hero.introLead}{" "}
@@ -113,17 +113,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
           {/* Metrics strip */}
           <Reveal className="mt-16 sm:mt-20">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-y border-white/[0.08] py-8 lg:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-8 border-y border-white/[0.08] py-8 sm:gap-x-6 lg:grid-cols-4">
               {dict.hero.stats.map((stat) => (
-                <div key={stat.l}>
+                <div key={stat.l} className="min-w-0 pe-1">
                   <dd
-                    className="font-mono text-4xl font-bold tracking-tight text-white sm:text-5xl"
+                    className="break-words font-mono text-[2rem] font-bold leading-[1.15] tracking-tight text-white sm:text-5xl"
                     dir="ltr"
                   >
                     {stat.v}
                   </dd>
-                  <dt className="mt-2 text-sm font-semibold text-slate-200">{stat.l}</dt>
-                  <dd className="mt-0.5 text-xs text-muted">{stat.b}</dd>
+                  <dt className="mt-2 break-words text-sm font-semibold leading-snug text-slate-200">{stat.l}</dt>
+                  <dd className="mt-0.5 break-words text-xs leading-relaxed text-muted">{stat.b}</dd>
                 </div>
               ))}
             </dl>
@@ -156,7 +156,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 >
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-white">
+                <h3 className="mt-5 font-display text-2xl font-bold leading-snug tracking-tight text-white">
                   {card.title}
                 </h3>
                 <p className="mt-3 leading-relaxed text-slate-300">{card.body}</p>
@@ -222,7 +222,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Reveal key={b.name} delay={i * 90} className="h-full">
               <article className="card h-full p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/30 hover:shadow-lift">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-xl font-bold tracking-tight text-white">
+                  <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-white">
                     {b.name}
                   </h3>
                   <span className="badge shrink-0">
@@ -253,7 +253,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <p className="font-mono text-sm font-bold text-accent-400" dir="ltr">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-white">
+                <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-white">
                   {p.title}
                 </h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.body}</p>
@@ -315,7 +315,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   aria-hidden="true"
                   className="absolute -top-16 end-0 h-40 w-40 rounded-full bg-accent-400/[0.08] blur-3xl"
                 />
-                <h3 className="relative font-display text-xl font-bold tracking-tight text-white">
+                <h3 className="relative font-display text-xl font-bold leading-snug tracking-tight text-white">
                   {s.educationTitle}
                 </h3>
                 <p className="relative mt-3 font-medium leading-relaxed text-slate-200">
@@ -362,7 +362,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   {e.period}
                 </p>
                 <div>
-                  <h3 className="font-display text-lg font-bold tracking-tight text-white transition-colors group-hover:text-accent-300 sm:text-xl">
+                  <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-white transition-colors group-hover:text-accent-300 sm:text-xl">
                     {e.title}
                   </h3>
                   <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-muted">{e.body}</p>
@@ -396,7 +396,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             />
             <div className="relative">
               <p className="eyebrow">{s.contactEyebrow}</p>
-              <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
+              <h2 className="mt-3 pb-1 font-display text-4xl font-bold leading-[1.14] tracking-tight text-white sm:text-6xl">
                 {s.contactTitle}
                 <span className="text-accent-400">.</span>
               </h2>
@@ -404,7 +404,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <div className="mt-9 flex flex-wrap gap-3">
                 <a href={`mailto:${site.email}`} className="btn-primary px-7 py-3.5 text-[15px]">
                   {s.contactEmail}
-                  <span dir="ltr" className="font-mono text-[13px]">
+                  <span dir="ltr" className="break-all font-mono text-[13px]">
                     {site.email}
                   </span>
                 </a>

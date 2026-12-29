@@ -9,7 +9,15 @@ export interface NavItem {
   label: string;
 }
 
-export default function NavLinks({ items }: { items: NavItem[] }) {
+export default function NavLinks({
+  items,
+  variant = "desktop",
+  onNavigate,
+}: {
+  items: NavItem[];
+  variant?: "desktop" | "mobile";
+  onNavigate?: () => void;
+}) {
   const [active, setActive] = useState<string>("");
 
   useEffect(() => {
@@ -30,16 +38,23 @@ export default function NavLinks({ items }: { items: NavItem[] }) {
   }, [items]);
 
   return (
-    <ul className="no-scrollbar flex items-center gap-x-1 overflow-x-auto whitespace-nowrap text-sm font-medium">
+    <ul
+      className={
+        variant === "mobile"
+          ? "flex flex-col gap-1 text-[15px] font-medium"
+          : "flex flex-wrap items-center gap-x-1 text-sm font-medium"
+      }
+    >
       {items.map((item, i) => (
-        <li key={item.id} className="shrink-0">
+        <li key={item.id}>
           <Link
             href={item.href}
             aria-current={active === item.id ? "true" : undefined}
+            onClick={onNavigate}
             className={
               active === item.id
-                ? "block rounded-full px-3 py-1.5 text-accent-300 underline decoration-accent-400 decoration-2 underline-offset-8"
-                : "block rounded-full px-3 py-1.5 text-muted transition-colors hover:text-white"
+                ? "block rounded-lg px-3 py-2 text-accent-300 underline decoration-accent-400 decoration-2 underline-offset-8 lg:rounded-full lg:py-1.5"
+                : "block rounded-lg px-3 py-2 text-muted transition-colors hover:bg-white/[0.04] hover:text-white lg:rounded-full lg:py-1.5 lg:hover:bg-transparent"
             }
           >
             <span aria-hidden="true" dir="ltr" className="me-1.5 font-mono text-[11px] text-accent-400/80">
