@@ -31,7 +31,7 @@ export default function NavLinks({ items }: { items: NavItem[] }) {
 
   return (
     <ul className="no-scrollbar flex items-center gap-x-1 overflow-x-auto whitespace-nowrap text-sm font-medium">
-      {items.map((item) => (
+      {items.map((item, i) => (
         <li key={item.id} className="shrink-0">
           <Link
             href={item.href}
@@ -42,6 +42,9 @@ export default function NavLinks({ items }: { items: NavItem[] }) {
                 : "block rounded-full px-3 py-1.5 text-muted transition-colors hover:text-white"
             }
           >
+            <span aria-hidden="true" dir="ltr" className="me-1.5 font-mono text-[11px] text-accent-400/80">
+              {`// ${String(i + 1).padStart(2, "0")}`}
+            </span>
             {item.label}
           </Link>
         </li>

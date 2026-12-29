@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
+import ScrollChrome from "@/components/ScrollChrome";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/content";
 import { getDictionary, isLocale, locales, rtlLocales } from "@/lib/i18n";
@@ -30,7 +31,7 @@ export async function generateMetadata({
     title: { default: dict.meta.title, template: `%s — ${site.name}` },
     description: dict.meta.description,
     keywords: [
-      "Applied AI",
+      "AI Integration",
       "Application Developer",
       "Next.js",
       "TypeScript",
@@ -77,7 +78,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  jobTitle: "Junior Application Developer — Applied AI",
+  jobTitle: "Software Engineer",
   email: `mailto:${site.email}`,
   url: site.url,
   sameAs: [site.github, site.linkedin],
@@ -113,6 +114,7 @@ export default async function LocaleLayout({
         >
           {dict.ui.skipToContent}
         </a>
+        <ScrollChrome topLabel={dict.ui.backToTop} />
         <Header locale={locale} dict={dict} />
         <main id="main">{children}</main>
         <Footer dict={dict} />

@@ -2,12 +2,13 @@ import type { Dictionary } from "./en";
 
 export const ur: Dictionary = {
   meta: {
-    title: "عبدالحق ذوالفقار — جونیئر ایپلیکیشن ڈویلپر · اطلاقی مصنوعی ذہانت",
+    title: "عبدالحق ذوالفقار — سافٹ ویئر انجینئر",
     description:
-      "اطلاقی مصنوعی ذہانت اور کاروباری سافٹ ویئر بنانے والا جونیئر ایپلیکیشن ڈویلپر۔ EvolveMyCo کا بانی۔ منتخب کام: BelegPilot، AnfragePilot، MedMapPk۔",
+      "حقیقی کاروباروں کے لیے ویب اور موبائل سافٹ ویئر بنانے والا سافٹ ویئر انجینئر۔ EvolveMyCo کا بانی۔ منتخب کام: BelegPilot، AnfragePilot، MedMapPk۔",
   },
   ui: {
     skipToContent: "مواد پر جائیں",
+    backToTop: "اوپر جائیں",
     nav: {
       projects: "کام",
       expertise: "خصوصی مہارت",
@@ -27,10 +28,10 @@ export const ur: Dictionary = {
     footerNote: "ناپے گئے نتائج کی بنیاد درج ہے۔ مصنوعی ڈیٹا کو مصنوعی کہا گیا ہے۔",
   },
   hero: {
-    role: "جونیئر ایپلیکیشن ڈویلپر · اطلاقی مصنوعی ذہانت",
+    role: "سافٹ ویئر انجینئر — ویب، موبائل اور AI انضمام",
     introLead: "میں بناتا ہوں",
     introStrong:
-      "اطلاقی مصنوعی ذہانت اور کاروباری سافٹ ویئر — ناپا ہوا، پرائیویسی کا لحاظ رکھنے والا، انسانی منظوری کے ساتھ۔",
+      "حقیقی کاروباروں کے لیے ویب اور موبائل سافٹ ویئر — کلائنٹ پلیٹ فارمز، کاروباری ٹولز اور AI خصوصیات، ٹیسٹ کے ساتھ فراہم کردہ۔",
     introRest: "",
     sub: "BS سافٹ ویئر انجینئرنگ، FAST-NUCES (2026)۔ Deister Software میں جونیئر ایپلیکیشن ڈویلپر۔ EvolveMyCo کا بانی۔",
     ctaEvidence: "کام دیکھیں",
@@ -45,19 +46,19 @@ export const ur: Dictionary = {
   expertise: {
     cards: [
       {
-        title: "اطلاقی مصنوعی ذہانت",
-        body: "جانچ، حفاظتی حدود اور انسانی منظوری کے ساتھ LLM ایپلیکیشنز — صرف چیٹ بوٹ کا خول نہیں۔",
-        tags: ["RAG", "LangChain", "Ollama", "MCP", "LLM evaluation"],
+        title: "سافٹ ویئر ڈویلپمنٹ",
+        body: "Python، TypeScript اور SQL میں APIs، ڈیٹا بیس اور کاروباری منطق — ٹائپ شدہ، توثیق شدہ، ٹیسٹ شدہ۔",
+        tags: ["Python", "FastAPI", "TypeScript", "SQL", "Dart"],
       },
       {
-        title: "فل اسٹیک ڈویلپمنٹ",
-        body: "ٹائپ شدہ فرنٹ اینڈ اور توثیق شدہ بیک اینڈ، ٹیسٹ، Docker اور CI کے ساتھ فراہم کیے گئے۔",
-        tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+        title: "فرنٹ اینڈ ڈویلپمنٹ",
+        body: "React اور Next.js میں ریسپانسیو انٹرفیس، TypeScript اور Tailwind CSS کے ساتھ۔",
+        tags: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
       },
       {
-        title: "موبائل اور کاروباری سافٹ ویئر",
-        body: "Flutter ایپس اور کلائنٹ پلیٹ فارمز جو حقیقی استفسارات، بکنگز اور کارروائیوں کو سنبھالتے ہیں۔",
-        tags: ["Flutter", "Firebase", "Automation", "WhatsApp workflows"],
+        title: "AI انضمام اور آٹومیشن",
+        body: "حقیقی ورک فلو میں LLM خصوصیات: دستاویزات کی استخراج، ریٹریول، MCP ٹولز، انسانی منظوری۔",
+        tags: ["RAG", "LangChain", "Ollama", "MCP", "Flutter"],
       },
     ],
   },
@@ -71,7 +72,7 @@ export const ur: Dictionary = {
     otherTitle: "مزید منصوبے",
     filters: {
       all: "تمام",
-      ai: "اطلاقی مصنوعی ذہانت",
+      ai: "AI انضمام",
       client: "کلائنٹ کام",
       web: "ویب",
       mobile: "موبائل",
@@ -369,7 +370,7 @@ export const ur: Dictionary = {
   skills: [
     { group: "زبانیں", items: ["Python", "JavaScript", "TypeScript", "SQL", "Dart", "Java", "C++"] },
     {
-      group: "اطلاقی مصنوعی ذہانت",
+      group: "AI انضمام",
       items: ["RAG", "LangChain", "Ollama", "Embeddings", "LLM evaluation", "MCP servers"],
     },
     {

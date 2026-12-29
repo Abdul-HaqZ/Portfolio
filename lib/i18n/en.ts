@@ -6,12 +6,13 @@ import { building, education, experience, principles, projects, skills } from "@
  */
 export const en = {
   meta: {
-    title: "Abdul Haq Zulfiqar — Junior Application Developer · Applied AI",
+    title: "Abdul Haq Zulfiqar — Software Engineer",
     description:
-      "Junior Application Developer building applied AI and business software. Founder of EvolveMyCo. Selected work: BelegPilot, AnfragePilot, MedMapPk.",
+      "Software Engineer building web and mobile software for real businesses. Founder of EvolveMyCo. Selected work: BelegPilot, AnfragePilot, MedMapPk.",
   },
   ui: {
     skipToContent: "Skip to content",
+    backToTop: "Back to top",
     nav: {
       projects: "Work",
       expertise: "Expertise",
@@ -31,9 +32,9 @@ export const en = {
     footerNote: "Measured results state their basis. Synthetic data is called synthetic.",
   },
   hero: {
-    role: "Junior Application Developer · Applied AI",
+    role: "Software Engineer — Web, Mobile & AI Integration",
     introLead: "I build",
-    introStrong: "applied AI and business software — measured, privacy-aware, human-approved.",
+    introStrong: "web and mobile software for real businesses — client platforms, business tools, and AI features, shipped with tests.",
     introRest: "",
     sub: "BS Software Engineering, FAST-NUCES (2026). Junior Application Developer at Deister Software. Founder of EvolveMyCo.",
     ctaEvidence: "View work",
@@ -48,19 +49,19 @@ export const en = {
   expertise: {
     cards: [
       {
-        title: "Applied AI",
-        body: "LLM applications with evaluation, guardrails, and human approval — not chatbot wrappers.",
-        tags: ["RAG", "LangChain", "Ollama", "MCP", "LLM evaluation"],
+        title: "Software Development",
+        body: "APIs, databases, and business logic in Python, TypeScript, and SQL — typed, validated, tested.",
+        tags: ["Python", "FastAPI", "TypeScript", "SQL", "Dart"],
       },
       {
-        title: "Full-Stack Development",
-        body: "Typed frontends and validated backends, shipped with tests, Docker, and CI.",
-        tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+        title: "Frontend Development",
+        body: "Responsive interfaces in React and Next.js, with TypeScript and Tailwind CSS.",
+        tags: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
       },
       {
-        title: "Mobile & Business Software",
-        body: "Flutter apps and client platforms that handle real enquiries, bookings, and operations.",
-        tags: ["Flutter", "Firebase", "Automation", "WhatsApp workflows"],
+        title: "AI Integration & Automation",
+        body: "LLM features inside real workflows: document extraction, retrieval, MCP tools, human approval.",
+        tags: ["RAG", "LangChain", "Ollama", "MCP", "Flutter"],
       },
     ],
   },
@@ -74,7 +75,7 @@ export const en = {
     otherTitle: "More projects",
     filters: {
       all: "All",
-      ai: "Applied AI",
+      ai: "AI Integration",
       client: "Client Work",
       web: "Web",
       mobile: "Mobile",

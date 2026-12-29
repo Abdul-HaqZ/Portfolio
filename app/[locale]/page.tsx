@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import HeroMouse from "@/components/HeroMouse";
 import Reveal from "@/components/Reveal";
 import WorkGrid from "@/components/WorkGrid";
 import { site } from "@/lib/content";
@@ -53,6 +54,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden">
+        <HeroMouse />
         <div
           aria-hidden="true"
           className="bg-grid absolute inset-0 [mask-image:radial-gradient(75%_65%_at_50%_0%,black,transparent)]"
@@ -339,20 +341,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         className="mx-auto max-w-site scroll-mt-28 px-5 py-16 sm:px-8 sm:py-24"
       >
         <SectionHeading index="06" eyebrow={s.experienceEyebrow} title={s.experienceTitle} />
-        <Reveal className="mt-10">
+        <div className="mt-10">
           <ol className="relative ps-8 sm:ps-10">
             <span
               aria-hidden="true"
               className="absolute bottom-2 start-2 top-2 w-px bg-gradient-to-b from-accent-400/50 via-white/10 to-transparent"
             />
             {dict.experience.map((e, i) => (
-              <li
+              <Reveal
+                as="li"
+                delay={i * 90}
                 key={e.title}
                 className="group relative grid gap-1.5 border-b border-white/[0.06] py-6 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[10rem_1fr] sm:gap-8"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -start-[28px] top-2 h-[9px] w-[9px] rounded-full border-2 border-navy-950 bg-accent-400 transition-transform duration-300 group-hover:scale-150 sm:-start-[36px] sm:top-2"
+                  className="absolute -start-[30px] top-1.5 h-[13px] w-[13px] rounded-full border-[3px] border-navy-950 bg-accent-400 shadow-[0_0_0_3px_rgba(45,212,191,0.25)] transition-transform duration-300 group-hover:scale-125 sm:-start-[38px] sm:top-1.5"
                 />
                 <p className="font-mono text-[13px] font-semibold uppercase tracking-wide text-accent-300">
                   {e.period}
@@ -372,10 +376,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     </ul>
                   ) : null}
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ol>
-        </Reveal>
+        </div>
       </section>
 
       {/* ---------- Contact ---------- */}

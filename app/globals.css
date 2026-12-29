@@ -46,6 +46,13 @@ body {
   opacity: 1;
   transform: none;
 }
+/* Story-type entrance: a gentle rise with a hint of scale */
+.reveal-story {
+  transform: translateY(38px) scale(0.99);
+}
+.reveal-story.is-visible {
+  transform: none;
+}
 
 .no-scrollbar {
   scrollbar-width: none;

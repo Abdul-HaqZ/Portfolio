@@ -12,8 +12,8 @@
 
 export const site = {
   name: "Abdul Haq Zulfiqar",
-  role: "Junior Application Developer · Applied AI",
-  tagline: "Applied AI and business software — measured, privacy-aware, human-approved.",
+  role: "Software Engineer — Web, Mobile & AI Integration",
+  tagline: "Web and mobile software for real businesses — client platforms, business tools, and AI features, shipped with tests.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-da5c.vercel.app",
   email: "afaqa1763@gmail.com",
   github: "https://github.com/Abdul-HaqZ",
@@ -270,7 +270,7 @@ export const principles = [
 
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["Python", "JavaScript", "TypeScript", "SQL", "Dart", "Java", "C++"] },
-  { group: "Applied AI", items: ["RAG", "LangChain", "Ollama", "Embeddings", "LLM evaluation", "MCP servers"] },
+  { group: "AI Integration", items: ["RAG", "LangChain", "Ollama", "Embeddings", "LLM evaluation", "MCP servers"] },
   { group: "Web & mobile", items: ["Next.js", "React", "FastAPI", "Flask", "Node.js / Express", "Flutter", "REST APIs"] },
   { group: "Data", items: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Firebase"] },
   { group: "Delivery", items: ["Docker", "Git & GitHub", "GitHub Actions", "Tailwind CSS"] },

@@ -1,7 +1,7 @@
 # Abdul Haq Zulfiqar — Portfolio (Next.js)
 
-Portfolio website for **Abdul Haq Zulfiqar**, Junior Application Developer · Applied AI.
-Applied AI and business software — measured, privacy-aware, human-approved.
+Portfolio website for **Abdul Haq Zulfiqar**, Software Engineer — Web, Mobile & AI Integration.
+Web and mobile software for real businesses — client platforms, business tools, and AI features, shipped with tests.
 Founder of EvolveMyCo. Short, factual copy; the work speaks.
 
 Built with Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS 3.

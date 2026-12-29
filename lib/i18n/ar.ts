@@ -2,12 +2,13 @@ import type { Dictionary } from "./en";
 
 export const ar: Dictionary = {
   meta: {
-    title: "عبد الحق ذو الفقار — مطوّر تطبيقات مبتدئ · الذكاء الاصطناعي التطبيقي",
+    title: "عبد الحق ذو الفقار — مهندس برمجيات",
     description:
-      "مطوّر تطبيقات مبتدئ يبني ذكاءً اصطناعيًا تطبيقيًا وبرمجيات أعمال. مؤسس EvolveMyCo. أعمال مختارة: BelegPilot وAnfragePilot وMedMapPk.",
+      "مهندس برمجيات يبني برمجيات ويب وجوال لأعمال حقيقية. مؤسس EvolveMyCo. أعمال مختارة: BelegPilot وAnfragePilot وMedMapPk.",
   },
   ui: {
     skipToContent: "تخطَّ إلى المحتوى",
+    backToTop: "العودة إلى الأعلى",
     nav: {
       projects: "الأعمال",
       expertise: "الخبرة المتخصصة",
@@ -27,9 +28,9 @@ export const ar: Dictionary = {
     footerNote: "النتائج المقاسة تذكر أساسها. والبيانات الاصطناعية تُسمّى اصطناعية.",
   },
   hero: {
-    role: "مطوّر تطبيقات مبتدئ · الذكاء الاصطناعي التطبيقي",
+    role: "مهندس برمجيات — الويب والجوال وتكامل الذكاء الاصطناعي",
     introLead: "أبني",
-    introStrong: "ذكاءً اصطناعيًا تطبيقيًا وبرمجيات أعمال — مقاسة، تراعي الخصوصية، وبموافقة بشرية.",
+    introStrong: "برمجيات ويب وجوال لأعمال حقيقية — منصات عملاء وأدوات أعمال وميزات ذكاء اصطناعي، تُسلَّم مع الاختبارات.",
     introRest: "",
     sub: "بكالوريوس هندسة البرمجيات، FAST-NUCES (2026). مطوّر تطبيقات مبتدئ في Deister Software. مؤسس EvolveMyCo.",
     ctaEvidence: "عرض الأعمال",
@@ -44,19 +45,19 @@ export const ar: Dictionary = {
   expertise: {
     cards: [
       {
-        title: "الذكاء الاصطناعي التطبيقي",
-        body: "تطبيقات نماذج لغة كبيرة مع التقييم والحواجز الوقائية والموافقة البشرية — ليست مجرد أغلفة لروبوتات محادثة.",
-        tags: ["RAG", "LangChain", "Ollama", "MCP", "تقييم LLM"],
+        title: "تطوير البرمجيات",
+        body: "واجهات برمجة وقواعد بيانات ومنطق أعمال بلغة Python وTypeScript وSQL — مكتوبة الأنواع وموثّقة ومختبَرة.",
+        tags: ["Python", "FastAPI", "TypeScript", "SQL", "Dart"],
       },
       {
-        title: "التطوير الشامل (Full-Stack)",
-        body: "واجهات أمامية مكتوبة الأنواع وواجهات خلفية موثّقة، تُسلَّم مع الاختبارات وDocker وCI.",
-        tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+        title: "تطوير الواجهات الأمامية",
+        body: "واجهات متجاوبة في React وNext.js، مع TypeScript وTailwind CSS.",
+        tags: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
       },
       {
-        title: "الجوال وبرمجيات الأعمال",
-        body: "تطبيقات Flutter ومنصات عملاء تتعامل مع استفسارات وحجوزات وعمليات حقيقية.",
-        tags: ["Flutter", "Firebase", "الأتمتة", "سير عمل WhatsApp"],
+        title: "تكامل الذكاء الاصطناعي والأتمتة",
+        body: "ميزات نماذج اللغة داخل سير عمل حقيقي: استخراج المستندات، والاسترجاع، وأدوات MCP، والموافقة البشرية.",
+        tags: ["RAG", "LangChain", "Ollama", "MCP", "Flutter"],
       },
     ],
   },
@@ -70,7 +71,7 @@ export const ar: Dictionary = {
     otherTitle: "مشاريع أخرى",
     filters: {
       all: "الكل",
-      ai: "الذكاء الاصطناعي التطبيقي",
+      ai: "تكامل الذكاء الاصطناعي",
       client: "أعمال العملاء",
       web: "الويب",
       mobile: "الجوال",
@@ -327,7 +328,7 @@ export const ar: Dictionary = {
   ],
   skills: [
     { group: "اللغات", items: ["Python", "JavaScript", "TypeScript", "SQL", "Dart", "Java", "C++"] },
-    { group: "الذكاء الاصطناعي التطبيقي", items: ["RAG", "LangChain", "Ollama", "التضمينات", "تقييم LLM", "خوادم MCP"] },
+    { group: "تكامل الذكاء الاصطناعي", items: ["RAG", "LangChain", "Ollama", "التضمينات", "تقييم LLM", "خوادم MCP"] },
     { group: "الويب والجوال", items: ["Next.js", "React", "FastAPI", "Flask", "Node.js / Express", "Flutter", "REST APIs"] },
     { group: "البيانات", items: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Firebase"] },
     { group: "التسليم", items: ["Docker", "Git & GitHub", "GitHub Actions", "Tailwind CSS"] },

@@ -2,12 +2,13 @@ import type { Dictionary } from "./en";
 
 export const de: Dictionary = {
   meta: {
-    title: "Abdul Haq Zulfiqar — Junior-Anwendungsentwickler · Angewandte KI",
+    title: "Abdul Haq Zulfiqar — Softwareentwickler",
     description:
-      "Junior-Anwendungsentwickler für angewandte KI und Geschäftssoftware. Gründer von EvolveMyCo. Ausgewählte Arbeiten: BelegPilot, AnfragePilot, MedMapPk.",
+      "Softwareentwickler für Web- und Mobilsoftware für echte Unternehmen. Gründer von EvolveMyCo. Ausgewählte Arbeiten: BelegPilot, AnfragePilot, MedMapPk.",
   },
   ui: {
     skipToContent: "Zum Inhalt springen",
+    backToTop: "Nach oben",
     nav: {
       projects: "Arbeiten",
       expertise: "Expertise",
@@ -27,9 +28,9 @@ export const de: Dictionary = {
     footerNote: "Gemessene Ergebnisse nennen ihre Grundlage. Synthetische Daten werden als synthetisch bezeichnet.",
   },
   hero: {
-    role: "Junior-Anwendungsentwickler · Angewandte KI",
+    role: "Softwareentwickler — Web, Mobil & KI-Integration",
     introLead: "Ich entwickle",
-    introStrong: "angewandte KI und Geschäftssoftware — gemessen, datenschutzbewusst, mit menschlicher Freigabe.",
+    introStrong: "Web- und Mobilsoftware für echte Unternehmen — Kundenplattformen, Geschäftstools und KI-Funktionen, ausgeliefert mit Tests.",
     introRest: "",
     sub: "BS Software Engineering, FAST-NUCES (2026). Junior-Anwendungsentwickler bei Deister Software. Gründer von EvolveMyCo.",
     ctaEvidence: "Arbeiten ansehen",
@@ -44,19 +45,19 @@ export const de: Dictionary = {
   expertise: {
     cards: [
       {
-        title: "Angewandte KI",
-        body: "LLM-Anwendungen mit Evaluation, Schutzmechanismen und menschlicher Freigabe — keine Chatbot-Hüllen.",
-        tags: ["RAG", "LangChain", "Ollama", "MCP", "LLM-Evaluation"],
+        title: "Softwareentwicklung",
+        body: "APIs, Datenbanken und Geschäftslogik in Python, TypeScript und SQL — typisiert, validiert, getestet.",
+        tags: ["Python", "FastAPI", "TypeScript", "SQL", "Dart"],
       },
       {
-        title: "Full-Stack-Entwicklung",
-        body: "Typisierte Frontends und validierte Backends, ausgeliefert mit Tests, Docker und CI.",
-        tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+        title: "Frontend-Entwicklung",
+        body: "Responsive Oberflächen in React und Next.js, mit TypeScript und Tailwind CSS.",
+        tags: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
       },
       {
-        title: "Mobile & Geschäftssoftware",
-        body: "Flutter-Apps und Kundenplattformen, die echte Anfragen, Buchungen und Abläufe abwickeln.",
-        tags: ["Flutter", "Firebase", "Automatisierung", "WhatsApp-Workflows"],
+        title: "KI-Integration & Automatisierung",
+        body: "LLM-Funktionen in echten Workflows: Dokumentenextraktion, Retrieval, MCP-Tools, menschliche Freigabe.",
+        tags: ["RAG", "LangChain", "Ollama", "MCP", "Flutter"],
       },
     ],
   },
@@ -70,7 +71,7 @@ export const de: Dictionary = {
     otherTitle: "Weitere Projekte",
     filters: {
       all: "Alle",
-      ai: "Angewandte KI",
+      ai: "KI-Integration",
       client: "Kundenarbeit",
       web: "Web",
       mobile: "Mobil",
@@ -367,7 +368,7 @@ export const de: Dictionary = {
   skills: [
     { group: "Sprachen", items: ["Python", "JavaScript", "TypeScript", "SQL", "Dart", "Java", "C++"] },
     {
-      group: "Angewandte KI",
+      group: "KI-Integration",
       items: ["RAG", "LangChain", "Ollama", "Embeddings", "LLM-Evaluation", "MCP-Server"],
     },
     {

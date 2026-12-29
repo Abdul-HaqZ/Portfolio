@@ -12,14 +12,16 @@ export default function Reveal({
   className = "",
   delay = 0,
   style,
+  as: Tag = "div",
 }: {
   children: ReactNode;
   className?: string;
   /** Transition delay in ms, for staggering siblings. */
   delay?: number;
   style?: CSSProperties;
+  as?: "div" | "li";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -30,7 +32,7 @@ export default function Reveal({
     ) {
       return;
     }
-    el.classList.add("reveal");
+    el.classList.add("reveal", "reveal-story");
     if (delay) el.style.transitionDelay = `${delay}ms`;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,8 +50,9 @@ export default function Reveal({
   }, [delay]);
 
   return (
-    <div ref={ref} className={className} style={style}>
+    // @ts-expect-error polymorphic tag with shared ref
+    <Tag ref={ref} className={className} style={style}>
       {children}
-    </div>
+    </Tag>
   );
 }
