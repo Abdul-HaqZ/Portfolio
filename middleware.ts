@@ -3,7 +3,7 @@ import { defaultLocale, isLocale } from "@/lib/i18n";
 
 /**
  * Locale-prefixed routing: / -> /en, /projects/belegpilot -> /en/projects/belegpilot.
- * Supported locales: en (default), de, ur, ar, it, zh.
+ * Supported locales: en (default), de, ur, ar.
  */
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;

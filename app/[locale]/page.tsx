@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import ProjectCard from "@/components/ProjectCard";
+import Reveal from "@/components/Reveal";
+import WorkGrid from "@/components/WorkGrid";
 import { site } from "@/lib/content";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
@@ -7,232 +8,422 @@ function SectionHeading({
   index,
   eyebrow,
   title,
+  intro,
 }: {
   index: string;
   eyebrow: string;
   title: string;
+  intro?: string;
 }) {
   return (
-    <div className="flex items-baseline gap-4 border-b border-line pb-4">
-      <span className="font-mono text-sm font-semibold text-accent-700" dir="ltr">
-        {index}
-      </span>
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">{title}</h2>
+    <Reveal>
+      <div className="border-b border-white/[0.08] pb-6">
+        <div className="flex items-baseline gap-4">
+          <span className="font-mono text-sm font-bold text-accent-400" dir="ltr">
+            {index}
+          </span>
+          <p className="eyebrow">{eyebrow}</p>
+        </div>
+        <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          {title}
+        </h2>
+        {intro ? <p className="mt-3 max-w-2xl leading-relaxed text-muted">{intro}</p> : null}
       </div>
-    </div>
+    </Reveal>
   );
 }
+
+/** Tech tags per experience entry, by index in dict.experience. */
+const EXPERIENCE_TAGS: string[][] = [
+  ["JavaScript", "SQL", "MCP"],
+  ["Next.js", "FastAPI", "Flutter"],
+  ["Digital payments"],
+  ["Network ops"],
+  ["Teaching"],
+  ["Product", "Clients"],
+];
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const s = dict.sections;
-  const flagships = dict.projects.filter((p) => p.status === "flagship");
-  const clientWork = dict.projects.filter((p) => p.status === "client");
-  const otherProjects = dict.projects.filter((p) => p.status === "project");
 
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="border-b border-line bg-surface">
-        <div className="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.5fr_1fr] lg:items-center">
-          <div>
-            <p className="eyebrow">{dict.hero.role}</p>
-            <h1 className="mt-3 font-display text-4xl font-bold leading-[1.08] tracking-tight text-navy-900 sm:text-6xl">
-              Abdul Haq Zulfiqar
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">
-              {dict.hero.introLead} <strong className="font-semibold text-navy-900">{dict.hero.introStrong}</strong>
-              {dict.hero.introRest ? ` ${dict.hero.introRest}` : ""}
-            </p>
-            <p className="mt-3 max-w-xl leading-relaxed text-muted">{dict.hero.sub}</p>
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              <a href="#projects" className="btn-primary">
-                {dict.hero.ctaEvidence}
-                <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
-              </a>
-              <a href={site.github} target="_blank" rel="noreferrer" className="btn-secondary">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-              <a href={site.linkedin} target="_blank" rel="noreferrer" className="btn-secondary">
-                LinkedIn <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-navy-900 p-6 text-white sm:p-7">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-6">
-              {dict.hero.stats.map((stat) => (
-                <div key={stat.l}>
-                  <dd className="font-mono text-3xl font-bold tracking-tight" dir="ltr">
-                    {stat.v}
-                  </dd>
-                  <dt className="mt-1 text-sm font-semibold">{stat.l}</dt>
-                  <dd className="text-xs text-slate-300">{stat.b}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-6 border-t border-white/15 pt-4 text-xs text-slate-300">{dict.hero.evalNote}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Work ---------- */}
-      <section id="projects" className="mx-auto max-w-site scroll-mt-24 px-5 py-14 sm:px-8 sm:py-16">
-        <SectionHeading index="01" eyebrow={s.projectsEyebrow} title={s.projectsTitle} />
-        <div className="mt-8 space-y-6">
-          {flagships.map((p) => (
-            <ProjectCard key={p.slug} project={p} locale={locale} dict={dict} featured />
-          ))}
-        </div>
-
-        <h3 className="mt-12 text-sm font-semibold uppercase tracking-wider text-muted">{s.clientTitle}</h3>
-        <div className="mt-5 grid gap-6 md:grid-cols-2">
-          {clientWork.map((p) => (
-            <ProjectCard key={p.slug} project={p} locale={locale} dict={dict} />
-          ))}
-        </div>
-
-        <h3 className="mt-12 text-sm font-semibold uppercase tracking-wider text-muted">{s.otherTitle}</h3>
-        <div className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {otherProjects.map((p) => (
-            <ProjectCard key={p.slug} project={p} locale={locale} dict={dict} />
-          ))}
-        </div>
-      </section>
-
-      {/* ---------- Building ---------- */}
-      <section id="building" className="scroll-mt-24 border-y border-line bg-surface">
-        <div className="mx-auto max-w-site px-5 py-14 sm:px-8 sm:py-16">
-          <SectionHeading index="02" eyebrow={s.buildingEyebrow} title={s.buildingTitle} />
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {dict.building.map((b) => (
-              <article key={b.name} className="card p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-xl font-bold tracking-tight text-navy-900">{b.name}</h3>
-                  <span className="shrink-0 rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-700">
-                    {b.status}
-                  </span>
-                </div>
-                <p className="mt-2.5 leading-relaxed text-ink">{b.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Approach ---------- */}
-      <section id="approach" className="mx-auto max-w-site scroll-mt-24 px-5 py-14 sm:px-8 sm:py-16">
-        <SectionHeading index="03" eyebrow={s.howEyebrow} title={s.howTitle} />
-        <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {dict.principles.map((p, i) => (
-            <article key={p.title} className="bg-white p-6">
-              <p className="font-mono text-sm font-semibold text-accent-700" dir="ltr">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-navy-900">{p.title}</h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{p.body}</p>
-            </article>
-          ))}
-        </div>
-        <p className="mt-5 text-[15px] text-muted">
-          <strong className="font-semibold text-navy-900">{s.verifyTitle}.</strong> {s.verifyBody}{" "}
-          <a
-            href={site.github}
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold text-accent-700 underline decoration-accent-600/40 underline-offset-4 hover:decoration-accent-600"
-            dir="ltr"
-          >
-            github.com/Abdul-HaqZ
-          </a>
-        </p>
-      </section>
-
-      {/* ---------- Skills ---------- */}
-      <section id="skills" className="scroll-mt-24 border-y border-line bg-surface">
-        <div className="mx-auto max-w-site px-5 py-14 sm:px-8 sm:py-16">
-          <SectionHeading index="04" eyebrow={s.skillsEyebrow} title={s.skillsTitle} />
-          <div className="card mt-8 divide-y divide-line">
-            {dict.skills.map((g) => (
-              <div key={g.group} className="grid gap-2.5 px-6 py-4 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-6">
-                <h3 className="text-sm font-semibold text-navy-900">{g.group}</h3>
-                <ul className="flex flex-wrap gap-1.5" dir="ltr">
-                  {g.items.map((item) => (
-                    <li key={item} className="tag">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="grid gap-2.5 px-6 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-              <h3 className="text-sm font-semibold text-navy-900">{s.educationTitle}</h3>
-              <div>
-                <p className="text-[15px] font-medium text-ink">{dict.education.degree}</p>
-                <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-                  {dict.education.languages.map((l) => (
-                    <li key={l.name}>
-                      <span className="font-semibold text-ink">{l.name}</span> — {l.level}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Experience ---------- */}
-      <section id="experience" className="mx-auto max-w-site scroll-mt-24 px-5 py-14 sm:px-8 sm:py-16">
-        <SectionHeading index="05" eyebrow={s.experienceEyebrow} title={s.experienceTitle} />
-        <ol className="mt-4">
-          {dict.experience.map((e) => (
-            <li
-              key={e.title}
-              className="grid gap-1 border-b border-line py-5 last:border-b-0 sm:grid-cols-[9rem_1fr] sm:gap-8"
-            >
-              <p className="font-mono text-[13px] font-semibold uppercase tracking-wide text-accent-700">{e.period}</p>
-              <div>
-                <h3 className="font-display text-lg font-bold tracking-tight text-navy-900">{e.title}</h3>
-                <p className="mt-0.5 text-[15px] leading-relaxed text-muted">{e.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ---------- Contact ---------- */}
-      <section id="contact" className="mx-auto max-w-site scroll-mt-24 px-5 pb-16 sm:px-8">
-        <div className="rounded-xl bg-navy-900 p-8 text-white sm:p-10">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">{s.contactEyebrow}</p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight">{s.contactTitle}</h2>
-          <p className="mt-3 max-w-xl leading-relaxed text-slate-200">{s.contactBody}</p>
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            <a href={`mailto:${site.email}`} className="btn-accent">
-              {s.contactEmail} <span dir="ltr">{site.email}</span>
-            </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white"
-            >
-              LinkedIn <span aria-hidden="true">↗</span>
+      <section className="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="bg-grid absolute inset-0 [mask-image:radial-gradient(75%_65%_at_50%_0%,black,transparent)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-40 start-1/4 h-[28rem] w-[42rem] max-w-none rounded-full bg-accent-400/[0.09] blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 end-0 h-80 w-80 rounded-full bg-navy-600/25 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-site px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
+          <p className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-10 bg-accent-400" />
+            <span className="eyebrow">{dict.hero.role}</span>
+          </p>
+          <h1 className="mt-6 font-display text-[clamp(2.9rem,9vw,6.75rem)] font-bold leading-[0.98] tracking-tight text-white">
+            Abdul Haq
+            <br />
+            <span className="bg-gradient-to-r from-slate-100 via-slate-300 to-slate-500 bg-clip-text text-transparent">
+              Zulfiqar
+            </span>
+            <span className="text-accent-400">.</span>
+          </h1>
+          <p className="mt-7 max-w-2xl text-xl leading-relaxed text-slate-300 sm:text-2xl">
+            {dict.hero.introLead}{" "}
+            <strong className="font-semibold text-white">{dict.hero.introStrong}</strong>
+            {dict.hero.introRest ? ` ${dict.hero.introRest}` : ""}
+          </p>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted">{dict.hero.sub}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#projects" className="btn-primary px-7 py-3.5 text-[15px]">
+              {dict.hero.ctaEvidence}
+              <span aria-hidden="true" className="rtl:-scale-x-100">
+                →
+              </span>
             </a>
             <a
               href={site.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white"
+              className="btn-secondary px-7 py-3.5 text-[15px]"
             >
               GitHub <span aria-hidden="true">↗</span>
             </a>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary px-7 py-3.5 text-[15px]"
+            >
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          {/* Metrics strip */}
+          <Reveal className="mt-16 sm:mt-20">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-y border-white/[0.08] py-8 lg:grid-cols-4">
+              {dict.hero.stats.map((stat) => (
+                <div key={stat.l}>
+                  <dd
+                    className="font-mono text-4xl font-bold tracking-tight text-white sm:text-5xl"
+                    dir="ltr"
+                  >
+                    {stat.v}
+                  </dd>
+                  <dt className="mt-2 text-sm font-semibold text-slate-200">{stat.l}</dt>
+                  <dd className="mt-0.5 text-xs text-muted">{stat.b}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 flex items-center gap-2 text-xs text-faint">
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400" />
+              {dict.hero.evalNote}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- Expertise ---------- */}
+      <section
+        id="expertise"
+        className="mx-auto max-w-site scroll-mt-28 px-5 py-16 sm:px-8 sm:py-24"
+      >
+        <SectionHeading index="01" eyebrow={s.expertiseEyebrow} title={s.expertiseTitle} />
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {dict.expertise.cards.map((card, i) => (
+            <Reveal key={card.title} delay={i * 110} className="h-full">
+              <article className="card group relative h-full overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-400/30 hover:shadow-lift sm:p-8">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent-400 to-transparent transition-transform duration-500 group-hover:scale-x-100 rtl:origin-right"
+                />
+                <p
+                  aria-hidden="true"
+                  dir="ltr"
+                  className="font-mono text-5xl font-bold tracking-tight text-white/[0.13] transition-colors duration-500 group-hover:text-accent-400/40"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-white">
+                  {card.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-slate-300">{card.body}</p>
+                <ul className="mt-6 flex flex-wrap gap-1.5" dir="ltr">
+                  {card.tags.map((t) => (
+                    <li key={t} className="tag">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Work ---------- */}
+      <section
+        id="projects"
+        className="relative scroll-mt-28 border-y border-white/[0.06] bg-navy-900/40"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute -top-32 end-1/4 h-72 w-[32rem] max-w-none rounded-full bg-accent-400/[0.05] blur-3xl"
+        />
+        <div className="relative mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
+          <SectionHeading
+            index="02"
+            eyebrow={s.projectsEyebrow}
+            title={s.projectsTitle}
+            intro={s.projectsIntro || undefined}
+          />
+          <Reveal className="mt-10">
+            <WorkGrid
+              projects={dict.projects}
+              locale={locale}
+              groupLabel={s.projectsTitle}
+              labels={{
+                filters: s.filters,
+                liveDemo: dict.ui.liveDemo,
+                viewCode: dict.ui.viewCode,
+                caseStudy: dict.ui.caseStudy,
+                stackLabel: dict.ui.stackLabel,
+              }}
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- Currently building ---------- */}
+      <section
+        id="building"
+        className="mx-auto max-w-site scroll-mt-28 px-5 py-16 sm:px-8 sm:py-24"
+      >
+        <SectionHeading
+          index="03"
+          eyebrow={s.buildingEyebrow}
+          title={s.buildingTitle}
+          intro={s.buildingIntro || undefined}
+        />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {dict.building.map((b, i) => (
+            <Reveal key={b.name} delay={i * 90} className="h-full">
+              <article className="card h-full p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/30 hover:shadow-lift">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-white">
+                    {b.name}
+                  </h3>
+                  <span className="badge shrink-0">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-400"
+                    />
+                    {b.status}
+                  </span>
+                </div>
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-300">{b.description}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Approach ---------- */}
+      <section
+        id="approach"
+        className="mx-auto max-w-site scroll-mt-28 px-5 pb-16 sm:px-8 sm:pb-24"
+      >
+        <SectionHeading index="04" eyebrow={s.howEyebrow} title={s.howTitle} />
+        <Reveal className="mt-10">
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-white/[0.06] shadow-card sm:grid-cols-2 lg:grid-cols-4">
+            {dict.principles.map((p, i) => (
+              <article key={p.title} className="group bg-navy-900 p-7 transition-colors duration-500 hover:bg-navy-800">
+                <p className="font-mono text-sm font-bold text-accent-400" dir="ltr">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-white">
+                  {p.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.body}</p>
+              </article>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal>
+          <p className="mt-6 text-[15px] text-muted">
+            <strong className="font-semibold text-white">{s.verifyTitle}.</strong> {s.verifyBody}{" "}
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-accent-300 underline decoration-accent-400/40 underline-offset-4 transition-colors hover:text-accent-400 hover:decoration-accent-400"
+              dir="ltr"
+            >
+              github.com/Abdul-HaqZ
+            </a>
+          </p>
+        </Reveal>
+      </section>
+
+      {/* ---------- Skills + education ---------- */}
+      <section
+        id="skills"
+        className="scroll-mt-28 border-y border-white/[0.06] bg-navy-900/40"
+      >
+        <div className="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
+          <SectionHeading
+            index="05"
+            eyebrow={s.skillsEyebrow}
+            title={s.skillsTitle}
+            intro={s.skillsIntro || undefined}
+          />
+          <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
+            <Reveal>
+              <div className="card divide-y divide-white/[0.07]">
+                {dict.skills.map((g) => (
+                  <div
+                    key={g.group}
+                    className="grid gap-2.5 px-6 py-5 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-6"
+                  >
+                    <h3 className="text-sm font-semibold text-white">{g.group}</h3>
+                    <ul className="flex flex-wrap gap-1.5" dir="ltr">
+                      {g.items.map((item) => (
+                        <li key={item} className="tag">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal delay={110}>
+              <div className="card relative overflow-hidden p-7">
+                <div
+                  aria-hidden="true"
+                  className="absolute -top-16 end-0 h-40 w-40 rounded-full bg-accent-400/[0.08] blur-3xl"
+                />
+                <h3 className="relative font-display text-xl font-bold tracking-tight text-white">
+                  {s.educationTitle}
+                </h3>
+                <p className="relative mt-3 font-medium leading-relaxed text-slate-200">
+                  {dict.education.degree}
+                </p>
+                <ul className="relative mt-5 space-y-2.5 border-t border-white/[0.07] pt-5 text-sm">
+                  {dict.education.languages.map((l) => (
+                    <li key={l.name} className="flex flex-wrap items-baseline justify-between gap-x-4">
+                      <span className="font-semibold text-white">{l.name}</span>
+                      <span className="text-muted">{l.level}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </div>
+      </section>
+
+      {/* ---------- Experience ---------- */}
+      <section
+        id="experience"
+        className="mx-auto max-w-site scroll-mt-28 px-5 py-16 sm:px-8 sm:py-24"
+      >
+        <SectionHeading index="06" eyebrow={s.experienceEyebrow} title={s.experienceTitle} />
+        <Reveal className="mt-10">
+          <ol className="relative ps-8 sm:ps-10">
+            <span
+              aria-hidden="true"
+              className="absolute bottom-2 start-2 top-2 w-px bg-gradient-to-b from-accent-400/50 via-white/10 to-transparent"
+            />
+            {dict.experience.map((e, i) => (
+              <li
+                key={e.title}
+                className="group relative grid gap-1.5 border-b border-white/[0.06] py-6 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[10rem_1fr] sm:gap-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -start-[28px] top-2 h-[9px] w-[9px] rounded-full border-2 border-navy-950 bg-accent-400 transition-transform duration-300 group-hover:scale-150 sm:-start-[36px] sm:top-2"
+                />
+                <p className="font-mono text-[13px] font-semibold uppercase tracking-wide text-accent-300">
+                  {e.period}
+                </p>
+                <div>
+                  <h3 className="font-display text-lg font-bold tracking-tight text-white transition-colors group-hover:text-accent-300 sm:text-xl">
+                    {e.title}
+                  </h3>
+                  <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-muted">{e.body}</p>
+                  {EXPERIENCE_TAGS[i] ? (
+                    <ul className="mt-3 flex flex-wrap gap-1.5" dir="ltr">
+                      {EXPERIENCE_TAGS[i].map((t) => (
+                        <li key={t} className="tag">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </section>
+
+      {/* ---------- Contact ---------- */}
+      <section id="contact" className="mx-auto max-w-site scroll-mt-28 px-5 pb-20 sm:px-8 sm:pb-28">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl border border-accent-400/20 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 shadow-lift sm:p-12 lg:p-16">
+            <div
+              aria-hidden="true"
+              className="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(60%_80%_at_85%_0%,black,transparent)]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -top-24 end-10 h-64 w-64 rounded-full bg-accent-400/[0.12] blur-3xl"
+            />
+            <div className="relative">
+              <p className="eyebrow">{s.contactEyebrow}</p>
+              <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
+                {s.contactTitle}
+                <span className="text-accent-400">.</span>
+              </h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-300">{s.contactBody}</p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <a href={`mailto:${site.email}`} className="btn-primary px-7 py-3.5 text-[15px]">
+                  {s.contactEmail}
+                  <span dir="ltr" className="font-mono text-[13px]">
+                    {site.email}
+                  </span>
+                </a>
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary px-7 py-3.5 text-[15px]"
+                >
+                  LinkedIn <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={site.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary px-7 py-3.5 text-[15px]"
+                >
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
     </>
   );

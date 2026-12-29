@@ -30,16 +30,16 @@ export default function NavLinks({ items }: { items: NavItem[] }) {
   }, [items]);
 
   return (
-    <ul className="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm font-medium">
+    <ul className="no-scrollbar flex items-center gap-x-1 overflow-x-auto whitespace-nowrap text-sm font-medium">
       {items.map((item) => (
-        <li key={item.id}>
+        <li key={item.id} className="shrink-0">
           <Link
             href={item.href}
             aria-current={active === item.id ? "true" : undefined}
             className={
               active === item.id
-                ? "rounded-md px-2.5 py-1.5 text-accent-700 underline decoration-accent-600 decoration-2 underline-offset-8"
-                : "rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-navy-900"
+                ? "block rounded-full px-3 py-1.5 text-accent-300 underline decoration-accent-400 decoration-2 underline-offset-8"
+                : "block rounded-full px-3 py-1.5 text-muted transition-colors hover:text-white"
             }
           >
             {item.label}

@@ -10,6 +10,7 @@ export const ur: Dictionary = {
     skipToContent: "مواد پر جائیں",
     nav: {
       projects: "کام",
+      expertise: "خصوصی مہارت",
       building: "زیرِ تیاری",
       howIBuild: "طریقۂ کار",
       skills: "مہارتیں",
@@ -41,12 +42,40 @@ export const ur: Dictionary = {
     ],
     evalNote: "جانچ کا ڈیٹا مصنوعی ہے اور اسی طرح درج ہے۔",
   },
+  expertise: {
+    cards: [
+      {
+        title: "اطلاقی مصنوعی ذہانت",
+        body: "جانچ، حفاظتی حدود اور انسانی منظوری کے ساتھ LLM ایپلیکیشنز — صرف چیٹ بوٹ کا خول نہیں۔",
+        tags: ["RAG", "LangChain", "Ollama", "MCP", "LLM evaluation"],
+      },
+      {
+        title: "فل اسٹیک ڈویلپمنٹ",
+        body: "ٹائپ شدہ فرنٹ اینڈ اور توثیق شدہ بیک اینڈ، ٹیسٹ، Docker اور CI کے ساتھ فراہم کیے گئے۔",
+        tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+      },
+      {
+        title: "موبائل اور کاروباری سافٹ ویئر",
+        body: "Flutter ایپس اور کلائنٹ پلیٹ فارمز جو حقیقی استفسارات، بکنگز اور کارروائیوں کو سنبھالتے ہیں۔",
+        tags: ["Flutter", "Firebase", "Automation", "WhatsApp workflows"],
+      },
+    ],
+  },
   sections: {
+    expertiseEyebrow: "میری خصوصی مہارت",
+    expertiseTitle: "خصوصی مہارت",
     projectsEyebrow: "منتخب کام",
     projectsTitle: "منصوبے",
     projectsIntro: "",
     clientTitle: "کلائنٹ کام · EvolveMyCo",
     otherTitle: "مزید منصوبے",
+    filters: {
+      all: "تمام",
+      ai: "اطلاقی مصنوعی ذہانت",
+      client: "کلائنٹ کام",
+      web: "ویب",
+      mobile: "موبائل",
+    },
     buildingEyebrow: "اس وقت زیرِ تیاری",
     buildingTitle: "جاری کام",
     buildingIntro: "",

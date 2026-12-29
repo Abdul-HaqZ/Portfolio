@@ -10,6 +10,7 @@ export const de: Dictionary = {
     skipToContent: "Zum Inhalt springen",
     nav: {
       projects: "Arbeiten",
+      expertise: "Expertise",
       building: "In Entwicklung",
       howIBuild: "Arbeitsweise",
       skills: "Kenntnisse",
@@ -40,12 +41,40 @@ export const de: Dictionary = {
     ],
     evalNote: "Die Evaluationsdaten sind synthetisch und als solche gekennzeichnet.",
   },
+  expertise: {
+    cards: [
+      {
+        title: "Angewandte KI",
+        body: "LLM-Anwendungen mit Evaluation, Schutzmechanismen und menschlicher Freigabe — keine Chatbot-Hüllen.",
+        tags: ["RAG", "LangChain", "Ollama", "MCP", "LLM-Evaluation"],
+      },
+      {
+        title: "Full-Stack-Entwicklung",
+        body: "Typisierte Frontends und validierte Backends, ausgeliefert mit Tests, Docker und CI.",
+        tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+      },
+      {
+        title: "Mobile & Geschäftssoftware",
+        body: "Flutter-Apps und Kundenplattformen, die echte Anfragen, Buchungen und Abläufe abwickeln.",
+        tags: ["Flutter", "Firebase", "Automatisierung", "WhatsApp-Workflows"],
+      },
+    ],
+  },
   sections: {
+    expertiseEyebrow: "Meine Expertise",
+    expertiseTitle: "Expertise",
     projectsEyebrow: "Ausgewählte Arbeiten",
     projectsTitle: "Projekte",
     projectsIntro: "",
     clientTitle: "Kundenarbeit · EvolveMyCo",
     otherTitle: "Weitere Projekte",
+    filters: {
+      all: "Alle",
+      ai: "Angewandte KI",
+      client: "Kundenarbeit",
+      web: "Web",
+      mobile: "Mobil",
+    },
     buildingEyebrow: "Aktuell in Entwicklung",
     buildingTitle: "In Arbeit",
     buildingIntro: "",

@@ -10,6 +10,7 @@ export const ar: Dictionary = {
     skipToContent: "تخطَّ إلى المحتوى",
     nav: {
       projects: "الأعمال",
+      expertise: "الخبرة المتخصصة",
       building: "قيد البناء",
       howIBuild: "المنهج",
       skills: "المهارات",
@@ -40,12 +41,40 @@ export const ar: Dictionary = {
     ],
     evalNote: "بيانات التقييم اصطناعية وموسومة كذلك.",
   },
+  expertise: {
+    cards: [
+      {
+        title: "الذكاء الاصطناعي التطبيقي",
+        body: "تطبيقات نماذج لغة كبيرة مع التقييم والحواجز الوقائية والموافقة البشرية — ليست مجرد أغلفة لروبوتات محادثة.",
+        tags: ["RAG", "LangChain", "Ollama", "MCP", "تقييم LLM"],
+      },
+      {
+        title: "التطوير الشامل (Full-Stack)",
+        body: "واجهات أمامية مكتوبة الأنواع وواجهات خلفية موثّقة، تُسلَّم مع الاختبارات وDocker وCI.",
+        tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+      },
+      {
+        title: "الجوال وبرمجيات الأعمال",
+        body: "تطبيقات Flutter ومنصات عملاء تتعامل مع استفسارات وحجوزات وعمليات حقيقية.",
+        tags: ["Flutter", "Firebase", "الأتمتة", "سير عمل WhatsApp"],
+      },
+    ],
+  },
   sections: {
+    expertiseEyebrow: "خبرتي المتخصصة",
+    expertiseTitle: "الخبرة المتخصصة",
     projectsEyebrow: "أعمال مختارة",
     projectsTitle: "المشاريع",
     projectsIntro: "",
     clientTitle: "أعمال العملاء · EvolveMyCo",
     otherTitle: "مشاريع أخرى",
+    filters: {
+      all: "الكل",
+      ai: "الذكاء الاصطناعي التطبيقي",
+      client: "أعمال العملاء",
+      web: "الويب",
+      mobile: "الجوال",
+    },
     buildingEyebrow: "أبني حاليًا",
     buildingTitle: "قيد التنفيذ",
     buildingIntro: "",

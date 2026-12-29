@@ -14,6 +14,7 @@ export const en = {
     skipToContent: "Skip to content",
     nav: {
       projects: "Work",
+      expertise: "Expertise",
       building: "Building",
       howIBuild: "Approach",
       skills: "Skills",
@@ -44,12 +45,40 @@ export const en = {
     ],
     evalNote: "Evaluation data is synthetic and labelled as such.",
   },
+  expertise: {
+    cards: [
+      {
+        title: "Applied AI",
+        body: "LLM applications with evaluation, guardrails, and human approval — not chatbot wrappers.",
+        tags: ["RAG", "LangChain", "Ollama", "MCP", "LLM evaluation"],
+      },
+      {
+        title: "Full-Stack Development",
+        body: "Typed frontends and validated backends, shipped with tests, Docker, and CI.",
+        tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+      },
+      {
+        title: "Mobile & Business Software",
+        body: "Flutter apps and client platforms that handle real enquiries, bookings, and operations.",
+        tags: ["Flutter", "Firebase", "Automation", "WhatsApp workflows"],
+      },
+    ],
+  },
   sections: {
+    expertiseEyebrow: "My expertise",
+    expertiseTitle: "Expertise",
     projectsEyebrow: "Selected work",
     projectsTitle: "Projects",
     projectsIntro: "",
     clientTitle: "Client work · EvolveMyCo",
     otherTitle: "More projects",
+    filters: {
+      all: "All",
+      ai: "Applied AI",
+      client: "Client Work",
+      web: "Web",
+      mobile: "Mobile",
+    },
     buildingEyebrow: "Currently building",
     buildingTitle: "In progress",
     buildingIntro: "",

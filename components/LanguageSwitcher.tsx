@@ -25,8 +25,8 @@ export default function LanguageSwitcher({
               aria-current={locale === current ? "true" : undefined}
               className={
                 locale === current
-                  ? "rounded-md px-2 py-1 font-semibold text-navy-900 underline decoration-accent-600 decoration-2 underline-offset-4"
-                  : "rounded-md px-2 py-1 font-medium text-muted transition-colors hover:text-navy-900"
+                  ? "rounded-md px-1.5 py-1 font-semibold text-white underline decoration-accent-400 decoration-2 underline-offset-4"
+                  : "rounded-md px-1.5 py-1 font-medium text-faint transition-colors hover:text-slate-100"
               }
             >
               {localeNames[locale]}

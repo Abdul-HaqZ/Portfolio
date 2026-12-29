@@ -2,10 +2,8 @@ import { en, type Dictionary } from "./en";
 import { de } from "./de";
 import { ur } from "./ur";
 import { ar } from "./ar";
-import { it } from "./it";
-import { zh } from "./zh";
 
-export const locales = ["en", "de", "ur", "ar", "it", "zh"] as const;
+export const locales = ["en", "de", "ur", "ar"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -15,8 +13,6 @@ export const localeNames: Record<Locale, string> = {
   de: "Deutsch",
   ur: "اردو",
   ar: "العربية",
-  it: "Italiano",
-  zh: "中文",
 };
 
 export const rtlLocales: Locale[] = ["ur", "ar"];
@@ -27,7 +23,7 @@ export function isLocale(value: string): value is Locale {
 
 export type { Dictionary };
 
-const dictionaries: Record<Locale, Dictionary> = { en, de, ur, ar, it, zh };
+const dictionaries: Record<Locale, Dictionary> = { en, de, ur, ar };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];

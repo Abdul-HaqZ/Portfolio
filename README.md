@@ -10,7 +10,7 @@ local screenshots only, so the site makes no third-party requests.
 
 ## Languages (i18n)
 
-Six locales with locale-prefixed routing and a header language switcher
+Four locales with locale-prefixed routing and a header language switcher
 (preserves the current page):
 
 | Locale | URL | Direction |
@@ -19,12 +19,10 @@ Six locales with locale-prefixed routing and a header language switcher
 | Deutsch | `/de` | LTR |
 | اردو (Urdu) | `/ur` | RTL |
 | العربية (Arabic) | `/ar` | RTL |
-| Italiano | `/it` | LTR |
-| 中文 (Mandarin, Simplified) | `/zh` | LTR |
 
 All user-facing content is translated per locale, including metadata,
 case-study pages, and screenshot alt text. Dictionaries live in
-`lib/i18n/{en,de,ur,ar,it,zh}.ts`, typed against the English source
+`lib/i18n/{en,de,ur,ar}.ts`, typed against the English source
 (`Dictionary` type), so a missing string fails type-check. Routing is
 `app/[locale]/...` plus `middleware.ts` redirecting unprefixed paths to
 `/en/...`. Urdu/Arabic render with `lang` + `dir="rtl"` on `<html>` and
@@ -93,7 +91,7 @@ This is a standard Next.js app; Vercel needs no custom build settings.
 3. Optional environment variable: `NEXT_PUBLIC_SITE_URL` = the production URL
    (e.g. `https://portfolio-da5c.vercel.app`). Used for canonical/OG URLs,
    sitemap, and robots. Defaults to `https://portfolio-da5c.vercel.app`.
-4. Deploy, then verify: `/` (redirects to `/en`), `/de`, `/ur`, `/ar`, `/it`, `/zh`,
+4. Deploy, then verify: `/` (redirects to `/en`), `/de`, `/ur`, `/ar`,
    `/en/projects/belegpilot`, `/de/projects/anfragepilot`, `/sitemap.xml`,
    `/robots.txt`, and that all
    GitHub/LinkedIn/email links resolve.

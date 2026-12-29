@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
@@ -6,6 +6,11 @@ import Footer from "@/components/Footer";
 import { site } from "@/lib/content";
 import { getDictionary, isLocale, locales, rtlLocales } from "@/lib/i18n";
 import "../globals.css";
+
+export const viewport: Viewport = {
+  themeColor: "#05080F",
+  colorScheme: "dark",
+};
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -78,7 +83,7 @@ const personJsonLd = {
   sameAs: [site.github, site.linkedin],
   alumniOf: { "@type": "CollegeOrUniversity", name: "FAST-NUCES, Islamabad" },
   // Truthful language list: Urdu native, English professional, German A1–early A2.
-  // Site translations into Arabic/Italian/Mandarin do not imply fluency.
+  // Site translation into Arabic does not imply fluency.
   knowsLanguage: ["Urdu", "English", "German"],
   address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
 };
@@ -104,7 +109,7 @@ export default async function LocaleLayout({
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent-400 focus:px-4 focus:py-2 focus:font-semibold focus:text-navy-950"
         >
           {dict.ui.skipToContent}
         </a>

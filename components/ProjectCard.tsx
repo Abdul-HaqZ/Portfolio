@@ -5,11 +5,13 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 
 export function MetricTiles({ project }: { project: Project }) {
   return (
-    <dl className="grid grid-cols-1 divide-y divide-line rounded-lg border border-line bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
+    <dl className="grid grid-cols-1 divide-y divide-white/[0.07] rounded-2xl border border-line bg-navy-900/80 shadow-card sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
       {project.evidence.map((m) => (
-        <div key={m.label} className="px-4 py-3">
-          <dd className="font-mono text-xl font-bold tracking-tight text-navy-900">{m.value}</dd>
-          <dt className="text-[13px] font-semibold text-ink">{m.label}</dt>
+        <div key={m.label} className="px-6 py-5">
+          <dd className="font-mono text-3xl font-bold tracking-tight text-white" dir="ltr">
+            {m.value}
+          </dd>
+          <dt className="mt-1 text-sm font-semibold text-slate-200">{m.label}</dt>
           <dd className="text-xs text-muted">{m.basis}</dd>
         </div>
       ))}
@@ -29,33 +31,107 @@ export function StackChips({ stack, label }: { stack: string[]; label: string })
   );
 }
 
-function CardActions({
+/** Elegant fallback visual when a project has no screenshot:
+ *  navy/teal gradient, grid texture, large monogram. */
+export function ProjectVisual({
+  project,
+  index = 0,
+  sizes = "(max-width: 1024px) 100vw, 620px",
+}: {
+  project: Project;
+  index?: number;
+  sizes?: string;
+}) {
+  if (project.screenshot) {
+    return (
+      <Image
+        src={project.screenshot.src}
+        alt={project.screenshot.alt}
+        width={1440}
+        height={1100}
+        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        sizes={sizes}
+      />
+    );
+  }
+  const monogram = project.name
+    .replace(/&/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+  const gradients = [
+    "radial-gradient(120% 140% at 15% 0%, rgba(45,212,191,0.22) 0%, rgba(10,15,28,0) 55%), linear-gradient(140deg,#0E1B33 0%,#05080F 100%)",
+    "radial-gradient(120% 140% at 85% 10%, rgba(45,212,191,0.16) 0%, rgba(10,15,28,0) 55%), linear-gradient(210deg,#0C1830 0%,#05080F 100%)",
+    "radial-gradient(130% 150% at 50% 110%, rgba(45,212,191,0.18) 0%, rgba(10,15,28,0) 60%), linear-gradient(160deg,#0A1428 0%,#05080F 100%)",
+  ];
+  return (
+    <div
+      aria-hidden="true"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden"
+      style={{ background: gradients[index % gradients.length] }}
+    >
+      <div className="bg-grid absolute inset-0 opacity-70 [mask-image:radial-gradient(70%_70%_at_50%_50%,black,transparent)]" />
+      <span
+        dir="ltr"
+        className="relative font-mono text-7xl font-bold tracking-tight text-white/90 transition-transform duration-700 ease-out group-hover:scale-105 sm:text-8xl"
+      >
+        {monogram}
+        <span className="text-accent-400">.</span>
+      </span>
+    </div>
+  );
+}
+
+export function CardActions({
   project,
   locale,
-  dict,
+  labels,
 }: {
   project: Project;
   locale: Locale;
-  dict: Dictionary;
+  labels: { liveDemo: string; viewCode: string; caseStudy: string };
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
       {project.live && (
-        <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn-accent">
-          {dict.ui.liveDemo}
+        <a
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-accent-400 px-4 py-2 text-[13px] font-semibold text-navy-950 transition-all duration-300 hover:bg-accent-300 hover:shadow-glow"
+        >
+          {labels.liveDemo}
           <span aria-hidden="true">↗</span>
         </a>
       )}
       {project.detailPage && (
-        <Link href={`/${locale}/projects/${project.slug}`} className="btn-primary">
-          {dict.ui.caseStudy}
-          <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+        <Link
+          href={`/${locale}/projects/${project.slug}`}
+          className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-accent-300"
+        >
+          {labels.caseStudy}
+          <span
+            aria-hidden="true"
+            className="text-accent-400 transition-transform duration-300 group-hover/link:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5"
+          >
+            →
+          </span>
         </Link>
       )}
       {project.github && (
-        <a href={project.github} target="_blank" rel="noreferrer" className="btn-secondary">
-          {dict.ui.viewCode}
-          <span aria-hidden="true">↗</span>
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-300 transition-colors hover:text-white"
+        >
+          {labels.viewCode}
+          <span aria-hidden="true" className="text-faint">
+            ↗
+          </span>
         </a>
       )}
     </div>
@@ -66,80 +142,46 @@ export default function ProjectCard({
   project,
   locale,
   dict,
-  featured = false,
+  index = 0,
 }: {
   project: Project;
   locale: Locale;
   dict: Dictionary;
-  featured?: boolean;
+  index?: number;
 }) {
-  if (featured) {
-    return (
-      <article className="card overflow-hidden transition-shadow hover:shadow-lift lg:grid lg:grid-cols-2">
-        {project.screenshot && (
-          <div className="border-b border-line bg-surface lg:border-b-0 lg:border-e">
-            <Image
-              src={project.screenshot.src}
-              alt={project.screenshot.alt}
-              width={1440}
-              height={1100}
-              className="aspect-[16/10] h-full w-full object-cover object-top lg:aspect-auto"
-              sizes="(max-width: 1024px) 100vw, 576px"
-            />
-          </div>
-        )}
-        <div className="flex flex-col gap-4 p-6 sm:p-8">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <p className="eyebrow">{project.kind}</p>
-              <span className="rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-700">
-                {project.statusLabel}
-              </span>
-            </div>
-            <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-navy-900">{project.name}</h3>
-          </div>
-          <p className="leading-relaxed text-ink">{project.summary}</p>
-          <MetricTiles project={project} />
-          <StackChips stack={project.stack} label={dict.ui.stackLabel} />
-          <div className="mt-auto pt-1">
-            <CardActions project={project} locale={locale} dict={dict} />
-          </div>
-        </div>
-      </article>
-    );
-  }
-
   return (
-    <article className="card flex h-full flex-col overflow-hidden transition-shadow hover:shadow-lift">
-      {project.screenshot && (
-        <div className="border-b border-line bg-surface">
-          <Image
-            src={project.screenshot.src}
-            alt={project.screenshot.alt}
-            width={1440}
-            height={1100}
-            className="aspect-[16/8] w-full object-cover object-top"
-            sizes="(max-width: 1024px) 100vw, 576px"
-          />
-        </div>
-      )}
-      <div className="flex flex-1 flex-col gap-3.5 p-6">
+    <article className="card group flex h-full flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-400/30 hover:shadow-lift">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.07] bg-navy-800">
+        <ProjectVisual project={project} index={index} />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
+        />
+        <span className="badge absolute start-4 top-4">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-400" />
+          {project.statusLabel}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-3.5 p-6 sm:p-7">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <p className="eyebrow">{project.kind}</p>
-            <span className="rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-700">
-              {project.statusLabel}
-            </span>
-          </div>
-          <h3 className="mt-1.5 font-display text-xl font-bold tracking-tight text-navy-900">{project.name}</h3>
+          <p className="eyebrow">{project.kind}</p>
+          <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white">{project.name}</h3>
         </div>
-        <p className="text-[15px] leading-relaxed text-ink">{project.summary}</p>
-        <p className="text-[13px] text-muted">
-          {project.evidence.map((m) => `${m.value} ${m.label}`).join("  ·  ")}
-        </p>
+        <p className="text-[15px] leading-relaxed text-slate-300">{project.summary}</p>
+        <ul className="space-y-1 border-t border-white/[0.07] pt-3.5 text-[13px]">
+          {project.evidence.map((m) => (
+            <li key={m.label} className="flex flex-wrap items-baseline gap-x-2">
+              <span className="font-mono font-bold text-accent-300" dir="ltr">
+                {m.value}
+              </span>
+              <span className="font-medium text-slate-200">{m.label}</span>
+              <span className="text-faint">· {m.basis}</span>
+            </li>
+          ))}
+        </ul>
         <StackChips stack={project.stack} label={dict.ui.stackLabel} />
         <div className="mt-auto pt-2">
-          <CardActions project={project} locale={locale} dict={dict} />
+          <CardActions project={project} locale={locale} labels={dict.ui} />
         </div>
       </div>
     </article>
