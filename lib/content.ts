@@ -32,6 +32,7 @@ export interface Project {
   name: string;
   kind: string;
   status: "flagship" | "project" | "client" | "building";
+  statusLabel: string;
   summary: string;
   problem: string;
   architecture: string[];
@@ -50,6 +51,7 @@ export const projects: Project[] = [
     name: "BelegPilot",
     kind: "E-invoicing workflow",
     status: "flagship",
+    statusLabel: "Live demo",
     summary: "German supplier invoices → validated structured data for XRechnung/ZUGFeRD workflows, with human review.",
     problem:
       "Supplier invoices arrive as messy PDFs and scans. Silent extraction errors corrupt totals, VAT, and IBANs. BelegPilot validates first and asks a human before export.",
@@ -82,6 +84,7 @@ export const projects: Project[] = [
     name: "AnfragePilot",
     kind: "Enquiry-to-CRM agent",
     status: "flagship",
+    statusLabel: "Live demo",
     summary: "German customer enquiries → structured CRM leads and Sie/du-correct reply drafts. Human approval required.",
     problem:
       "Enquiries get lost in inboxes; generic agents use the wrong register and invent prices or promises. AnfragePilot makes the guardrails the product.",
@@ -114,6 +117,7 @@ export const projects: Project[] = [
     name: "Modern Rice & General Mills",
     kind: "EvolveMyCo client platform",
     status: "client",
+    statusLabel: "In development with client",
     summary: "Heritage-led website for a rice business: story, products, FAQ, and a secure enquiry workflow.",
     problem: "A trust-based business with no digital presence. The site answers customer questions up front and routes enquiries without interrupting operations.",
     architecture: [
@@ -132,10 +136,35 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "rana-japan-international",
+    name: "Rana Japan International",
+    kind: "EvolveMyCo client project",
+    status: "client",
+    statusLabel: "Prototype · pitch stage",
+    summary: "Japanese car imports for Uganda: branding, filterable inventory, WhatsApp-first booking.",
+    problem: "Buyers search on phones, compare, then message on WhatsApp. The prototype makes stock findable and enquiries structured.",
+    architecture: [
+      "Next.js/TypeScript inventory with search, filters, car detail pages",
+      "Booking API: validation, honeypot, rate limiting; Supabase-ready schema",
+      "Branding, logo concepts, Google/Maps local presence plan",
+    ],
+    evidence: [
+      { value: "12", label: "sample cars", basis: "labelled demo inventory" },
+      { value: "22", label: "routes built", basis: "inventory, detail, booking" },
+    ],
+    honestLimits: ["Prototype at pitch stage; sample inventory, business details to confirm."],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase-ready"],
+    screenshot: {
+      src: "/screenshots/rana-japan-international.png",
+      alt: "Rana Japan International prototype homepage with sample inventory",
+    },
+  },
+  {
     slug: "medmappk",
     name: "MedMapPk",
     kind: "Emergency-dispatch app",
     status: "project",
+    statusLabel: "Prototype",
     summary: "Flutter app connecting patients, volunteers, and ambulances with maps, routing, and realtime requests.",
     problem: "In an emergency, finding nearby help fast is the product. Roles and request state are modelled first-class.",
     architecture: [
@@ -153,6 +182,7 @@ export const projects: Project[] = [
     name: "AI Puzzle Solver",
     kind: "Classical AI search",
     status: "project",
+    statusLabel: "Course project",
     summary: "Sudoku and 8-puzzle solvers comparing search strategies, served by a Flask API.",
     problem: "Competing strategies on the same problem, so behaviour can be compared — not one solver that happens to work.",
     architecture: [
@@ -169,6 +199,7 @@ export const projects: Project[] = [
     name: "Featured Events Web",
     kind: "Frontend engineering",
     status: "project",
+    statusLabel: "Sample data",
     summary: "Events listing interface in React, TypeScript, Vite, and Tailwind. Sample data, labelled.",
     problem: "Reusable listing-and-detail component patterns, the same base used for EvolveMyCo client sites.",
     architecture: ["React + TypeScript components", "Vite build, Tailwind design system"],
@@ -177,16 +208,56 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     github: "https://github.com/Abdul-HaqZ/featured-events-web",
   },
+  {
+    slug: "weather-dashboard-chatbot",
+    name: "Weather Dashboard Chatbot",
+    kind: "Web app + AI chat",
+    status: "project",
+    statusLabel: "GitHub",
+    summary: "5-day weather forecast, Chart.js visualisations, and a Gemini-powered chatbot.",
+    problem: "Forecast data presented clearly, with a chat layer for follow-up questions.",
+    architecture: ["Vanilla JavaScript, OpenWeather API", "Chart.js charts; Gemini chatbot"],
+    evidence: [{ value: "5-day", label: "forecast", basis: "OpenWeather data" }],
+    honestLimits: ["Live deployment pending API key rotation."],
+    stack: ["JavaScript", "OpenWeather API", "Chart.js", "Gemini"],
+    github: "https://github.com/Abdul-HaqZ/weather-dashboard-chatbot",
+  },
+  {
+    slug: "mern-notes-app-devops",
+    name: "MERN Notes App — DevOps",
+    kind: "Deployment engineering",
+    status: "project",
+    statusLabel: "GitHub",
+    summary: "Docker, Kubernetes, and GitHub Actions CI/CD around a MERN notes app. Original app by atanu3000; deployment layer mine.",
+    problem: "Taking an existing app to a repeatable, automated deployment pipeline.",
+    architecture: ["Dockerfiles for React, Express, MongoDB", "Kubernetes manifests; GitHub Actions workflow"],
+    evidence: [{ value: "3", label: "services containerised", basis: "frontend, API, database" }],
+    honestLimits: ["Deployment project; original application credited to atanu3000."],
+    stack: ["Docker", "Kubernetes", "GitHub Actions", "React", "Express", "MongoDB"],
+    github: "https://github.com/Abdul-HaqZ/mern-notes-app-devops",
+  },
 ];
 
 export const building = [
   {
     name: "Prüfstand",
+    status: "In development",
     description: "German LLM evaluation and red-team harness: extraction, register, injection, and PII-leak tests in CI.",
   },
   {
     name: "REQ2Design v2",
+    status: "Rebuild",
     description: "Requirements → SRS with source-quote traceability, ambiguity flags, deterministic UML, gold-set evaluation.",
+  },
+  {
+    name: "TailorHub",
+    status: "Product initiative",
+    description: "Helping local tailoring businesses become discoverable and bookable online.",
+  },
+  {
+    name: "ProteinPocket",
+    status: "Rebuild",
+    description: "Offline-first AI nutrition assistant. Rebuilding with measured evaluation before publishing.",
   },
 ];
 

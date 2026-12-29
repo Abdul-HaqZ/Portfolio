@@ -45,7 +45,8 @@ export const ur: Dictionary = {
     projectsEyebrow: "منتخب کام",
     projectsTitle: "منصوبے",
     projectsIntro: "",
-    clientTitle: "مزید کام",
+    clientTitle: "کلائنٹ کام · EvolveMyCo",
+    otherTitle: "مزید منصوبے",
     buildingEyebrow: "اس وقت زیرِ تیاری",
     buildingTitle: "جاری کام",
     buildingIntro: "",
@@ -83,6 +84,7 @@ export const ur: Dictionary = {
       name: "BelegPilot",
       kind: "ای-انوائسنگ ورک فلو",
       status: "flagship",
+      statusLabel: "لائیو ڈیمو",
       summary:
         "جرمن سپلائر انوائسز → XRechnung/ZUGFeRD ورک فلو کے لیے توثیق شدہ منظم ڈیٹا، انسانی جائزے کے ساتھ۔",
       problem:
@@ -120,6 +122,7 @@ export const ur: Dictionary = {
       name: "AnfragePilot",
       kind: "استفسار سے CRM تک ایجنٹ",
       status: "flagship",
+      statusLabel: "لائیو ڈیمو",
       summary:
         "جرمن گاہک استفسارات → منظم CRM لیڈز اور Sie/du درست جوابی مسودے۔ انسانی منظوری لازمی۔",
       problem:
@@ -157,6 +160,7 @@ export const ur: Dictionary = {
       name: "Modern Rice & General Mills",
       kind: "EvolveMyCo کلائنٹ پلیٹ فارم",
       status: "client",
+      statusLabel: "کلائنٹ کے ساتھ زیرِ تیاری",
       summary:
         "چاول کے کاروبار کے لیے ورثے پر مبنی ویب سائٹ: کہانی، مصنوعات، FAQ اور محفوظ استفسار ورک فلو۔",
       problem:
@@ -177,10 +181,37 @@ export const ur: Dictionary = {
       },
     },
     {
+      slug: "rana-japan-international",
+      name: "Rana Japan International",
+      kind: "EvolveMyCo کلائنٹ منصوبہ",
+      status: "client",
+      statusLabel: "پروٹوٹائپ · پچ مرحلہ",
+      summary:
+        "یوگنڈا کے لیے جاپانی کاروں کی درآمد: برانڈنگ، فلٹر کے قابل انوینٹری، WhatsApp پر مبنی بکنگ۔",
+      problem:
+        "خریدار فون پر تلاش کرتے، موازنہ کرتے، پھر WhatsApp پر پیغام بھیجتے ہیں۔ پروٹوٹائپ اسٹاک کو قابلِ تلاش اور استفسارات کو منظم بناتا ہے۔",
+      architecture: [
+        "تلاش، فلٹرز اور کار تفصیل صفحات کے ساتھ Next.js/TypeScript انوینٹری",
+        "بکنگ API: توثیق، ہنی پاٹ، شرح کی حد؛ Supabase کے لیے تیار اسکیما",
+        "برانڈنگ، لوگو تصورات، Google/Maps مقامی موجودگی کا منصوبہ",
+      ],
+      evidence: [
+        { value: "12", label: "نمونہ کاریں", basis: "لیبل شدہ ڈیمو انوینٹری" },
+        { value: "22", label: "بنائے گئے روٹس", basis: "انوینٹری، تفصیل، بکنگ" },
+      ],
+      honestLimits: ["پچ مرحلے پر پروٹوٹائپ؛ نمونہ انوینٹری، کاروباری تفصیلات کی تصدیق باقی۔"],
+      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase-ready"],
+      screenshot: {
+        src: "/screenshots/rana-japan-international.png",
+        alt: "Rana Japan International پروٹوٹائپ ہوم پیج، نمونہ انوینٹری کے ساتھ",
+      },
+    },
+    {
       slug: "medmappk",
       name: "MedMapPk",
       kind: "ہنگامی ترسیل ایپ",
       status: "project",
+      statusLabel: "پروٹوٹائپ",
       summary:
         "مریضوں، رضاکاروں اور ایمبولینسوں کو نقشوں، راستے اور حقیقی وقت درخواستوں سے جوڑنے والی Flutter ایپ۔",
       problem:
@@ -200,6 +231,7 @@ export const ur: Dictionary = {
       name: "AI Puzzle Solver",
       kind: "کلاسیکی AI تلاش",
       status: "project",
+      statusLabel: "کورس منصوبہ",
       summary:
         "تلاش حکمتِ عملیوں کا موازنہ کرنے والے Sudoku اور 8-puzzle حل کنندہ، Flask API کے ذریعے۔",
       problem:
@@ -218,6 +250,7 @@ export const ur: Dictionary = {
       name: "Featured Events Web",
       kind: "فرنٹ اینڈ انجینئرنگ",
       status: "project",
+      statusLabel: "نمونہ ڈیٹا",
       summary:
         "React، TypeScript، Vite اور Tailwind میں تقریبات فہرست انٹرفیس۔ نمونہ ڈیٹا، لیبل شدہ۔",
       problem:
@@ -228,17 +261,62 @@ export const ur: Dictionary = {
       stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
       github: "https://github.com/Abdul-HaqZ/featured-events-web",
     },
+    {
+      slug: "weather-dashboard-chatbot",
+      name: "Weather Dashboard Chatbot",
+      kind: "ویب ایپ + AI چیٹ",
+      status: "project",
+      statusLabel: "GitHub",
+      summary: "5 روزہ موسمی پیش گوئی، Chart.js بصری پیشکش اور Gemini پر مبنی چیٹ بوٹ۔",
+      problem: "پیش گوئی کا ڈیٹا واضح انداز میں، مزید سوالات کے لیے چیٹ کی تہہ کے ساتھ۔",
+      architecture: ["سادہ JavaScript، OpenWeather API", "Chart.js چارٹس؛ Gemini چیٹ بوٹ"],
+      evidence: [{ value: "5 روزہ", label: "پیش گوئی", basis: "OpenWeather ڈیٹا" }],
+      honestLimits: ["API کلید تبدیل ہونے تک لائیو تعیناتی زیرِ التوا۔"],
+      stack: ["JavaScript", "OpenWeather API", "Chart.js", "Gemini"],
+      github: "https://github.com/Abdul-HaqZ/weather-dashboard-chatbot",
+    },
+    {
+      slug: "mern-notes-app-devops",
+      name: "MERN Notes App — DevOps",
+      kind: "تعیناتی انجینئرنگ",
+      status: "project",
+      statusLabel: "GitHub",
+      summary:
+        "MERN نوٹس ایپ کے گرد Docker، Kubernetes اور GitHub Actions CI/CD۔ اصل ایپ atanu3000 کی؛ تعیناتی کی تہہ میری۔",
+      problem: "موجودہ ایپ کو دہرائی جا سکنے والی، خودکار تعیناتی پائپ لائن تک لے جانا۔",
+      architecture: [
+        "React، Express اور MongoDB کے لیے Dockerfiles",
+        "Kubernetes مینی فیسٹس؛ GitHub Actions ورک فلو",
+      ],
+      evidence: [{ value: "3", label: "کنٹینرائزڈ سروسز", basis: "فرنٹ اینڈ، API، ڈیٹا بیس" }],
+      honestLimits: ["تعیناتی منصوبہ؛ اصل ایپلیکیشن کا کریڈٹ atanu3000 کو۔"],
+      stack: ["Docker", "Kubernetes", "GitHub Actions", "React", "Express", "MongoDB"],
+      github: "https://github.com/Abdul-HaqZ/mern-notes-app-devops",
+    },
   ],
   building: [
     {
       name: "Prüfstand",
+      status: "زیرِ تیاری",
       description:
         "جرمن LLM جانچ اور ریڈ ٹیم ہارنس: CI میں اخراج، اسلوب، انجیکشن اور PII رساؤ ٹیسٹ۔",
     },
     {
       name: "REQ2Design v2",
+      status: "دوبارہ تعمیر",
       description:
         "ضروریات → SRS، ماخذ اقتباس سراغ، ابہام نشانات، متعین UML اور گولڈ سیٹ جانچ کے ساتھ۔",
+    },
+    {
+      name: "TailorHub",
+      status: "مصنوعاتی اقدام",
+      description: "مقامی درزی کاروباروں کو آن لائن قابلِ دریافت اور قابلِ بکنگ بنانے میں مدد۔",
+    },
+    {
+      name: "ProteinPocket",
+      status: "دوبارہ تعمیر",
+      description:
+        "آف لائن-اول AI غذائی معاون۔ اشاعت سے پہلے ناپی گئی جانچ کے ساتھ دوبارہ تعمیر جاری۔",
     },
   ],
   principles: [

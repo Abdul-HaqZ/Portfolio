@@ -31,7 +31,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const dict = getDictionary(locale);
   const s = dict.sections;
   const flagships = dict.projects.filter((p) => p.status === "flagship");
-  const rest = dict.projects.filter((p) => p.status !== "flagship");
+  const clientWork = dict.projects.filter((p) => p.status === "client");
+  const otherProjects = dict.projects.filter((p) => p.status === "project");
 
   return (
     <>
@@ -90,7 +91,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         <h3 className="mt-12 text-sm font-semibold uppercase tracking-wider text-muted">{s.clientTitle}</h3>
         <div className="mt-5 grid gap-6 md:grid-cols-2">
-          {rest.map((p) => (
+          {clientWork.map((p) => (
+            <ProjectCard key={p.slug} project={p} locale={locale} dict={dict} />
+          ))}
+        </div>
+
+        <h3 className="mt-12 text-sm font-semibold uppercase tracking-wider text-muted">{s.otherTitle}</h3>
+        <div className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {otherProjects.map((p) => (
             <ProjectCard key={p.slug} project={p} locale={locale} dict={dict} />
           ))}
         </div>
@@ -100,13 +108,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="building" className="scroll-mt-24 border-y border-line bg-surface">
         <div className="mx-auto max-w-site px-5 py-14 sm:px-8 sm:py-16">
           <SectionHeading index="02" eyebrow={s.buildingEyebrow} title={s.buildingTitle} />
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {dict.building.map((b) => (
               <article key={b.name} className="card p-6">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-start justify-between gap-3">
                   <h3 className="font-display text-xl font-bold tracking-tight text-navy-900">{b.name}</h3>
-                  <span className="rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-700">
-                    {s.buildingBadge}
+                  <span className="shrink-0 rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-700">
+                    {b.status}
                   </span>
                 </div>
                 <p className="mt-2.5 leading-relaxed text-ink">{b.description}</p>

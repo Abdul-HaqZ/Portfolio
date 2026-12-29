@@ -44,7 +44,8 @@ export const de: Dictionary = {
     projectsEyebrow: "Ausgewählte Arbeiten",
     projectsTitle: "Projekte",
     projectsIntro: "",
-    clientTitle: "Weitere Arbeiten",
+    clientTitle: "Kundenarbeit · EvolveMyCo",
+    otherTitle: "Weitere Projekte",
     buildingEyebrow: "Aktuell in Entwicklung",
     buildingTitle: "In Arbeit",
     buildingIntro: "",
@@ -82,6 +83,7 @@ export const de: Dictionary = {
       name: "BelegPilot",
       kind: "E-Rechnungs-Workflow",
       status: "flagship",
+      statusLabel: "Live-Demo",
       summary:
         "Deutsche Lieferantenrechnungen → validierte strukturierte Daten für XRechnung/ZUGFeRD-Workflows, mit menschlicher Prüfung.",
       problem:
@@ -115,6 +117,7 @@ export const de: Dictionary = {
       name: "AnfragePilot",
       kind: "Anfrage-zu-CRM-Agent",
       status: "flagship",
+      statusLabel: "Live-Demo",
       summary:
         "Deutsche Kundenanfragen → strukturierte CRM-Leads und Sie-/du-korrekte Antwortentwürfe. Menschliche Freigabe erforderlich.",
       problem:
@@ -152,6 +155,7 @@ export const de: Dictionary = {
       name: "Modern Rice & General Mills",
       kind: "EvolveMyCo-Kundenplattform",
       status: "client",
+      statusLabel: "In Entwicklung mit dem Kunden",
       summary:
         "Von der Unternehmensgeschichte geprägte Website für ein Reisunternehmen: Geschichte, Produkte, FAQ und sicherer Anfrage-Workflow.",
       problem:
@@ -176,10 +180,37 @@ export const de: Dictionary = {
       },
     },
     {
+      slug: "rana-japan-international",
+      name: "Rana Japan International",
+      kind: "EvolveMyCo-Kundenprojekt",
+      status: "client",
+      statusLabel: "Prototyp · Pitch-Phase",
+      summary:
+        "Japanische Autoimporte für Uganda: Branding, filterbarer Fahrzeugbestand, Buchung per WhatsApp.",
+      problem:
+        "Käufer suchen auf dem Handy, vergleichen und schreiben dann per WhatsApp. Der Prototyp macht den Bestand auffindbar und Anfragen strukturiert.",
+      architecture: [
+        "Next.js/TypeScript-Bestand mit Suche, Filtern und Fahrzeug-Detailseiten",
+        "Buchungs-API: Validierung, Honeypot, Ratenbegrenzung; Supabase-fähiges Schema",
+        "Branding, Logo-Konzepte, Plan für lokale Präsenz auf Google/Maps",
+      ],
+      evidence: [
+        { value: "12", label: "Beispielfahrzeuge", basis: "gekennzeichneter Demo-Bestand" },
+        { value: "22", label: "umgesetzte Routen", basis: "Bestand, Detail, Buchung" },
+      ],
+      honestLimits: ["Prototyp in der Pitch-Phase; Beispielbestand, Geschäftsdaten zu bestätigen."],
+      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase-fähig"],
+      screenshot: {
+        src: "/screenshots/rana-japan-international.png",
+        alt: "Startseite des Prototyps von Rana Japan International mit Beispielbestand",
+      },
+    },
+    {
       slug: "medmappk",
       name: "MedMapPk",
       kind: "App für Notfalldisposition",
       status: "project",
+      statusLabel: "Prototyp",
       summary:
         "Flutter-App, die Patienten, Freiwillige und Krankenwagen mit Karten, Routenführung und Echtzeit-Anfragen verbindet.",
       problem:
@@ -199,6 +230,7 @@ export const de: Dictionary = {
       name: "AI Puzzle Solver",
       kind: "Klassische KI-Suche",
       status: "project",
+      statusLabel: "Kursprojekt",
       summary: "Sudoku- und 8-Puzzle-Löser zum Vergleich von Suchstrategien, bereitgestellt über eine Flask-API.",
       problem:
         "Konkurrierende Strategien für dasselbe Problem, sodass sich ihr Verhalten vergleichen lässt — nicht ein Löser, der zufällig funktioniert.",
@@ -216,6 +248,7 @@ export const de: Dictionary = {
       name: "Featured Events Web",
       kind: "Frontend-Entwicklung",
       status: "project",
+      statusLabel: "Beispieldaten",
       summary:
         "Oberfläche zur Auflistung von Veranstaltungen in React, TypeScript, Vite und Tailwind. Beispieldaten, gekennzeichnet.",
       problem:
@@ -226,17 +259,62 @@ export const de: Dictionary = {
       stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
       github: "https://github.com/Abdul-HaqZ/featured-events-web",
     },
+    {
+      slug: "weather-dashboard-chatbot",
+      name: "Weather Dashboard Chatbot",
+      kind: "Web-App + KI-Chat",
+      status: "project",
+      statusLabel: "GitHub",
+      summary: "5-Tage-Wettervorhersage, Chart.js-Visualisierungen und ein Chatbot auf Gemini-Basis.",
+      problem: "Vorhersagedaten klar dargestellt, mit Chat-Ebene für Rückfragen.",
+      architecture: ["Vanilla JavaScript, OpenWeather-API", "Chart.js-Diagramme; Gemini-Chatbot"],
+      evidence: [{ value: "5-Tage", label: "Vorhersage", basis: "OpenWeather-Daten" }],
+      honestLimits: ["Live-Bereitstellung nach Rotation des API-Schlüssels ausstehend."],
+      stack: ["JavaScript", "OpenWeather API", "Chart.js", "Gemini"],
+      github: "https://github.com/Abdul-HaqZ/weather-dashboard-chatbot",
+    },
+    {
+      slug: "mern-notes-app-devops",
+      name: "MERN Notes App — DevOps",
+      kind: "Deployment-Engineering",
+      status: "project",
+      statusLabel: "GitHub",
+      summary:
+        "Docker, Kubernetes und GitHub Actions CI/CD rund um eine MERN-Notiz-App. Original-App von atanu3000; Deployment-Ebene von mir.",
+      problem: "Eine bestehende App in eine wiederholbare, automatisierte Deployment-Pipeline überführen.",
+      architecture: [
+        "Dockerfiles für React, Express und MongoDB",
+        "Kubernetes-Manifeste; GitHub-Actions-Workflow",
+      ],
+      evidence: [{ value: "3", label: "containerisierte Dienste", basis: "Frontend, API, Datenbank" }],
+      honestLimits: ["Deployment-Projekt; Originalanwendung wird atanu3000 zugeschrieben."],
+      stack: ["Docker", "Kubernetes", "GitHub Actions", "React", "Express", "MongoDB"],
+      github: "https://github.com/Abdul-HaqZ/mern-notes-app-devops",
+    },
   ],
   building: [
     {
       name: "Prüfstand",
+      status: "In Entwicklung",
       description:
         "Deutsches Testsystem für LLM-Evaluation und Red-Teaming: Tests zu Extraktion, Anrede, Injection und PII-Lecks in der CI.",
     },
     {
       name: "REQ2Design v2",
+      status: "Neuentwicklung",
       description:
         "Anforderungen → SRS mit Rückverfolgbarkeit über Quellenzitate, Markierungen bei Mehrdeutigkeiten, deterministisches UML, Evaluation an einem Goldstandard-Datensatz.",
+    },
+    {
+      name: "TailorHub",
+      status: "Produktinitiative",
+      description: "Lokalen Schneidereibetrieben helfen, online auffindbar und buchbar zu werden.",
+    },
+    {
+      name: "ProteinPocket",
+      status: "Neuentwicklung",
+      description:
+        "Offline-first KI-Ernährungsassistent. Neuentwicklung mit gemessener Evaluation vor der Veröffentlichung.",
     },
   ],
   principles: [

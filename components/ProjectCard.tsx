@@ -58,11 +58,6 @@ function CardActions({
           <span aria-hidden="true">↗</span>
         </a>
       )}
-      {!project.github && (
-        <span className="rounded-md bg-surface px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
-          {dict.ui.inDevelopmentBadge}
-        </span>
-      )}
     </div>
   );
 }
@@ -95,7 +90,12 @@ export default function ProjectCard({
         )}
         <div className="flex flex-col gap-4 p-6 sm:p-8">
           <div>
-            <p className="eyebrow">{project.kind}</p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="eyebrow">{project.kind}</p>
+              <span className="rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-700">
+                {project.statusLabel}
+              </span>
+            </div>
             <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-navy-900">{project.name}</h3>
           </div>
           <p className="leading-relaxed text-ink">{project.summary}</p>
@@ -125,7 +125,12 @@ export default function ProjectCard({
       )}
       <div className="flex flex-1 flex-col gap-3.5 p-6">
         <div>
-          <p className="eyebrow">{project.kind}</p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <p className="eyebrow">{project.kind}</p>
+            <span className="rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-700">
+              {project.statusLabel}
+            </span>
+          </div>
           <h3 className="mt-1.5 font-display text-xl font-bold tracking-tight text-navy-900">{project.name}</h3>
         </div>
         <p className="text-[15px] leading-relaxed text-ink">{project.summary}</p>
