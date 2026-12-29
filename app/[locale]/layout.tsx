@@ -26,9 +26,7 @@ export async function generateMetadata({
     description: dict.meta.description,
     keywords: [
       "Applied AI",
-      "AI Application Developer",
-      "Germany",
-      "visa support",
+      "Application Developer",
       "Next.js",
       "TypeScript",
       "FastAPI",
@@ -106,7 +104,7 @@ export default async function LocaleLayout({
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-pine-700 focus:px-4 focus:py-2 focus:text-paper-50"
+          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white"
         >
           {dict.ui.skipToContent}
         </a>

@@ -2,93 +2,81 @@ import { building, education, experience, principles, projects, skills } from "@
 
 /**
  * English dictionary — the source every other locale translates.
- * Project/skill/experience data is imported from lib/content.ts so the
- * measured numbers live in exactly one place for English; translators
- * copy this file's structure and translate the strings, keeping proper
- * nouns, tech terms, URLs, and measured numbers unchanged.
+ * Short copy only. The work speaks.
  */
 export const en = {
   meta: {
     title: "Abdul Haq Zulfiqar — Junior Application Developer · Applied AI",
     description:
-      "Applied AI for German business workflows: evaluated, privacy-aware, human-approved. Seeking a full-time role in Germany with visa support. Flagships: BelegPilot (German e-invoicing, human review, measured evaluation) and AnfragePilot (SME enquiry-to-CRM agent with approval gates and an MCP server).",
+      "Junior Application Developer building applied AI and business software. Founder of EvolveMyCo. Selected work: BelegPilot, AnfragePilot, MedMapPk.",
   },
   ui: {
     skipToContent: "Skip to content",
     nav: {
-      projects: "Projects",
+      projects: "Work",
       building: "Building",
-      howIBuild: "How I build",
+      howIBuild: "Approach",
       skills: "Skills",
       experience: "Experience",
       contact: "Contact",
     },
     language: "Language",
     caseStudy: "Case study",
-    viewCode: "View code on GitHub",
-    inDevelopmentBadge: "EvolveMyCo platform — in development",
+    viewCode: "GitHub",
+    inDevelopmentBadge: "In development",
     stackLabel: "Technology stack",
     footerRights: "Founder, EvolveMyCo",
-    footerNote:
-      "Every number on this site is measured and labelled with its basis. Synthetic evaluation data is called synthetic.",
+    footerNote: "Measured results state their basis. Synthetic data is called synthetic.",
   },
   hero: {
-    badge: "Seeking a full-time role in Germany with visa support",
     role: "Junior Application Developer · Applied AI",
     introLead: "I build",
-    introStrong: "applied AI for German business workflows: evaluated, privacy-aware, human-approved.",
-    introRest:
-      "Not chatbot wrappers — validation-first systems with published measurement, approval gates, and honest limits, built with Next.js/TypeScript and FastAPI.",
-    sub: "BS Software Engineering, FAST-NUCES (2026). Currently a Junior Application Developer (JavaScript, SQL, workflow automation, MCP integrations) and founder of EvolveMyCo. English-speaking team preferred; German A1–early A2 (university certificate), improving toward B1.",
-    ctaEvidence: "See the evidence",
+    introStrong: "applied AI and business software — measured, privacy-aware, human-approved.",
+    introRest: "",
+    sub: "BS Software Engineering, FAST-NUCES (2026). Junior Application Developer at Deister Software. Founder of EvolveMyCo.",
+    ctaEvidence: "View work",
     stats: [
-      { v: "92.7%", l: "BelegPilot field accuracy", b: "noisy synthetic German invoices" },
-      { v: "98.1%", l: "AnfragePilot field accuracy", b: "noisy synthetic German enquiries" },
-      { v: "56", l: "flagship backend tests", b: "21 + 35, run in GitHub Actions CI" },
-      { v: "2", l: "public flagship repos", b: "code, eval reports, honest limits" },
+      { v: "92.7%", l: "BelegPilot accuracy", b: "noisy synthetic invoices" },
+      { v: "98.1%", l: "AnfragePilot accuracy", b: "noisy synthetic enquiries" },
+      { v: "56", l: "backend tests", b: "GitHub Actions CI" },
+      { v: "2", l: "public flagship repos", b: "code + eval reports" },
     ],
-    evalNote:
-      "Evaluation data is synthetic and labelled as such in each repository; held-out real-data evaluation is the next step for both flagships.",
+    evalNote: "Evaluation data is synthetic and labelled as such.",
   },
   sections: {
-    projectsEyebrow: "Featured projects",
-    projectsTitle: "Two flagships, built for how German businesses will actually adopt AI",
-    projectsIntro:
-      "Cautiously, with a human approving. Each flagship has a public repository, a labelled evaluation set, published numbers including failures, tests in CI, and its limits stated in the open.",
-    clientTitle: "Client work and supporting projects",
+    projectsEyebrow: "Selected work",
+    projectsTitle: "Projects",
+    projectsIntro: "",
+    clientTitle: "More work",
     buildingEyebrow: "Currently building",
-    buildingTitle: "Next on the bench",
-    buildingIntro: "In progress and labelled as such — no claims until they are built and measured.",
+    buildingTitle: "In progress",
+    buildingIntro: "",
     buildingBadge: "In development",
-    howEyebrow: "How I build",
-    howTitle: "The engineering discipline behind the numbers",
-    verifyTitle: "Verify it yourself",
-    verifyBody:
-      "Both flagships are public with evaluation reports and test suites. Clone them, run the tests, read the failure analysis — that is the interview I am prepared for.",
+    howEyebrow: "Approach",
+    howTitle: "How I work",
+    verifyTitle: "Open code",
+    verifyBody: "Flagship code, tests, and evaluation reports are public.",
     skillsEyebrow: "Skills",
-    skillsTitle: "Only what I can be interviewed on",
-    skillsIntro:
-      "Aligned to the Applied AI / application developer lane — every item here is used in the projects above or in my current role.",
+    skillsTitle: "Skills",
+    skillsIntro: "",
     educationTitle: "Education & languages",
     experienceEyebrow: "Experience",
-    experienceTitle: "Business applications, payments, networks, teaching",
+    experienceTitle: "Experience",
     contactEyebrow: "Contact",
-    contactTitle: "Hiring a graduate Applied AI / application developer in Germany?",
-    contactBody:
-      "Seeking a full-time role in Germany with visa support: graduate/junior Applied AI Engineer, AI Application Developer, or full-stack application developer. I bring measured, human-approved AI engineering, business-application experience, and a founder's product sense through EvolveMyCo. Islamabad, Pakistan — open to relocating to Germany.",
+    contactTitle: "Get in touch",
+    contactBody: "For projects or collaboration, email me or connect on LinkedIn. Islamabad, Pakistan.",
     contactEmail: "Email",
   },
   detail: {
     back: "← All projects",
-    problem: "The problem",
-    evidence: "Measured evidence",
-    evidenceNote:
-      "Numbers are from the repository's own evaluation report on labelled synthetic data. Synthetic-set results are an upper bound; held-out real-data evaluation is the next step.",
-    architecture: "Architecture & safety design",
-    limits: "Honest limits",
-    codeCta: "Code, tests & eval report on GitHub",
-    nextFlagship: "Next flagship",
-    screenshotCaption: "interface, running locally with labelled synthetic demo data.",
+    problem: "Problem",
+    evidence: "Results",
+    evidenceNote: "From each repository's evaluation report, on labelled synthetic data.",
+    architecture: "Built",
+    limits: "Limits",
+    codeCta: "View on GitHub",
+    nextFlagship: "Next project",
+    screenshotCaption: "— synthetic demo data.",
   },
   projects,
   building,

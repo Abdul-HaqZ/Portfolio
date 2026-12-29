@@ -7,29 +7,19 @@ html {
 }
 
 body {
-  @apply bg-paper-50 text-ink antialiased;
+  @apply bg-white text-ink antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #24573f;
-  color: #fcfaf5;
+  background: #0f766e;
+  color: #ffffff;
 }
 
-/* Visible keyboard focus everywhere */
 :focus-visible {
-  outline: 2px solid #9a6e1f;
+  outline: 2px solid #0f766e;
   outline-offset: 3px;
   border-radius: 2px;
-}
-
-/* Subtle grain-dot texture for hero / dark bands (pure CSS, no images) */
-.dot-texture {
-  background-image: radial-gradient(rgba(192, 138, 45, 0.16) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-.dot-texture-dark {
-  background-image: radial-gradient(rgba(252, 250, 245, 0.09) 1px, transparent 1px);
-  background-size: 22px 22px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -44,9 +34,9 @@ body {
   }
 }
 
-/* RTL (Urdu / Arabic): serif display falls back to script-appropriate faces */
+/* RTL (Urdu / Arabic) */
 [dir="rtl"] .font-display {
-  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", Georgia, serif;
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", Tahoma, sans-serif;
   letter-spacing: 0;
 }
 [dir="rtl"] .uppercase {
@@ -68,4 +58,25 @@ body {
 [dir="rtl"] button,
 [dir="rtl"] span {
   line-height: 1.9;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-700;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-700;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-700;
+  }
+  .eyebrow {
+    @apply font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent-700;
+  }
+  .tag {
+    @apply rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[11px] leading-5 text-muted;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-white shadow-card;
+  }
 }

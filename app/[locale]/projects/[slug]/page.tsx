@@ -51,16 +51,16 @@ export default async function ProjectPage({
   const d = dict.detail;
 
   return (
-    <article className="mx-auto max-w-site px-5 py-14 sm:px-8">
-      <Link href={`/${locale}#projects`} className="text-sm font-semibold text-pine-700 hover:text-amber2-700">
+    <article className="mx-auto max-w-site px-5 py-12 sm:px-8 sm:py-14">
+      <Link href={`/${locale}#projects`} className="text-sm font-semibold text-accent-700 hover:text-navy-900">
         {d.back}
       </Link>
-      <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-amber2-700">{project.kind}</p>
-      <h1 className="mt-2 font-display text-4xl font-bold text-pine-900 sm:text-5xl">{project.name}</h1>
+      <p className="eyebrow mt-8">{project.kind}</p>
+      <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl">{project.name}</h1>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed">{project.summary}</p>
 
       {project.screenshot && (
-        <figure className="mt-10 overflow-hidden rounded-2xl border border-paper-200 bg-paper-100 shadow-card">
+        <figure className="card mt-10 overflow-hidden">
           <Image
             src={project.screenshot.src}
             alt={project.screenshot.alt}
@@ -70,21 +70,21 @@ export default async function ProjectPage({
             sizes="(max-width: 768px) 100vw, 1152px"
             priority
           />
-          <figcaption className="px-5 py-3 text-sm text-muted">
+          <figcaption className="border-t border-line px-5 py-3 text-sm text-muted">
             {project.name} {d.screenshotCaption}
           </figcaption>
         </figure>
       )}
 
       <section aria-labelledby="problem" className="mt-12 max-w-3xl">
-        <h2 id="problem" className="font-display text-2xl font-bold text-pine-900">
+        <h2 id="problem" className="font-display text-2xl font-bold tracking-tight text-navy-900">
           {d.problem}
         </h2>
         <p className="mt-3 leading-relaxed">{project.problem}</p>
       </section>
 
       <section aria-labelledby="evidence" className="mt-12">
-        <h2 id="evidence" className="font-display text-2xl font-bold text-pine-900">
+        <h2 id="evidence" className="font-display text-2xl font-bold tracking-tight text-navy-900">
           {d.evidence}
         </h2>
         <div className="mt-4">
@@ -94,13 +94,13 @@ export default async function ProjectPage({
       </section>
 
       <section aria-labelledby="architecture" className="mt-12 max-w-3xl">
-        <h2 id="architecture" className="font-display text-2xl font-bold text-pine-900">
+        <h2 id="architecture" className="font-display text-2xl font-bold tracking-tight text-navy-900">
           {d.architecture}
         </h2>
         <ul className="mt-4 space-y-3">
           {project.architecture.map((a) => (
             <li key={a} className="flex gap-3 leading-relaxed">
-              <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-full bg-amber2-500" />
+              <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-600" />
               <span>{a}</span>
             </li>
           ))}
@@ -112,9 +112,9 @@ export default async function ProjectPage({
 
       <section
         aria-labelledby="limits"
-        className="mt-12 max-w-3xl rounded-2xl border border-dashed border-paper-300 bg-paper-100 p-6 sm:p-8"
+        className="mt-12 max-w-3xl rounded-xl border border-line bg-surface p-6 sm:p-8"
       >
-        <h2 id="limits" className="font-display text-2xl font-bold text-pine-900">
+        <h2 id="limits" className="font-display text-2xl font-bold tracking-tight text-navy-900">
           {d.limits}
         </h2>
         <ul className="mt-3 list-disc space-y-2 ps-5 leading-relaxed">
@@ -130,7 +130,7 @@ export default async function ProjectPage({
             href={project.github}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-pine-700 px-6 py-3 font-semibold text-paper-50 transition-colors hover:bg-pine-600"
+            className="btn-primary px-6 py-3"
           >
             {d.codeCta}
           </a>
@@ -138,7 +138,7 @@ export default async function ProjectPage({
         {other && (
           <Link
             href={`/${locale}/projects/${other.slug}`}
-            className="rounded-full border border-pine-700 px-6 py-3 font-semibold text-pine-800 transition-colors hover:bg-paper-100"
+            className="btn-secondary px-6 py-3"
           >
             {d.nextFlagship}: {other.name}
           </Link>

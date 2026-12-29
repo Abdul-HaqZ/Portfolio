@@ -12,12 +12,11 @@ export default function LanguageSwitcher({
   label: string;
 }) {
   const pathname = usePathname() ?? `/${current}`;
-  // Replace the locale segment, preserving the rest of the path and hash-less route.
   const rest = pathname.replace(new RegExp(`^/${current}(?=/|$)`), "");
 
   return (
     <nav aria-label={label}>
-      <ul className="flex flex-wrap items-center gap-1 text-sm">
+      <ul className="flex flex-wrap items-center gap-x-0.5 text-[13px]">
         {locales.map((locale) => (
           <li key={locale}>
             <Link
@@ -26,8 +25,8 @@ export default function LanguageSwitcher({
               aria-current={locale === current ? "true" : undefined}
               className={
                 locale === current
-                  ? "rounded-full bg-pine-700 px-2.5 py-1 font-semibold text-paper-50"
-                  : "rounded-full px-2.5 py-1 font-medium text-pine-800 transition-colors hover:bg-paper-100"
+                  ? "rounded-md px-2 py-1 font-semibold text-navy-900 underline decoration-accent-600 decoration-2 underline-offset-4"
+                  : "rounded-md px-2 py-1 font-medium text-muted transition-colors hover:text-navy-900"
               }
             >
               {localeNames[locale]}

@@ -1,8 +1,8 @@
 # Abdul Haq Zulfiqar — Portfolio (Next.js)
 
 Portfolio website for **Abdul Haq Zulfiqar**, Junior Application Developer · Applied AI.
-Positioning: *Applied AI for German business workflows: evaluated, privacy-aware, human-approved.*
-Seeking a full-time role in Germany with visa support.
+Applied AI and business software — measured, privacy-aware, human-approved.
+Founder of EvolveMyCo. Short, factual copy; the work speaks.
 
 Built with Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS 3.
 No external fonts, stock photos, or CDN dependencies — system font stacks and
@@ -36,14 +36,14 @@ German A1–early A2 improving toward B1 — in every locale, including JSON-LD.
 
 ## Sections
 
-- **Hero** — positioning, Germany/visa line, GitHub/LinkedIn/email CTAs, evidence strip
+- **Hero** — name, role, one-line summary, CTAs, metrics panel
 - **Featured projects** — BelegPilot and AnfragePilot flagship cards with measured
   results, plus Modern Rice & General Mills (EvolveMyCo, in development), MedMapPk,
   AI Puzzle Solver, Featured Events Web
 - **Case-study pages** — `/projects/belegpilot`, `/projects/anfragepilot`
   (problem, measured evidence, architecture & safety design, honest limits)
 - **Currently building** — Prüfstand, REQ2Design v2 (labelled in development)
-- **How I build** — evaluation-first, human approval gates, privacy, tests/CI, honest limits
+- **Approach** — measure first, human approval, privacy, tested and shipped
 - **Skills / Education & languages / Experience / Contact**
 - SEO metadata + OpenGraph/Twitter cards, `sitemap.xml`, `robots.txt`, JSON-LD Person schema
 

@@ -2,7 +2,7 @@
   "name": "abdul-haq-zulfiqar-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio of Abdul Haq Zulfiqar — Junior Application Developer, Applied AI for German business workflows: evaluated, privacy-aware, human-approved.",
+  "description": "Portfolio of Abdul Haq Zulfiqar — Junior Application Developer, Applied AI and business software — measured, privacy-aware, human-approved.",
   "engines": { "node": ">=20" },
   "scripts": {
     "dev": "next dev",
