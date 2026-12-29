@@ -17,7 +17,7 @@ export const site = {
   role: "Junior Application Developer · Applied AI",
   tagline: "Applied AI for German business workflows: evaluated, privacy-aware, human-approved.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-da5c.vercel.app",
-  email: "ahaq1463@gmail.com",
+  email: "afaqa1763@gmail.com",
   github: "https://github.com/Abdul-HaqZ",
   linkedin: "https://www.linkedin.com/in/abdul-h4q",
   location: "Islamabad, Pakistan — open to relocating to Germany",
