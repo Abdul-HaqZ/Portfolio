@@ -157,7 +157,7 @@ export default function ProjectCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
         />
-        <span className="badge absolute start-3 top-3">
+        <span className="badge absolute bottom-3 start-3">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-400" />
           {project.statusLabel}
         </span>

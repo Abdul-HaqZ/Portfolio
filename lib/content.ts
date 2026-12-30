@@ -51,7 +51,7 @@ export const projects: Project[] = [
     kind: "E-invoicing workflow",
     status: "flagship",
     statusLabel: "Live demo",
-    summary: "German invoices to checked, structured data. People review the uncertain parts.",
+    summary: "Invoices checked before booking — errors flagged, never hidden.",
     problem:
       "Supplier invoices arrive as messy PDFs and scans. Silent extraction errors corrupt totals, VAT, and IBANs. BelegPilot validates first and asks a human before export.",
     architecture: [
@@ -73,8 +73,8 @@ export const projects: Project[] = [
     github: "https://github.com/Abdul-HaqZ/belegpilot",
     live: "https://belegpilot-eight.vercel.app",
     screenshot: {
-      src: "/screenshots/belegpilot-frontend.png",
-      alt: "BelegPilot review interface with extracted invoice fields and confidence scores",
+      src: "/screenshots/belegpilot-welcome-v3.png",
+      alt: "BelegPilot welcome screen — German invoices, checked before they reach accounting",
     },
     detailPage: true,
   },
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     kind: "Enquiry-to-CRM agent",
     status: "flagship",
     statusLabel: "Live demo",
-    summary: "German enquiries to CRM leads and reply drafts. Nothing sends without approval.",
+    summary: "Enquiries answered only after a person approves the draft.",
     problem:
       "Enquiries get lost in inboxes; generic agents use the wrong register and invent prices or promises. AnfragePilot makes the guardrails the product.",
     architecture: [
@@ -106,8 +106,8 @@ export const projects: Project[] = [
     github: "https://github.com/Abdul-HaqZ/anfragepilot",
     live: "https://anfragepilot-eight.vercel.app",
     screenshot: {
-      src: "/screenshots/anfragepilot-frontend.png",
-      alt: "AnfragePilot approval queue with a Sie-form reply draft and guardrail checks",
+      src: "/screenshots/anfragepilot-welcome-v3.png",
+      alt: "AnfragePilot welcome screen — enquiries answered only after human approval",
     },
     detailPage: true,
   },
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     kind: "Company website · Consultation platform",
     status: "client",
     statusLabel: "Live website",
-    summary: "EvolveMyCo site with services, work, and a bilingual consultation form.",
+    summary: "Shop owners start a consultation in English or Urdu, in four easy steps.",
     problem: "Clients needed one clear place to understand the offer and start a consultation — including owners more comfortable in Urdu than English.",
     architecture: [
       "Next.js/TypeScript, English + Urdu RTL, original arch-wave brand identity",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     kind: "EvolveMyCo client platform",
     status: "client",
     statusLabel: "Live website",
-    summary: "Rice miller and exporter in Gujranwala. A 3D plant grows from farmer to export.",
+    summary: "Buyers see the mill, products and process before they enquire.",
     problem: "A trust-based business needed a digital presence worthy of its heritage — answering buyer questions up front and routing enquiries without interrupting operations.",
     architecture: [
       "Next.js/TypeScript + Three.js procedural rice plant, scroll-driven growth stages",
@@ -174,7 +174,7 @@ export const projects: Project[] = [
     kind: "EvolveMyCo client project",
     status: "client",
     statusLabel: "Live preview · sample inventory",
-    summary: "Japanese cars for Uganda: 3D car, paint picker, landed-cost calculator, booking.",
+    summary: "Total landed cost shown before any deposit — no surprises.",
     problem: "Buyers fear hidden landed costs and unclear condition. The site makes total cost, auction grades, and the Japan-to-Kampala journey transparent before any deposit.",
     architecture: [
       "Next.js/TypeScript + Three.js procedural car, scroll chapters, paint configurator",
@@ -203,7 +203,7 @@ export const projects: Project[] = [
     kind: "Emergency-dispatch app",
     status: "project",
     statusLabel: "Prototype",
-    summary: "Flutter app linking patients, volunteers, and ambulances in real time.",
+    summary: "Patients, volunteers and ambulances connected in one emergency request.",
     problem: "In an emergency, finding nearby help fast is the product. Roles and request state are modelled first-class.",
     architecture: [
       "Flutter/Dart, role-based domain models",
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     kind: "Classical AI search",
     status: "project",
     statusLabel: "Course project",
-    summary: "Sudoku and 8-puzzle solvers, with search strategies compared.",
+    summary: "Search strategies compared on the same puzzle, side by side.",
     problem: "Competing strategies on the same problem, so behaviour can be compared — not one solver that happens to work.",
     architecture: [
       "Backtracking + forward checking/CSP; state-space search",
@@ -238,7 +238,7 @@ export const projects: Project[] = [
     kind: "Frontend engineering",
     status: "project",
     statusLabel: "Sample data",
-    summary: "Events listing in React and TypeScript. Sample data, labelled.",
+    summary: "Event listings people can scan and open fast. Sample data, labelled.",
     problem: "Reusable listing-and-detail component patterns, the same base used for EvolveMyCo client sites.",
     architecture: ["React + TypeScript components", "Vite build, Tailwind design system"],
     evidence: [{ value: "~1,050", label: "lines of TS/TSX", basis: "component-based UI" }],
@@ -252,7 +252,7 @@ export const projects: Project[] = [
     kind: "Web app + AI chat",
     status: "project",
     statusLabel: "GitHub",
-    summary: "Five-day forecast, charts, and a Gemini chatbot.",
+    summary: "Forecast and charts, with chat for follow-up questions.",
     problem: "Forecast data presented clearly, with a chat layer for follow-up questions.",
     architecture: ["Vanilla JavaScript, OpenWeather API", "Chart.js charts; Gemini chatbot"],
     evidence: [{ value: "5-day", label: "forecast", basis: "OpenWeather data" }],
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     kind: "Deployment engineering",
     status: "project",
     statusLabel: "GitHub",
-    summary: "Docker, Kubernetes, and CI/CD for a MERN notes app. App by atanu3000; deployment mine.",
+    summary: "An existing app made deployable: Docker, Kubernetes, CI/CD.",
     problem: "Taking an existing app to a repeatable, automated deployment pipeline.",
     architecture: ["Dockerfiles for React, Express, MongoDB", "Kubernetes manifests; GitHub Actions workflow"],
     evidence: [{ value: "3", label: "services containerised", basis: "frontend, API, database" }],

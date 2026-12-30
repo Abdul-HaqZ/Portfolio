@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import HeroMouse from "@/components/HeroMouse";
 import HeroCards from "@/components/HeroCards";
@@ -429,6 +430,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       : "border-dashed opacity-90 hover:border-white/25"
                   }`}
                 >
+                  {ch.image ? (
+                    <a href={ch.extraHref} target="_blank" rel="noreferrer" className="-mx-5 -mt-5 mb-4 block overflow-hidden border-b border-white/[0.07]" aria-label={ch.extraCta}>
+                      <span className="relative block aspect-[16/9]">
+                        <Image src={ch.image} alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
+                      </span>
+                    </a>
+                  ) : null}
                   <div
                     aria-hidden="true"
                     className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent-400 to-transparent transition-transform duration-500 group-hover:scale-x-100 rtl:origin-right"

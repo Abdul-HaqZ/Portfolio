@@ -130,7 +130,7 @@ export const ur: Dictionary = {
       status: "flagship",
       statusLabel: "لائیو ڈیمو",
       summary:
-        "جرمن انوائسز، جانچا ہوا ڈیٹا۔ غیر یقینی حصے انسان دیکھتا ہے۔",
+        "انوائسز بکنگ سے پہلے جانچی جاتی ہیں — غلطیاں ظاہر، چھپی نہیں۔",
       problem:
         "سپلائر انوائسز بے ترتیب PDF اور اسکین کی صورت آتی ہیں، اور خاموش اخراجی غلطیاں مجموعے، VAT اور IBAN خراب کر دیتی ہیں۔ BelegPilot پہلے توثیق کرتا ہے اور برآمد سے پہلے انسان سے پوچھتا ہے۔",
       architecture: [
@@ -156,7 +156,7 @@ export const ur: Dictionary = {
       github: "https://github.com/Abdul-HaqZ/belegpilot",
       live: "https://belegpilot-eight.vercel.app",
       screenshot: {
-        src: "/screenshots/belegpilot-frontend.png",
+        src: "/screenshots/belegpilot-welcome-v3.png",
         alt: "BelegPilot جائزہ انٹرفیس، نکالی گئی انوائس فیلڈز اور اعتماد اسکور کے ساتھ",
       },
       detailPage: true,
@@ -168,7 +168,7 @@ export const ur: Dictionary = {
       status: "flagship",
       statusLabel: "لائیو ڈیمو",
       summary:
-        "جرمن استفسارات سے CRM لیڈز اور جوابی مسودے۔ منظوری کے بغیر کچھ نہیں جاتا۔",
+        "استفسار کا جواب تبھی، جب انسان مسودہ منظور کرے۔",
       problem:
         "استفسارات ان باکس میں گم ہو جاتے ہیں؛ عمومی ایجنٹ غلط اسلوب استعمال کرتے اور قیمتیں یا وعدے گھڑ لیتے ہیں۔ AnfragePilot حفاظتی حدود کو ہی مصنوعہ بناتا ہے۔",
       architecture: [
@@ -194,7 +194,7 @@ export const ur: Dictionary = {
       github: "https://github.com/Abdul-HaqZ/anfragepilot",
       live: "https://anfragepilot-eight.vercel.app",
       screenshot: {
-        src: "/screenshots/anfragepilot-frontend.png",
+        src: "/screenshots/anfragepilot-welcome-v3.png",
         alt: "AnfragePilot منظوری کی قطار، Sie صورت کے جوابی مسودے اور حفاظتی جانچ کے ساتھ",
       },
       detailPage: true,
@@ -205,7 +205,7 @@ export const ur: Dictionary = {
         kind: "کمپنی ویب سائٹ · مشاورتی پلیٹ فارم",
         status: "client",
         statusLabel: "لائیو ویب سائٹ",
-        summary: "EvolveMyCo ویب سائٹ: خدمات، کام، دو لسانی مشاورتی فارم۔",
+        summary: "دکان دار انگریزی یا اردو میں چار آسان مرحلوں میں مشاورت شروع کرتے ہیں۔",
         problem: "کلائنٹس کو پیشکش سمجھنے اور مشاورت شروع کرنے کے لیے ایک واضح جگہ چاہیے تھی — ان مالکان سمیت جو انگریزی سے زیادہ اردو میں آسان محسوس کرتے ہیں۔",
         architecture: [
           "Next.js/TypeScript، انگریزی + اردو RTL، اصل آرچ ویو برانڈ شناخت",
@@ -234,7 +234,7 @@ export const ur: Dictionary = {
         kind: "EvolveMyCo کلائنٹ پلیٹ فارم",
         status: "client",
         statusLabel: "لائیو ویب سائٹ",
-        summary: "گوجرانوالہ کا چاول ملر و برآمد کنندہ۔ 3D پودا کسان سے برآمد تک بڑھتا ہے۔",
+        summary: "خریدار استفسار سے پہلے مل، مصنوعات اور عمل دیکھ لیتے ہیں۔",
         problem: "اعتماد پر مبنی کاروبار کو اس کے ورثے کے شایانِ شان ڈیجیٹل موجودگی چاہیے تھی — خریدار سوالات کے جواب پہلے، اور استفسارات کارروائیوں میں خلل کے بغیر آگے۔",
         architecture: [
           "Next.js/TypeScript + Three.js پروسیجرل چاول پودا، اسکرول سے بڑھنے کے مراحل",
@@ -262,7 +262,7 @@ export const ur: Dictionary = {
         kind: "EvolveMyCo کلائنٹ منصوبہ",
         status: "client",
         statusLabel: "لائیو پیش منظر · نمونہ انوینٹری",
-        summary: "یوگنڈا کے لیے جاپانی کاریں: 3D کار، پینٹ انتخاب، لاگت کیلکولیٹر، بکنگ۔",
+        summary: "بیعانے سے پہلے کل لاگت واضح — کوئی حیرانی نہیں۔",
         problem: "خریدار چھپی ہوئی مجموعی لاگت اور غیر واضح حالت سے ڈرتے ہیں۔ سائٹ کسی بھی ڈپازٹ سے پہلے مجموعی لاگت، نیلامی گریڈ اور جاپان سے کمپالا سفر شفاف بناتی ہے۔",
         architecture: [
           "Next.js/TypeScript + Three.js پروسیجرل کار، اسکرول ابواب، پینٹ کنفیگریٹر",
@@ -292,7 +292,7 @@ export const ur: Dictionary = {
       status: "project",
       statusLabel: "پروٹوٹائپ",
       summary:
-        "مریضوں، رضاکاروں اور ایمبولینسوں کو نقشوں، راستے اور حقیقی وقت درخواستوں سے جوڑنے والی Flutter ایپ۔",
+        "مریض، رضاکار اور ایمبولینس ایک ہنگامی درخواست میں جڑے۔",
       problem:
         "ہنگامی صورت میں قریبی مدد تیزی سے تلاش کرنا ہی مصنوعہ ہے۔ کردار اور درخواست حالت بنیادی طور پر ماڈل کیے گئے ہیں۔",
       architecture: [
@@ -312,7 +312,7 @@ export const ur: Dictionary = {
       status: "project",
       statusLabel: "کورس منصوبہ",
       summary:
-        "تلاش حکمتِ عملیوں کا موازنہ کرنے والے Sudoku اور 8-puzzle حل کنندہ، Flask API کے ذریعے۔",
+        "ایک ہی پہیلی پر تلاش حکمتِ عملیاں، ساتھ ساتھ موازنہ۔",
       problem:
         "ایک ہی مسئلے پر مقابل حکمتِ عملیاں، تاکہ رویے کا موازنہ ہو سکے — نہ کہ صرف ایک حل کنندہ جو چل جائے۔",
       architecture: [
@@ -331,7 +331,7 @@ export const ur: Dictionary = {
       status: "project",
       statusLabel: "نمونہ ڈیٹا",
       summary:
-        "React، TypeScript، Vite اور Tailwind میں تقریبات فہرست انٹرفیس۔ نمونہ ڈیٹا، لیبل شدہ۔",
+        "تقریبات تیزی سے دیکھیں اور کھولیں۔ نمونہ ڈیٹا، لیبل شدہ۔",
       problem:
         "دوبارہ قابلِ استعمال فہرست و تفصیل جزو نمونے، وہی بنیاد جو EvolveMyCo کلائنٹ سائٹس میں استعمال ہوتی ہے۔",
       architecture: ["React + TypeScript اجزا", "Vite بلڈ، Tailwind ڈیزائن سسٹم"],
@@ -346,7 +346,7 @@ export const ur: Dictionary = {
       kind: "ویب ایپ + AI چیٹ",
       status: "project",
       statusLabel: "GitHub",
-      summary: "پانچ روزہ پیش گوئی، چارٹ اور Gemini چیٹ بوٹ۔",
+      summary: "پیش گوئی اور چارٹ، مزید سوالات کے لیے چیٹ۔",
       problem: "پیش گوئی کا ڈیٹا واضح انداز میں، مزید سوالات کے لیے چیٹ کی تہہ کے ساتھ۔",
       architecture: ["سادہ JavaScript، OpenWeather API", "Chart.js چارٹس؛ Gemini چیٹ بوٹ"],
       evidence: [{ value: "5 روزہ", label: "پیش گوئی", basis: "OpenWeather ڈیٹا" }],
@@ -361,7 +361,7 @@ export const ur: Dictionary = {
       status: "project",
       statusLabel: "GitHub",
       summary:
-        "MERN نوٹس ایپ کے گرد Docker، Kubernetes اور GitHub Actions CI/CD۔ اصل ایپ atanu3000 کی؛ تعیناتی کی تہہ میری۔",
+        "موجودہ ایپ تعیناتی کے قابل: Docker، Kubernetes، CI/CD۔",
       problem: "موجودہ ایپ کو دہرائی جا سکنے والی، خودکار تعیناتی پائپ لائن تک لے جانا۔",
       architecture: [
         "React، Express اور MongoDB کے لیے Dockerfiles",
@@ -473,30 +473,33 @@ export const ur: Dictionary = {
     {
       name: "EvolveMyWorld",
       handle: "@EvolveMyWorld",
+      image: "/screenshots/learn-world.png",
       chips: ["سیکھنا", "پیداواری"],
-      body: "جغرافیہ اور عمومی معلومات — ”Planet to Place“۔ کوئز ویڈیوز معاون مطالعاتی مواد کے ساتھ، تاکہ سیکھنا پیداواری ہو۔",
+      body: "جغرافیہ کوئز، ہر ویڈیو کے ساتھ مفت مشقی پیک۔",
       meta: "جغرافیہ · عمومی معلومات · کوئز",
       href: "https://www.youtube.com/@EvolveMyWorld",
       cta: "YouTube پر دیکھیں",
-      extraHref: "https://youtu.be/8XRE9NWd2mM",
-      extraCta: "پہلی ویڈیو",
+      extraHref: "https://evolvemyco-learn.vercel.app/world",
+      extraCta: "مطالعاتی مواد",
       note: "",
     },
     {
       name: "EvolveMyGerman",
       handle: "@EvolveMyGerman",
+      image: "/screenshots/learn-german.png",
       chips: ["سیکھنا"],
-      body: "جرمن زبان A1 سے C1 تک عوامی طور پر سیکھنا — ”Mein Weg nach Deutschland“ سفر کی سیریز، سبق بہ سبق۔",
+      body: "جرمن A1 سے C1 تک اسباق، روڈ میپ اور مطالعاتی مواد کے ساتھ۔",
       meta: "جرمن A1–C1 · عوامی سیکھنا",
       href: "https://www.youtube.com/@EvolveMyGerman",
       cta: "YouTube پر دیکھیں",
-      extraHref: "",
-      extraCta: "",
+      extraHref: "https://evolvemyco-learn.vercel.app/german",
+      extraCta: "مطالعاتی مواد",
       note: "آزاد چینل — Goethe-Institut سے وابستہ نہیں۔",
     },
     {
       name: "ذاتی برانڈنگ اور ولاگنگ",
       handle: "تیاری میں",
+      image: "",
       chips: ["جلد آ رہا ہے"],
       body: "کام کے پیچھے کے سفر کے لیے ذاتی چینل — تعمیر، سیکھنا اور روزمرہ زندگی۔ مواد تیار کیا جا رہا ہے۔",
       meta: "ذاتی برانڈ · ولاگنگ",

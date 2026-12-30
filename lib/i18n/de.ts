@@ -129,7 +129,7 @@ export const de: Dictionary = {
       status: "flagship",
       statusLabel: "Live-Demo",
       summary:
-        "Deutsche Rechnungen als geprüfte Daten. Unsicheres prüft ein Mensch.",
+        "Rechnungen geprüft, bevor sie gebucht werden — Fehler markiert, nicht versteckt.",
       problem:
         "Lieferantenrechnungen kommen als unübersichtliche PDFs und Scans an; stille Extraktionsfehler verfälschen Summen, Umsatzsteuer und IBANs. BelegPilot validiert zuerst und fragt einen Menschen vor dem Export.",
       architecture: [
@@ -151,7 +151,7 @@ export const de: Dictionary = {
       github: "https://github.com/Abdul-HaqZ/belegpilot",
       live: "https://belegpilot-eight.vercel.app",
       screenshot: {
-        src: "/screenshots/belegpilot-frontend.png",
+        src: "/screenshots/belegpilot-welcome-v3.png",
         alt: "BelegPilot-Prüfoberfläche mit extrahierten Rechnungsfeldern und Konfidenzwerten",
       },
       detailPage: true,
@@ -163,7 +163,7 @@ export const de: Dictionary = {
       status: "flagship",
       statusLabel: "Live-Demo",
       summary:
-        "Deutsche Anfragen als CRM-Leads und Antwortentwürfe. Nichts geht ohne Freigabe raus.",
+        "Anfragen beantwortet erst, wenn ein Mensch den Entwurf freigibt.",
       problem:
         "Anfragen gehen in Postfächern verloren; generische Agenten nutzen die falsche Anrede und erfinden Preise oder Zusagen. Bei AnfragePilot sind die Schutzmechanismen das Produkt.",
       architecture: [
@@ -189,7 +189,7 @@ export const de: Dictionary = {
       github: "https://github.com/Abdul-HaqZ/anfragepilot",
       live: "https://anfragepilot-eight.vercel.app",
       screenshot: {
-        src: "/screenshots/anfragepilot-frontend.png",
+        src: "/screenshots/anfragepilot-welcome-v3.png",
         alt: "AnfragePilot-Freigabewarteschlange mit Antwortentwurf in Sie-Form und Schutzprüfungen",
       },
       detailPage: true,
@@ -200,7 +200,7 @@ export const de: Dictionary = {
         kind: "Firmenwebsite · Beratungsplattform",
         status: "client",
         statusLabel: "Live-Website",
-        summary: "EvolveMyCo-Website mit Leistungen, Arbeiten und zweisprachigem Beratungsformular.",
+        summary: "Ladenbesitzer starten eine Beratung auf Englisch oder Urdu, in vier einfachen Schritten.",
         problem: "Kunden brauchten einen klaren Ort, um das Angebot zu verstehen und eine Beratung zu starten — auch Eigentümer, die sich auf Urdu wohler fühlen als auf Englisch.",
         architecture: [
           "Next.js/TypeScript, Englisch + Urdu RTL, eigene Arch-Wave-Markenidentität",
@@ -229,7 +229,7 @@ export const de: Dictionary = {
         kind: "EvolveMyCo-Kundenplattform",
         status: "client",
         statusLabel: "Live-Website",
-        summary: "Reismüller und Exporteur aus Gujranwala. Eine 3D-Pflanze wächst vom Bauern bis zum Export.",
+        summary: "Käufer sehen Mühle, Produkte und Ablauf, bevor sie anfragen.",
         problem: "Ein vertrauensbasiertes Unternehmen brauchte eine digitale Präsenz, die seiner Geschichte würdig ist — Kundenfragen im Voraus beantwortet und Anfragen ohne Betriebsunterbrechung weiterleitet.",
         architecture: [
           "Next.js/TypeScript + Three.js: prozedurale Reispflanze, scrollgesteuerte Wachstumsphasen",
@@ -257,7 +257,7 @@ export const de: Dictionary = {
         kind: "EvolveMyCo-Kundenprojekt",
         status: "client",
         statusLabel: "Live-Vorschau · Beispielbestand",
-        summary: "Japanische Autos für Uganda: 3D-Auto, Lackwahl, Kostenrechner, Buchung.",
+        summary: "Gesamtkosten vor jeder Anzahlung sichtbar — keine Überraschungen.",
         problem: "Käufer fürchten versteckte Gesamtkosten und unklaren Zustand. Die Website macht Gesamtkosten, Auktionsklassen und die Reise Japan–Kampala vor jeder Anzahlung transparent.",
         architecture: [
           "Next.js/TypeScript + Three.js: prozedurales Auto, Scroll-Kapitel, Lackkonfigurator",
@@ -287,7 +287,7 @@ export const de: Dictionary = {
       status: "project",
       statusLabel: "Prototyp",
       summary:
-        "Flutter-App, die Patienten, Freiwillige und Krankenwagen mit Karten, Routenführung und Echtzeit-Anfragen verbindet.",
+        "Patienten, Freiwillige und Krankenwagen in einer Notfallanfrage verbunden.",
       problem:
         "Im Notfall ist schnelle Hilfe in der Nähe das Produkt. Rollen und Anfragestatus werden als Kernkonzepte modelliert.",
       architecture: [
@@ -306,7 +306,7 @@ export const de: Dictionary = {
       kind: "Klassische KI-Suche",
       status: "project",
       statusLabel: "Kursprojekt",
-      summary: "Sudoku- und 8-Puzzle-Löser, Suchstrategien im Vergleich.",
+      summary: "Suchstrategien am selben Rätsel, direkt im Vergleich.",
       problem:
         "Konkurrierende Strategien für dasselbe Problem, sodass sich ihr Verhalten vergleichen lässt — nicht ein Löser, der zufällig funktioniert.",
       architecture: [
@@ -325,7 +325,7 @@ export const de: Dictionary = {
       status: "project",
       statusLabel: "Beispieldaten",
       summary:
-        "Oberfläche zur Auflistung von Veranstaltungen in React, TypeScript, Vite und Tailwind. Beispieldaten, gekennzeichnet.",
+        "Veranstaltungen schnell überblicken und öffnen. Beispieldaten, gekennzeichnet.",
       problem:
         "Wiederverwendbare Komponentenmuster für Listen und Details, dieselbe Basis wie für EvolveMyCo-Kundenwebsites.",
       architecture: ["React + TypeScript-Komponenten", "Vite-Build, Tailwind-Designsystem"],
@@ -340,7 +340,7 @@ export const de: Dictionary = {
       kind: "Web-App + KI-Chat",
       status: "project",
       statusLabel: "GitHub",
-      summary: "Fünf-Tage-Vorhersage, Diagramme und ein Gemini-Chatbot.",
+      summary: "Vorhersage und Diagramme, mit Chat für Rückfragen.",
       problem: "Vorhersagedaten klar dargestellt, mit Chat-Ebene für Rückfragen.",
       architecture: ["Vanilla JavaScript, OpenWeather-API", "Chart.js-Diagramme; Gemini-Chatbot"],
       evidence: [{ value: "5-Tage", label: "Vorhersage", basis: "OpenWeather-Daten" }],
@@ -355,7 +355,7 @@ export const de: Dictionary = {
       status: "project",
       statusLabel: "GitHub",
       summary:
-        "Docker, Kubernetes und GitHub Actions CI/CD rund um eine MERN-Notiz-App. Original-App von atanu3000; Deployment-Ebene von mir.",
+        "Eine bestehende App bereitstellbar gemacht: Docker, Kubernetes, CI/CD.",
       problem: "Eine bestehende App in eine wiederholbare, automatisierte Deployment-Pipeline überführen.",
       architecture: [
         "Dockerfiles für React, Express und MongoDB",
@@ -467,30 +467,33 @@ export const de: Dictionary = {
     {
       name: "EvolveMyWorld",
       handle: "@EvolveMyWorld",
+      image: "/screenshots/learn-world.png",
       chips: ["Lernen", "Produktiv"],
-      body: "Geografie und Allgemeinwissen — „Planet to Place“. Quiz-Videos mit begleitendem Lernmaterial, damit Lernen produktiv wird.",
+      body: "Geografie-Quiz mit kostenlosem Übungspaket zu jedem Video.",
       meta: "Geografie · Allgemeinwissen · Quiz",
       href: "https://www.youtube.com/@EvolveMyWorld",
       cta: "Auf YouTube ansehen",
-      extraHref: "https://youtu.be/8XRE9NWd2mM",
-      extraCta: "Erstes Video",
+      extraHref: "https://evolvemyco-learn.vercel.app/world",
+      extraCta: "Lernmaterial",
       note: "",
     },
     {
       name: "EvolveMyGerman",
       handle: "@EvolveMyGerman",
+      image: "/screenshots/learn-german.png",
       chips: ["Lernen"],
-      body: "Deutsch von A1 bis C1 öffentlich lernen — die Reihe „Mein Weg nach Deutschland“, Lektion für Lektion.",
+      body: "Deutsch A1 bis C1 mit Lektionen, Fahrplan und Lernmaterial.",
       meta: "Deutsch A1–C1 · Öffentlich lernen",
       href: "https://www.youtube.com/@EvolveMyGerman",
       cta: "Auf YouTube ansehen",
-      extraHref: "",
-      extraCta: "",
+      extraHref: "https://evolvemyco-learn.vercel.app/german",
+      extraCta: "Lernmaterial",
       note: "Unabhängiger Kanal — nicht mit dem Goethe-Institut verbunden.",
     },
     {
       name: "Personal Branding & Vlogging",
       handle: "In Vorbereitung",
+      image: "",
       chips: ["Demnächst"],
       body: "Ein persönlicher Kanal für den Weg hinter der Arbeit — Bauen, Lernen und Alltag. Inhalte werden vorbereitet.",
       meta: "Personal Brand · Vlogging",

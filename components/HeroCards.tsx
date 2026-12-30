@@ -156,7 +156,7 @@ export default function HeroCards({
                           </span>
                         </div>
                       )}
-                      <span className="badge absolute start-3 top-3">{p.statusLabel}</span>
+                      <span className="badge absolute bottom-3 start-3">{p.statusLabel}</span>
                     </div>
                     <div className="p-5">
                       <p className="eyebrow">{p.kind}</p>
