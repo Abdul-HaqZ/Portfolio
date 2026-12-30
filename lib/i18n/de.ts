@@ -32,6 +32,7 @@ export const de: Dictionary = {
     stackLabel: "Technologie-Stack",
     footerRights: "Gründer, EvolveMyCo",
     footerNote: "Gemessene Ergebnisse nennen ihre Grundlage. Synthetische Daten werden als synthetisch bezeichnet.",
+    theme: { label: "Theme", day: "Tag", night: "Nacht", mid: "Dämmerung", auto: "Auto" },
   },
   hero: {
     role: "Softwareentwickler — Web, Mobil & KI-Integration",
@@ -347,8 +348,8 @@ export const de: Dictionary = {
     },
     {
       name: "TailorHub",
-      status: "Produktinitiative",
-      description: "Lokalen Schneidereibetrieben helfen, online auffindbar und buchbar zu werden.",
+      status: "In Entwicklung",
+      description: "Marktplatz, der lokalen Schneidereibetrieben hilft, online auffindbar und buchbar zu werden. Identitäts- und Berechtigungsphase gebaut und getestet.",
     },
     {
       name: "ProteinPocket",
@@ -398,7 +399,7 @@ export const de: Dictionary = {
   },
   experience: [
     {
-      period: "Aktuell",
+      period: "Juni 2026 — heute",
       title: "Junior-Anwendungsentwickler — Deister Software (AirTool)",
       body: "Geschäftsanwendungen und Automatisierung. JavaScript, SQL, MCP-Integrationen.",
     },

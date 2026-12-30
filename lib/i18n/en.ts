@@ -36,6 +36,7 @@ export const en = {
     stackLabel: "Technology stack",
     footerRights: "Founder, EvolveMyCo",
     footerNote: "Measured results state their basis. Synthetic data is called synthetic.",
+    theme: { label: "Theme", day: "Day", night: "Night", mid: "Mid", auto: "Auto" },
   },
   hero: {
     role: "Software Engineer — Web, Mobile & AI Integration",

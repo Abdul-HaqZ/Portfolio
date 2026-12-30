@@ -145,6 +145,7 @@ export default function HeroCards({
                           alt={p.screenshot.alt}
                           fill
                           sizes="320px"
+                          priority={front}
                           className="pointer-events-none object-cover object-top"
                           draggable={false}
                         />

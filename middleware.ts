@@ -8,7 +8,11 @@ import { defaultLocale, isLocale } from "@/lib/i18n";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const firstSegment = pathname.split("/")[1] ?? "";
-  if (isLocale(firstSegment)) return NextResponse.next();
+  if (isLocale(firstSegment)) {
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-locale", firstSegment);
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
 
   const url = request.nextUrl.clone();
   url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;

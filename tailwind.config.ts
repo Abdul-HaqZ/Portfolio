@@ -13,19 +13,34 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Theme-variable colours (channels set in globals.css per
+        // [data-theme="night" | "day" | "mid"]).
         navy: {
-          600: "#22345A",
-          700: "#16233D",
-          800: "#0E1628",
-          900: "#0A0F1C",
-          950: "#05080F",
+          600: "rgb(var(--navy-600) / <alpha-value>)",
+          700: "rgb(var(--navy-700) / <alpha-value>)",
+          800: "rgb(var(--navy-800) / <alpha-value>)",
+          900: "rgb(var(--navy-900) / <alpha-value>)",
+          950: "rgb(var(--navy-950) / <alpha-value>)",
         },
-        accent: { 300: "#5EEAD4", 400: "#2DD4BF", 500: "#14B8A6", 600: "#0D9488", 700: "#0F766E" },
-        ink: "#F1F5F9",
-        muted: "#94A3B8",
-        faint: "#64748B",
-        line: "rgba(148,163,184,0.14)",
-        surface: "#0A0F1C",
+        accent: {
+          300: "rgb(var(--accent-300) / <alpha-value>)",
+          400: "rgb(var(--accent-400) / <alpha-value>)",
+          500: "rgb(var(--accent-500) / <alpha-value>)",
+          600: "rgb(var(--accent-600) / <alpha-value>)",
+          700: "rgb(var(--accent-700) / <alpha-value>)",
+        },
+        slate: {
+          100: "rgb(var(--slate-100) / <alpha-value>)",
+          200: "rgb(var(--slate-200) / <alpha-value>)",
+          300: "rgb(var(--slate-300) / <alpha-value>)",
+          500: "rgb(var(--slate-500) / <alpha-value>)",
+        },
+        white: "rgb(var(--white) / <alpha-value>)",
+        ink: "rgb(var(--slate-100) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        faint: "rgb(var(--faint) / <alpha-value>)",
+        line: "rgb(var(--line) / 0.14)",
+        surface: "rgb(var(--navy-900) / <alpha-value>)",
       },
       fontFamily: {
         display: [

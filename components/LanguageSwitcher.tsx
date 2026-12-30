@@ -22,6 +22,7 @@ export default function LanguageSwitcher({
             <Link
               href={`/${locale}${rest}`}
               hrefLang={locale}
+              lang={locale}
               aria-current={locale === current ? "true" : undefined}
               className={
                 locale === current

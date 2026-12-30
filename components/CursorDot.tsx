@@ -96,10 +96,9 @@ export default function CursorDot() {
       aria-hidden="true"
       className="pointer-events-none fixed left-0 top-0 z-[60] h-9 w-9 rounded-full opacity-0 transition-[opacity,filter] duration-300"
       style={{
-        background:
-          "radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(204,251,241,0.45) 35%, rgba(45,212,191,0.18) 60%, transparent 72%)",
+        background: "var(--cursor-dot)",
         filter: "blur(2px) brightness(1)",
-        mixBlendMode: "screen",
+        mixBlendMode: "var(--cursor-blend)" as React.CSSProperties["mixBlendMode"],
         willChange: "transform, opacity, filter",
       }}
     />

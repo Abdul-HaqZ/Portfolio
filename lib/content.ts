@@ -6,8 +6,7 @@
  *   testimonials, customers, or certifications.
  * - Evaluation numbers come from the projects' own eval reports on
  *   labelled SYNTHETIC data and are labelled as such wherever shown.
- * - No start date for the Deister Software role: Abdul's resumes
- *   disagree, so the site states the role without a date.
+ * - Deister Software start confirmed by Abdul: 8 June 2026.
  */
 
 export const site = {
@@ -251,8 +250,8 @@ export const building = [
   },
   {
     name: "TailorHub",
-    status: "Product initiative",
-    description: "Helping local tailoring businesses become discoverable and bookable online.",
+    status: "In development",
+    description: "Marketplace helping local tailoring businesses become discoverable and bookable online. Identity and authorization phase built and tested.",
   },
   {
     name: "ProteinPocket",
@@ -278,7 +277,7 @@ export const skills: { group: string; items: string[] }[] = [
 
 export const experience = [
   {
-    period: "Current",
+    period: "Jun 2026 — Present",
     title: "Junior Application Developer — Deister Software (AirTool)",
     body: "Business applications and automation. JavaScript, SQL, MCP integrations.",
   },

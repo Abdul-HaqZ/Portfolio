@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MetricTiles, StackChips } from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
+import { site } from "@/lib/content";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -24,9 +25,19 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
   const project = dict.projects.find((p) => p.slug === slug && p.detailPage);
   if (!project) return {};
+  const base = site.url.replace(/\/$/, "");
   return {
     title: `${project.name} — ${dict.ui.caseStudy}`,
     description: project.summary,
+    alternates: {
+      canonical: `${base}/${locale}/projects/${project.slug}`,
+      languages: {
+        ...Object.fromEntries(
+          locales.map((l) => [l, `${base}/${l}/projects/${project.slug}`]),
+        ),
+        "x-default": `${base}/en/projects/${project.slug}`,
+      },
+    },
     openGraph: {
       title: `${project.name} — ${dict.ui.caseStudy}`,
       description: project.summary,
@@ -34,6 +45,12 @@ export async function generateMetadata({
       images: project.screenshot
         ? [{ url: project.screenshot.src, alt: project.screenshot.alt }]
         : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} — ${dict.ui.caseStudy}`,
+      description: project.summary,
+      images: project.screenshot ? [project.screenshot.src] : ["/og.png"],
     },
   };
 }

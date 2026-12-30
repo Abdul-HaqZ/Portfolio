@@ -32,6 +32,7 @@ export const ur: Dictionary = {
     stackLabel: "ٹیکنالوجی اسٹیک",
     footerRights: "بانی، EvolveMyCo",
     footerNote: "ناپے گئے نتائج کی بنیاد درج ہے۔ مصنوعی ڈیٹا کو مصنوعی کہا گیا ہے۔",
+    theme: { label: "تھیم", day: "دن", night: "رات", mid: "شام", auto: "خودکار" },
   },
   hero: {
     role: "سافٹ ویئر انجینئر — ویب، موبائل اور AI انضمام",
@@ -349,8 +350,8 @@ export const ur: Dictionary = {
     },
     {
       name: "TailorHub",
-      status: "مصنوعاتی اقدام",
-      description: "مقامی درزی کاروباروں کو آن لائن قابلِ دریافت اور قابلِ بکنگ بنانے میں مدد۔",
+      status: "زیرِ تعمیر",
+      description: "مقامی درزی کاروباروں کو آن لائن قابلِ دریافت اور قابلِ بکنگ بنانے کے لیے مارکیٹ پلیس۔ شناخت اور اجازت کا مرحلہ تیار اور آزمودہ ہے۔",
     },
     {
       name: "ProteinPocket",
@@ -400,7 +401,7 @@ export const ur: Dictionary = {
   },
   experience: [
     {
-      period: "موجودہ",
+      period: "جون 2026 — تاحال",
       title: "جونیئر ایپلیکیشن ڈویلپر — Deister Software (AirTool)",
       body: "کاروباری ایپلیکیشنز اور آٹومیشن۔ JavaScript، SQL، MCP انٹیگریشنز۔",
     },

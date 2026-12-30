@@ -2,9 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Themes: night (default) / day / mid (dusk) ----
+   Colour channels consumed by tailwind.config.ts. Choice persisted in
+   localStorage ("theme-choice": day|night|mid|auto); an inline script in
+   the layout resolves it before first paint, so there is no flash. */
+:root, :root[data-theme="night"] {
+  color-scheme: dark;
+  --navy-600: 34 52 90; --navy-700: 22 35 61; --navy-800: 14 22 40;
+  --navy-900: 10 15 28; --navy-950: 5 8 15;
+  --accent-300: 94 234 212; --accent-400: 45 212 191; --accent-500: 20 184 166;
+  --accent-600: 13 148 136; --accent-700: 15 118 110;
+  --slate-100: 241 245 249; --slate-200: 226 232 240; --slate-300: 203 213 225; --slate-500: 100 116 139;
+  --white: 255 255 255; --muted: 148 163 184; --faint: 130 150 177; --line: 148 163 184;
+  --grid: 148 163 184;
+  --cursor-dot: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(204,251,241,0.45) 35%, rgba(45,212,191,0.18) 60%, transparent 72%);
+  --cursor-blend: screen;
+}
+:root[data-theme="mid"] {
+  color-scheme: dark;
+  --navy-600: 74 88 118; --navy-700: 52 64 92; --navy-800: 40 50 74;
+  --navy-900: 32 40 60; --navy-950: 24 31 48;
+  --accent-300: 94 234 212; --accent-400: 45 212 191; --accent-500: 20 184 166;
+  --accent-600: 13 148 136; --accent-700: 15 118 110;
+  --slate-100: 241 245 249; --slate-200: 226 232 240; --slate-300: 203 213 225; --slate-500: 148 163 184;
+  --white: 255 255 255; --muted: 182 192 212; --faint: 158 170 194; --line: 182 192 212;
+  --grid: 182 192 212;
+  --cursor-dot: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(204,251,241,0.4) 35%, rgba(45,212,191,0.16) 60%, transparent 72%);
+  --cursor-blend: screen;
+}
+:root[data-theme="day"] {
+  color-scheme: light;
+  --navy-600: 203 216 230; --navy-700: 226 234 242; --navy-800: 238 243 248;
+  --navy-900: 255 255 255; --navy-950: 247 249 252;
+  --accent-300: 17 94 89; --accent-400: 15 118 110; --accent-500: 13 148 136;
+  --accent-600: 17 94 89; --accent-700: 19 78 74;
+  --slate-100: 15 23 42; --slate-200: 30 41 59; --slate-300: 51 65 85; --slate-500: 100 116 139;
+  --white: 11 18 32; --muted: 71 85 105; --faint: 91 107 130; --line: 15 23 42;
+  --grid: 15 23 42;
+  --cursor-dot: radial-gradient(circle, rgba(15,118,110,0.5) 0%, rgba(20,184,166,0.32) 35%, rgba(45,212,191,0.14) 60%, transparent 72%);
+  --cursor-blend: multiply;
+}
+
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
 body {
@@ -14,12 +54,12 @@ body {
 }
 
 ::selection {
-  background: #2dd4bf;
-  color: #05080f;
+  background: rgb(var(--accent-400));
+  color: rgb(var(--navy-950));
 }
 
 :focus-visible {
-  outline: 2px solid #2dd4bf;
+  outline: 2px solid rgb(var(--accent-400));
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -27,8 +67,8 @@ body {
 /* Subtle blueprint grid texture, faded by a mask in markup */
 .bg-grid {
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    linear-gradient(rgb(var(--grid) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid) / 0.07) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -186,5 +226,16 @@ body {
   }
   .badge {
     @apply inline-flex items-center gap-1.5 rounded-full border border-accent-400/30 bg-navy-950/70 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-300 backdrop-blur;
+  }
+}
+
+/* Gentle colour drift when the theme changes (incl. Auto's minute ticks) */
+@media (prefers-reduced-motion: no-preference) {
+  body, header, footer, section, article, a, button, span, p, h1, h2, h3, li, div {
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.7s;
+  }
+  .reveal, .reveal-drop, .hero-card-drop, .hero-card-float {
+    transition-property: opacity, transform, background-color, border-color, color;
   }
 }

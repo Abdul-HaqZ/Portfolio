@@ -7,6 +7,7 @@ import CursorDot from "@/components/CursorDot";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/content";
 import { getDictionary, isLocale, locales, rtlLocales } from "@/lib/i18n";
+import { themeInitScript } from "@/lib/theme";
 import "../globals.css";
 
 export const viewport: Viewport = {
@@ -45,9 +46,12 @@ export async function generateMetadata({
     authors: [{ name: site.name, url: site.github }],
     alternates: {
       canonical: url,
-      languages: Object.fromEntries(
-        locales.map((l) => [l, `${site.url.replace(/\/$/, "")}/${l}`]),
-      ),
+      languages: {
+        ...Object.fromEntries(
+          locales.map((l) => [l, `${site.url.replace(/\/$/, "")}/${l}`]),
+        ),
+        "x-default": `${site.url.replace(/\/$/, "")}/en`,
+      },
     },
     openGraph: {
       type: "website",
@@ -58,10 +62,10 @@ export async function generateMetadata({
       locale,
       images: [
         {
-          url: "/screenshots/belegpilot-frontend.png",
-          width: 1440,
-          height: 1100,
-          alt: "BelegPilot — German invoice extraction with human review, by Abdul Haq Zulfiqar",
+          url: "/og.png",
+          width: 1200,
+          height: 630,
+          alt: "Abdul Haq Zulfiqar — Software Engineer, web, mobile and AI integration",
         },
       ],
     },
@@ -69,7 +73,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: dict.meta.title,
       description: dict.meta.description,
-      images: ["/screenshots/belegpilot-frontend.png"],
+      images: ["/og.png"],
     },
     robots: { index: true, follow: true },
   };
@@ -103,7 +107,10 @@ export default async function LocaleLayout({
   const dir = rtlLocales.includes(locale) ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir}>
+    <html lang={locale} dir={dir} data-theme="night" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <script
           type="application/ld+json"

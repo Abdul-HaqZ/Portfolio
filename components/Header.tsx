@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NavLinks from "@/components/NavLinks";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { site } from "@/lib/content";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
@@ -44,14 +45,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
         </nav>
         <div className="hidden shrink-0 items-center gap-3 min-[1400px]:flex">
           <LanguageSwitcher current={locale} label={dict.ui.language} />
-          <a
-            href={site.github}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold text-slate-100 transition-colors hover:border-accent-400/60 hover:text-white"
-          >
-            GitHub
-          </a>
+          <ThemeSwitcher labels={dict.ui.theme} />
         </div>
 
         {/* Mobile menu button */}
@@ -87,14 +81,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
             </nav>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-4">
               <LanguageSwitcher current={locale} label={dict.ui.language} />
-              <a
-                href={site.github}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold text-slate-100 transition-colors hover:border-accent-400/60 hover:text-white"
-              >
-                GitHub
-              </a>
+              <ThemeSwitcher labels={dict.ui.theme} variant="menu" />
             </div>
           </div>
         </div>

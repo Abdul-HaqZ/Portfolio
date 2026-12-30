@@ -32,6 +32,7 @@ export const ar: Dictionary = {
     stackLabel: "الحزمة التقنية",
     footerRights: "المؤسس، EvolveMyCo",
     footerNote: "النتائج المقاسة تذكر أساسها. والبيانات الاصطناعية تُسمّى اصطناعية.",
+    theme: { label: "المظهر", day: "نهاري", night: "ليلي", mid: "غسق", auto: "تلقائي" },
   },
   hero: {
     role: "مهندس برمجيات — الويب والجوال وتكامل الذكاء الاصطناعي",
@@ -321,8 +322,8 @@ export const ar: Dictionary = {
     },
     {
       name: "TailorHub",
-      status: "مبادرة منتج",
-      description: "مساعدة شركات الخياطة المحلية على أن تصبح قابلة للاكتشاف والحجز عبر الإنترنت.",
+      status: "قيد التطوير",
+      description: "منصة تساعد شركات الخياطة المحلية على أن تصبح قابلة للاكتشاف والحجز عبر الإنترنت. مرحلة الهوية والصلاحيات مبنية ومختبرة.",
     },
     {
       name: "ProteinPocket",
@@ -353,7 +354,7 @@ export const ar: Dictionary = {
   },
   experience: [
     {
-      period: "حاليًا",
+      period: "يونيو 2026 — حتى الآن",
       title: "مطوّر تطبيقات مبتدئ — Deister Software (AirTool)",
       body: "تطبيقات أعمال وأتمتة. JavaScript وSQL وتكاملات MCP.",
     },
