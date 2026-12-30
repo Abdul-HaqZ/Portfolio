@@ -79,8 +79,8 @@ export default function WorkGrid({
               onClick={() => setFilter(opt.id)}
               className={
                 active
-                  ? "inline-flex items-center gap-2 rounded-full bg-accent-400 px-4 py-2 text-sm font-semibold text-navy-950 transition-all duration-300"
-                  : "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-slate-300 transition-all duration-300 hover:border-accent-400/50 hover:text-white"
+                  ? "inline-flex items-center gap-2 rounded-full bg-accent-400 px-3.5 py-1.5 text-[13px] font-semibold text-navy-950 transition-all duration-300"
+                  : "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[13px] font-medium text-slate-300 transition-all duration-300 hover:border-accent-400/50 hover:text-white"
               }
             >
               {opt.label}
@@ -96,35 +96,44 @@ export default function WorkGrid({
         })}
       </div>
 
-      <div key={filter} className="mt-8 grid gap-6 md:grid-cols-2">
+      <div key={filter} className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {visible.map((project, i) => (
           <article
             key={project.slug}
-            className="card group flex h-full animate-fade-up flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-400/30 hover:shadow-lift"
+            className="card group flex h-full animate-fade-up flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/30 hover:shadow-lift"
             style={{ animationDelay: `${Math.min(i, 7) * 70}ms` }}
           >
-            <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.07] bg-navy-800">
-              <ProjectVisual project={project} index={i} />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
-              />
-              <span className="badge absolute start-4 top-4">
+            <div className="relative aspect-[16/9] overflow-hidden border-b border-white/[0.07] bg-navy-800 [perspective:900px]">
+              {project.detailPage || project.live ? (
+                <a
+                  href={project.detailPage ? `/${locale}/projects/${project.slug}` : project.live}
+                  {...(project.detailPage ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                  aria-label={`${project.name} — ${project.detailPage ? labels.caseStudy : project.status === "flagship" ? labels.liveDemo : labels.liveSite}`}
+                  className="block h-full w-full transition-transform duration-500 ease-out will-change-transform group-hover:[transform:rotateX(2deg)_scale(1.02)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-400"
+                >
+                  <ProjectVisual project={project} index={i} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 400px" />
+                  <span aria-hidden="true" className="absolute bottom-3 end-3 flex h-8 w-8 translate-y-1 items-center justify-center rounded-full bg-navy-950/75 text-sm text-accent-300 opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">↗</span>
+                </a>
+              ) : (
+                <ProjectVisual project={project} index={i} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 400px" />
+              )}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent" />
+              <span className="badge absolute start-3 top-3">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-400" />
                 {project.statusLabel}
               </span>
             </div>
 
-            <div className="flex flex-1 flex-col gap-3.5 p-6 sm:p-7">
+            <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
               <div>
                 <p className="eyebrow">{project.kind}</p>
-                <h3 className="mt-2 font-display text-2xl font-bold leading-snug tracking-tight text-white sm:text-[1.7rem]">
+                <h3 className="mt-1.5 font-display text-xl font-bold leading-snug tracking-tight text-white">
                   {project.name}
                 </h3>
               </div>
-              <p className="text-[15px] leading-relaxed text-slate-300">{project.summary}</p>
+              <p className="line-clamp-2 text-sm leading-relaxed text-slate-300">{project.summary}</p>
 
-              <ul className="space-y-1 border-t border-white/[0.07] pt-3.5 text-[13px]">
+              <ul className="space-y-0.5 border-t border-white/[0.07] pt-2.5 text-xs leading-relaxed">
                 {project.evidence.map((m) => (
                   <li key={m.label} className="flex flex-wrap items-baseline gap-x-2">
                     <span className="font-mono font-bold text-accent-300" dir="ltr">
@@ -137,7 +146,7 @@ export default function WorkGrid({
               </ul>
 
               <StackChips stack={project.stack} label={labels.stackLabel} />
-              <div className="mt-auto pt-2">
+              <div className="mt-auto pt-1.5">
                 <CardActions project={project} locale={locale} labels={labels} />
               </div>
             </div>

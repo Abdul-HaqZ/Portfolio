@@ -19,17 +19,17 @@ function SectionHeading({
 }) {
   return (
     <Reveal>
-      <div className="border-b border-white/[0.08] pb-6">
+      <div className="border-b border-white/[0.08] pb-4">
         <div className="flex items-baseline gap-4">
           <span className="font-mono text-sm font-bold text-accent-400" dir="ltr">
             {index}
           </span>
           <p className="eyebrow">{eyebrow}</p>
         </div>
-        <h2 className="mt-3 pb-1 font-display text-4xl font-bold leading-[1.14] tracking-tight text-white sm:text-5xl">
+        <h2 className="mt-2 pb-1 font-display text-3xl font-bold leading-[1.14] tracking-tight text-white sm:text-4xl">
           {title}
         </h2>
-        {intro ? <p className="mt-3 max-w-2xl leading-relaxed text-muted">{intro}</p> : null}
+        {intro ? <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">{intro}</p> : null}
       </div>
     </Reveal>
   );
@@ -136,7 +136,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {dict.hero.stats.map((stat) => (
                 <div key={stat.l} className="min-w-0 pe-1">
                   <dd
-                    className="break-words font-mono text-[2rem] font-bold leading-[1.15] tracking-tight text-white sm:text-5xl"
+                    className="break-words font-mono text-[2rem] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl"
                     dir="ltr"
                   >
                     {stat.v}
@@ -157,13 +157,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* ---------- Expertise ---------- */}
       <section
         id="expertise"
-        className="mx-auto max-w-site scroll-mt-28 px-5 py-16 sm:px-8 sm:py-24"
+        className="mx-auto max-w-site scroll-mt-28 px-5 py-12 sm:px-8 sm:py-16"
       >
         <SectionHeading index="01" eyebrow={s.expertiseEyebrow} title={s.expertiseTitle} />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-7 grid gap-4 md:grid-cols-3">
           {dict.expertise.cards.map((card, i) => (
             <Reveal key={card.title} delay={i * 110} variant="drop" className="h-full">
-              <article className="card group relative h-full overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-400/30 hover:shadow-lift sm:p-8">
+              <article className="card group relative h-full overflow-hidden p-5 transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/30 hover:shadow-lift">
                 <div
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent-400 to-transparent transition-transform duration-500 group-hover:scale-x-100 rtl:origin-right"
@@ -171,15 +171,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <p
                   aria-hidden="true"
                   dir="ltr"
-                  className="font-mono text-5xl font-bold tracking-tight text-white/[0.13] transition-colors duration-500 group-hover:text-accent-400/40"
+                  className="font-mono text-3xl font-bold tracking-tight text-white/[0.13] transition-colors duration-500 group-hover:text-accent-400/40"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-5 font-display text-2xl font-bold leading-snug tracking-tight text-white">
+                <h3 className="mt-3 font-display text-xl font-bold leading-snug tracking-tight text-white">
                   {card.title}
                 </h3>
-                <p className="mt-3 leading-relaxed text-slate-300">{card.body}</p>
-                <ul className="mt-6 flex flex-wrap gap-1.5" dir="ltr">
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">{card.body}</p>
+                <ul className="mt-4 flex flex-wrap gap-1.5" dir="ltr">
                   {card.tags.map((t) => (
                     <li key={t} className="tag">
                       {t}
@@ -201,14 +201,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           aria-hidden="true"
           className="absolute -top-32 end-1/4 h-72 w-[32rem] max-w-none rounded-full bg-accent-400/[0.05] blur-3xl"
         />
-        <div className="relative mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
+        <div className="relative mx-auto max-w-site px-5 py-12 sm:px-8 sm:py-16">
           <SectionHeading
             index="02"
             eyebrow={s.projectsEyebrow}
             title={s.projectsTitle}
             intro={s.projectsIntro || undefined}
           />
-          <Reveal className="mt-10">
+          <Reveal className="mt-7">
             <WorkGrid
               projects={dict.projects}
               locale={locale}
@@ -229,7 +229,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* ---------- Currently building ---------- */}
       <section
         id="building"
-        className="mx-auto max-w-site scroll-mt-28 px-5 py-16 sm:px-8 sm:py-24"
+        className="mx-auto max-w-site scroll-mt-28 px-5 py-12 sm:px-8 sm:py-16"
       >
         <SectionHeading
           index="03"
@@ -237,12 +237,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           title={s.buildingTitle}
           intro={s.buildingIntro || undefined}
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {dict.building.map((b, i) => (
             <Reveal key={b.name} delay={i * 90} variant="drop" className="h-full">
-              <article className="card h-full p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/30 hover:shadow-lift">
+              <article className="card h-full p-4 transition-all duration-500 hover:-translate-y-1 hover:border-accent-400/30 hover:shadow-lift">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-white">
+                  <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-white">
                     {b.name}
                   </h3>
                   <span className="badge shrink-0">
@@ -253,7 +253,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     {b.status}
                   </span>
                 </div>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-300">{b.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">{b.description}</p>
               </article>
             </Reveal>
           ))}
@@ -263,20 +263,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* ---------- Approach ---------- */}
       <section
         id="approach"
-        className="mx-auto max-w-site scroll-mt-28 px-5 pb-16 sm:px-8 sm:pb-24"
+        className="mx-auto max-w-site scroll-mt-28 px-5 pb-12 sm:px-8 sm:pb-16"
       >
         <SectionHeading index="04" eyebrow={s.howEyebrow} title={s.howTitle} />
-        <Reveal className="mt-10">
+        <Reveal className="mt-7">
           <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-white/[0.06] shadow-card sm:grid-cols-2 lg:grid-cols-4">
             {dict.principles.map((p, i) => (
-              <article key={p.title} className="group bg-navy-900 p-7 transition-colors duration-500 hover:bg-navy-800">
+              <article key={p.title} className="group bg-navy-900 p-5 transition-colors duration-500 hover:bg-navy-800">
                 <p className="font-mono text-sm font-bold text-accent-400" dir="ltr">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-white">
+                <h3 className="mt-2 font-display text-base font-bold leading-snug tracking-tight text-white">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.body}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.body}</p>
               </article>
             ))}
           </div>
@@ -302,20 +302,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         id="skills"
         className="scroll-mt-28 border-y border-white/[0.06] bg-navy-900/40"
       >
-        <div className="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-site px-5 py-12 sm:px-8 sm:py-16">
           <SectionHeading
             index="05"
             eyebrow={s.skillsEyebrow}
             title={s.skillsTitle}
             intro={s.skillsIntro || undefined}
           />
-          <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
+          <div className="mt-7 grid items-start gap-4 lg:grid-cols-[1.6fr_1fr]">
             <Reveal variant="drop">
               <div className="card divide-y divide-white/[0.07]">
                 {dict.skills.map((g) => (
                   <div
                     key={g.group}
-                    className="grid gap-2.5 px-6 py-5 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-6"
+                    className="grid gap-2 px-5 py-3.5 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-6"
                   >
                     <h3 className="text-sm font-semibold text-white">{g.group}</h3>
                     <ul className="flex flex-wrap gap-1.5" dir="ltr">
@@ -330,7 +330,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </div>
             </Reveal>
             <Reveal delay={110} variant="drop">
-              <div className="card relative overflow-hidden p-7">
+              <div className="card relative overflow-hidden p-5">
                 <div
                   aria-hidden="true"
                   className="absolute -top-16 end-0 h-40 w-40 rounded-full bg-accent-400/[0.08] blur-3xl"
@@ -358,10 +358,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* ---------- Experience ---------- */}
       <section
         id="experience"
-        className="mx-auto max-w-site scroll-mt-28 px-5 py-16 sm:px-8 sm:py-24"
+        className="mx-auto max-w-site scroll-mt-28 px-5 py-12 sm:px-8 sm:py-16"
       >
         <SectionHeading index="06" eyebrow={s.experienceEyebrow} title={s.experienceTitle} />
-        <div className="mt-10">
+        <div className="mt-7">
           <ol className="relative ps-8 sm:ps-10">
             <span
               aria-hidden="true"
@@ -373,7 +373,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 variant="drop"
                 delay={i * 90}
                 key={e.title}
-                className="group relative grid gap-1.5 border-b border-white/[0.06] py-6 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[10rem_1fr] sm:gap-8"
+                className="group relative grid gap-1.5 border-b border-white/[0.06] py-4 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[10rem_1fr] sm:gap-8"
               >
                 <span
                   aria-hidden="true"
@@ -386,9 +386,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-white transition-colors group-hover:text-accent-300 sm:text-xl">
                     {e.title}
                   </h3>
-                  <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-muted">{e.body}</p>
+                  <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">{e.body}</p>
                   {EXPERIENCE_TAGS[i] ? (
-                    <ul className="mt-3 flex flex-wrap gap-1.5" dir="ltr">
+                    <ul className="mt-2 flex flex-wrap gap-1.5" dir="ltr">
                       {EXPERIENCE_TAGS[i].map((t) => (
                         <li key={t} className="tag">
                           {t}
@@ -412,18 +412,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           aria-hidden="true"
           className="absolute -top-32 start-1/4 h-72 w-[32rem] max-w-none rounded-full bg-accent-400/[0.05] blur-3xl"
         />
-        <div className="relative mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
+        <div className="relative mx-auto max-w-site px-5 py-12 sm:px-8 sm:py-16">
           <SectionHeading
             index="07"
             eyebrow={s.initiativesEyebrow}
             title={s.initiativesTitle}
             intro={s.initiativesIntro}
           />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
             {dict.initiatives.map((ch, i) => (
               <Reveal key={ch.name} delay={i * 110} variant="drop" className="h-full">
                 <article
-                  className={`card group relative flex h-full flex-col overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift sm:p-8 ${
+                  className={`card group relative flex h-full flex-col overflow-hidden p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift ${
                     ch.href
                       ? "hover:border-accent-400/30"
                       : "border-dashed opacity-90 hover:border-white/25"
@@ -436,7 +436,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span
                       aria-hidden="true"
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
                         ch.href
                           ? "border-accent-400/40 bg-accent-400/10 text-accent-300"
                           : "border-white/15 bg-white/[0.04] text-muted"
@@ -458,7 +458,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       ))}
                     </ul>
                   </div>
-                  <h3 className="mt-6 break-words font-display text-2xl font-bold leading-snug tracking-tight text-white">
+                  <h3 className="mt-4 break-words font-display text-xl font-bold leading-snug tracking-tight text-white">
                     {ch.name}
                   </h3>
                   <p className="mt-1.5 text-sm font-semibold text-accent-300">
@@ -466,18 +466,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       {ch.handle}
                     </span>
                   </p>
-                  <p className="mt-3 leading-relaxed text-slate-300">{ch.body}</p>
-                  <p className="mt-4 font-mono text-[11px] font-semibold uppercase leading-relaxed tracking-wider text-faint">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{ch.body}</p>
+                  <p className="mt-3 font-mono text-[11px] font-semibold uppercase leading-relaxed tracking-wider text-faint">
                     {ch.meta}
                   </p>
                   {ch.note ? <p className="mt-3 text-xs leading-relaxed text-faint">{ch.note}</p> : null}
                   {ch.href ? (
-                    <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-7">
+                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-4">
                       <a
                         href={ch.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn-secondary px-5 py-2.5 text-sm"
+                        className="btn-secondary px-4 py-2 text-sm"
                       >
                         {ch.cta} <span aria-hidden="true">↗</span>
                       </a>
@@ -503,7 +503,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* ---------- Contact ---------- */}
       <section id="contact" className="mx-auto max-w-site scroll-mt-28 px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28">
         <Reveal variant="drop">
-          <div className="relative overflow-hidden rounded-3xl border border-accent-400/20 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 shadow-lift sm:p-12 lg:p-16">
+          <div className="relative overflow-hidden rounded-3xl border border-accent-400/20 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-6 shadow-lift sm:p-10 lg:p-12">
             <div
               aria-hidden="true"
               className="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(60%_80%_at_85%_0%,black,transparent)]"
@@ -514,7 +514,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             />
             <div className="relative">
               <p className="eyebrow">{s.contactEyebrow}</p>
-              <h2 className="mt-3 pb-1 font-display text-4xl font-bold leading-[1.14] tracking-tight text-white sm:text-6xl">
+              <h2 className="mt-2 pb-1 font-display text-3xl font-bold leading-[1.14] tracking-tight text-white sm:text-6xl">
                 {s.contactTitle}
                 <span className="text-accent-400">.</span>
               </h2>

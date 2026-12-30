@@ -129,7 +129,7 @@ export const de: Dictionary = {
       status: "flagship",
       statusLabel: "Live-Demo",
       summary:
-        "Deutsche Lieferantenrechnungen → validierte strukturierte Daten für XRechnung/ZUGFeRD-Workflows, mit menschlicher Prüfung.",
+        "Deutsche Rechnungen als geprüfte Daten. Unsicheres prüft ein Mensch.",
       problem:
         "Lieferantenrechnungen kommen als unübersichtliche PDFs und Scans an; stille Extraktionsfehler verfälschen Summen, Umsatzsteuer und IBANs. BelegPilot validiert zuerst und fragt einen Menschen vor dem Export.",
       architecture: [
@@ -163,7 +163,7 @@ export const de: Dictionary = {
       status: "flagship",
       statusLabel: "Live-Demo",
       summary:
-        "Deutsche Kundenanfragen → strukturierte CRM-Leads und Sie-/du-korrekte Antwortentwürfe. Menschliche Freigabe erforderlich.",
+        "Deutsche Anfragen als CRM-Leads und Antwortentwürfe. Nichts geht ohne Freigabe raus.",
       problem:
         "Anfragen gehen in Postfächern verloren; generische Agenten nutzen die falsche Anrede und erfinden Preise oder Zusagen. Bei AnfragePilot sind die Schutzmechanismen das Produkt.",
       architecture: [
@@ -200,7 +200,7 @@ export const de: Dictionary = {
         kind: "Firmenwebsite · Beratungsplattform",
         status: "client",
         statusLabel: "Live-Website",
-        summary: "Firmenwebsite für EvolveMyCo: Leistungen, ausgewählte Arbeiten und zweisprachiges Beratungsformular für Online-Unternehmen und Laden-/Mühlenbesitzer.",
+        summary: "EvolveMyCo-Website mit Leistungen, Arbeiten und zweisprachigem Beratungsformular.",
         problem: "Kunden brauchten einen klaren Ort, um das Angebot zu verstehen und eine Beratung zu starten — auch Eigentümer, die sich auf Urdu wohler fühlen als auf Englisch.",
         architecture: [
           "Next.js/TypeScript, Englisch + Urdu RTL, eigene Arch-Wave-Markenidentität",
@@ -229,7 +229,7 @@ export const de: Dictionary = {
         kind: "EvolveMyCo-Kundenplattform",
         status: "client",
         statusLabel: "Live-Website",
-        summary: "Live-Website für einen Reismüller und Exporteur aus Gujranwala: Eine im Code gebaute 3D-Reispflanze wächst durch die Reise vom Bauern bis zum Export.",
+        summary: "Reismüller und Exporteur aus Gujranwala. Eine 3D-Pflanze wächst vom Bauern bis zum Export.",
         problem: "Ein vertrauensbasiertes Unternehmen brauchte eine digitale Präsenz, die seiner Geschichte würdig ist — Kundenfragen im Voraus beantwortet und Anfragen ohne Betriebsunterbrechung weiterleitet.",
         architecture: [
           "Next.js/TypeScript + Three.js: prozedurale Reispflanze, scrollgesteuerte Wachstumsphasen",
@@ -257,7 +257,7 @@ export const de: Dictionary = {
         kind: "EvolveMyCo-Kundenprojekt",
         status: "client",
         statusLabel: "Live-Vorschau · Beispielbestand",
-        summary: "Live-Vorschau für japanische Autoimporte nach Uganda: im Code gebautes 3D-Auto, Lackkonfigurator, Landed-Cost-Rechner, Auktionsklassen erklärt und Buchung.",
+        summary: "Japanische Autos für Uganda: 3D-Auto, Lackwahl, Kostenrechner, Buchung.",
         problem: "Käufer fürchten versteckte Gesamtkosten und unklaren Zustand. Die Website macht Gesamtkosten, Auktionsklassen und die Reise Japan–Kampala vor jeder Anzahlung transparent.",
         architecture: [
           "Next.js/TypeScript + Three.js: prozedurales Auto, Scroll-Kapitel, Lackkonfigurator",
@@ -306,7 +306,7 @@ export const de: Dictionary = {
       kind: "Klassische KI-Suche",
       status: "project",
       statusLabel: "Kursprojekt",
-      summary: "Sudoku- und 8-Puzzle-Löser zum Vergleich von Suchstrategien, bereitgestellt über eine Flask-API.",
+      summary: "Sudoku- und 8-Puzzle-Löser, Suchstrategien im Vergleich.",
       problem:
         "Konkurrierende Strategien für dasselbe Problem, sodass sich ihr Verhalten vergleichen lässt — nicht ein Löser, der zufällig funktioniert.",
       architecture: [
@@ -340,7 +340,7 @@ export const de: Dictionary = {
       kind: "Web-App + KI-Chat",
       status: "project",
       statusLabel: "GitHub",
-      summary: "5-Tage-Wettervorhersage, Chart.js-Visualisierungen und ein Chatbot auf Gemini-Basis.",
+      summary: "Fünf-Tage-Vorhersage, Diagramme und ein Gemini-Chatbot.",
       problem: "Vorhersagedaten klar dargestellt, mit Chat-Ebene für Rückfragen.",
       architecture: ["Vanilla JavaScript, OpenWeather-API", "Chart.js-Diagramme; Gemini-Chatbot"],
       evidence: [{ value: "5-Tage", label: "Vorhersage", basis: "OpenWeather-Daten" }],

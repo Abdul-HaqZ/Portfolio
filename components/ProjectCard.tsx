@@ -7,8 +7,8 @@ export function MetricTiles({ project }: { project: Project }) {
   return (
     <dl className="grid grid-cols-1 divide-y divide-white/[0.07] rounded-2xl border border-line bg-navy-900/80 shadow-card sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
       {project.evidence.map((m) => (
-        <div key={m.label} className="px-6 py-5">
-          <dd className="break-words font-mono text-3xl font-bold leading-[1.15] tracking-tight text-white" dir="ltr">
+        <div key={m.label} className="px-4 py-3.5">
+          <dd className="break-words font-mono text-2xl font-bold leading-[1.15] tracking-tight text-white" dir="ltr">
             {m.value}
           </dd>
           <dt className="mt-1 text-sm font-semibold text-slate-200">{m.label}</dt>
@@ -49,7 +49,7 @@ export function ProjectVisual({
         alt={project.screenshot.alt}
         width={1440}
         height={1100}
-        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         sizes={sizes}
       />
     );
@@ -76,7 +76,7 @@ export function ProjectVisual({
       <div className="bg-grid absolute inset-0 opacity-70 [mask-image:radial-gradient(70%_70%_at_50%_50%,black,transparent)]" />
       <span
         dir="ltr"
-        className="relative font-mono text-7xl font-bold tracking-tight text-white/90 transition-transform duration-700 ease-out group-hover:scale-105 sm:text-8xl"
+        className="relative font-mono text-5xl font-bold tracking-tight text-white/90 transition-transform duration-700 ease-out group-hover:scale-105 sm:text-6xl"
       >
         {monogram}
         <span className="text-accent-400">.</span>
@@ -95,13 +95,13 @@ export function CardActions({
   labels: { liveDemo: string; liveSite: string; viewCode: string; caseStudy: string };
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       {project.live && (
         <a
           href={project.live}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full bg-accent-400 px-4 py-2 text-[13px] font-semibold text-navy-950 transition-all duration-300 hover:bg-accent-300 hover:shadow-glow"
+          className="inline-flex items-center gap-1.5 rounded-full bg-accent-400 px-3.5 py-1.5 text-[13px] font-semibold text-navy-950 transition-all duration-300 hover:bg-accent-300 hover:shadow-glow"
         >
           {project.status === "flagship" ? labels.liveDemo : labels.liveSite}
           <span aria-hidden="true">↗</span>
@@ -151,24 +151,24 @@ export default function ProjectCard({
 }) {
   return (
     <article className="card group flex h-full flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-400/30 hover:shadow-lift">
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.07] bg-navy-800">
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-white/[0.07] bg-navy-800">
         <ProjectVisual project={project} index={index} />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
         />
-        <span className="badge absolute start-4 top-4">
+        <span className="badge absolute start-3 top-3">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-400" />
           {project.statusLabel}
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-3.5 p-6 sm:p-7">
+      <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
         <div>
           <p className="eyebrow">{project.kind}</p>
-          <h3 className="mt-2 font-display text-2xl font-bold leading-snug tracking-tight text-white">{project.name}</h3>
+          <h3 className="mt-1.5 font-display text-xl font-bold leading-snug tracking-tight text-white">{project.name}</h3>
         </div>
-        <p className="text-[15px] leading-relaxed text-slate-300">{project.summary}</p>
-        <ul className="space-y-1 border-t border-white/[0.07] pt-3.5 text-[13px]">
+        <p className="line-clamp-2 text-sm leading-relaxed text-slate-300">{project.summary}</p>
+        <ul className="space-y-0.5 border-t border-white/[0.07] pt-2.5 text-xs leading-relaxed">
           {project.evidence.map((m) => (
             <li key={m.label} className="flex flex-wrap items-baseline gap-x-2">
               <span className="font-mono font-bold text-accent-300" dir="ltr">

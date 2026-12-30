@@ -127,7 +127,7 @@ export const ar: Dictionary = {
       kind: "سير عمل الفوترة الإلكترونية",
       status: "flagship",
       statusLabel: "عرض مباشر",
-      summary: "فواتير مورّدين ألمانية ← بيانات منظمة موثّقة لسير عمل XRechnung/ZUGFeRD، بمراجعة بشرية.",
+      summary: "فواتير ألمانية كبيانات مدققة. والإنسان يراجع غير المؤكد.",
       problem:
         "تصل فواتير المورّدين ملفات PDF ومسحات فوضوية. أخطاء الاستخراج الصامتة تفسد المجاميع وضريبة القيمة المضافة وIBAN. يتحقق BelegPilot أولًا ويسأل إنسانًا قبل التصدير.",
       architecture: [
@@ -160,7 +160,7 @@ export const ar: Dictionary = {
       kind: "وكيل تحويل الاستفسارات إلى CRM",
       status: "flagship",
       statusLabel: "عرض مباشر",
-      summary: "استفسارات عملاء ألمانية ← عملاء محتملون منظمون في CRM ومسودات ردود صحيحة Sie/du. الموافقة البشرية مطلوبة.",
+      summary: "استفسارات ألمانية كعملاء CRM ومسودات رد. لا شيء يخرج دون موافقة.",
       problem:
         "تضيع الاستفسارات في صناديق البريد؛ والوكلاء العامة تستخدم أسلوب مخاطبة خاطئًا وتختلق أسعارًا أو وعودًا. يجعل AnfragePilot الحواجز الوقائية هي المنتج.",
       architecture: [
@@ -193,7 +193,7 @@ export const ar: Dictionary = {
         kind: "موقع شركة · منصة استشارات",
         status: "client",
         statusLabel: "موقع مباشر",
-        summary: "موقع شركة EvolveMyCo: الخدمات، أعمال مختارة، ونموذج استشارة ثنائي اللغة للأعمال عبر الإنترنت وأصحاب المتاجر والمطاحن.",
+        summary: "موقع EvolveMyCo: خدمات وأعمال ونموذج استشارة بلغتين.",
         problem: "احتاج العملاء مكانًا واضحًا واحدًا لفهم العرض وبدء الاستشارة — بمن فيهم أصحاب أعمال يرتاحون للأردية أكثر من الإنجليزية.",
         architecture: [
           "Next.js/TypeScript، إنجليزية + أردية RTL، هوية قوس وموجة أصلية",
@@ -222,7 +222,7 @@ export const ar: Dictionary = {
         kind: "منصة عميل لدى EvolveMyCo",
         status: "client",
         statusLabel: "موقع مباشر",
-        summary: "موقع تفاعلي مباشر لمطحنة أرز ومصدّر في غوجرانوالا: نبتة أرز ثلاثية الأبعاد مبنية بالكود تنمو عبر الرحلة من المزارع إلى التصدير.",
+        summary: "مطحنة أرز ومصدّر في غوجرانوالا. نبتة ثلاثية الأبعاد تنمو من المزارع إلى التصدير.",
         problem: "احتاج عمل يقوم على الثقة حضورًا رقميًا يليق بإرثه — يجيب عن أسئلة المشترين مسبقًا ويوجّه الاستفسارات دون مقاطعة العمليات.",
         architecture: [
           "Next.js/TypeScript + Three.js نبتة أرز إجرائية، مراحل نمو يقودها التمرير",
@@ -250,7 +250,7 @@ export const ar: Dictionary = {
         kind: "مشروع عميل لدى EvolveMyCo",
         status: "client",
         statusLabel: "معاينة مباشرة · مخزون عينة",
-        summary: "معاينة مباشرة لاستيراد سيارات يابانية إلى أوغندا: سيارة ثلاثية الأبعاد مبنية بالكود، مهيّئ طلاء، حاسبة تكلفة وصول، شرح درجات المزاد، وحجز.",
+        summary: "سيارات يابانية لأوغندا: سيارة ثلاثية الأبعاد، اختيار طلاء، حاسبة تكلفة، حجز.",
         problem: "يخشى المشترون تكاليف وصول خفية وحالة غير واضحة. يجعل الموقع التكلفة الكاملة ودرجات المزاد ورحلة اليابان إلى كمبالا شفافة قبل أي عربون.",
         architecture: [
           "Next.js/TypeScript + Three.js سيارة إجرائية، فصول تمرير، مهيّئ طلاء",
@@ -279,7 +279,7 @@ export const ar: Dictionary = {
       kind: "تطبيق إرسال طوارئ",
       status: "project",
       statusLabel: "نموذج أولي",
-      summary: "تطبيق Flutter يربط المرضى والمتطوعين وسيارات الإسعاف بخرائط وتوجيه وطلبات لحظية.",
+      summary: "تطبيق Flutter يربط المرضى والمتطوعين وسيارات الإسعاف لحظياً.",
       problem: "في الطوارئ، العثور السريع على مساعدة قريبة هو المنتج. الأدوار وحالة الطلب منمذجة أساسيًا.",
       architecture: [
         "Flutter/Dart، نماذج نطاق قائمة على الأدوار",
@@ -297,7 +297,7 @@ export const ar: Dictionary = {
       kind: "بحث ذكاء اصطناعي كلاسيكي",
       status: "project",
       statusLabel: "مشروع مقرر",
-      summary: "حلّالا Sudoku و8-puzzle يقارنان استراتيجيات البحث، عبر واجهة Flask API.",
+      summary: "حلّالا Sudoku و8-puzzle، ومقارنة استراتيجيات البحث.",
       problem: "استراتيجيات متنافسة على المشكلة نفسها، لمقارنة السلوك — لا حلّال واحد يعمل مصادفة.",
       architecture: [
         "التراجع + الفحص الأمامي/CSP؛ بحث فضاء الحالات",
@@ -314,7 +314,7 @@ export const ar: Dictionary = {
       kind: "هندسة الواجهات الأمامية",
       status: "project",
       statusLabel: "بيانات عينة",
-      summary: "واجهة قائمة فعاليات بـ React وTypeScript وVite وTailwind. بيانات عينة، موسومة.",
+      summary: "قائمة فعاليات بـ React وTypeScript. بيانات عينة، موسومة.",
       problem: "أنماط مكونات قائمة وتفاصيل قابلة لإعادة الاستخدام، وهي القاعدة نفسها لمواقع عملاء EvolveMyCo.",
       architecture: ["مكونات React + TypeScript", "بناء Vite، نظام تصميم Tailwind"],
       evidence: [{ value: "~1,050", label: "سطر TS/TSX", basis: "واجهة قائمة على المكونات" }],
@@ -328,7 +328,7 @@ export const ar: Dictionary = {
       kind: "تطبيق ويب + محادثة ذكاء اصطناعي",
       status: "project",
       statusLabel: "GitHub",
-      summary: "توقعات طقس لخمسة أيام، وتصورات Chart.js، وروبوت محادثة يعمل بـ Gemini.",
+      summary: "توقعات خمسة أيام، ورسوم، وروبوت Gemini.",
       problem: "بيانات التوقعات معروضة بوضوح، مع طبقة محادثة للأسئلة المتابعة.",
       architecture: ["JavaScript خالص، OpenWeather API", "رسوم Chart.js؛ روبوت محادثة Gemini"],
       evidence: [{ value: "5 أيام", label: "توقعات", basis: "بيانات OpenWeather" }],
@@ -342,7 +342,7 @@ export const ar: Dictionary = {
       kind: "هندسة النشر",
       status: "project",
       statusLabel: "GitHub",
-      summary: "Docker وKubernetes وCI/CD عبر GitHub Actions حول تطبيق ملاحظات MERN. التطبيق الأصلي من atanu3000؛ طبقة النشر من عملي.",
+      summary: "Docker وKubernetes وCI/CD لتطبيق ملاحظات MERN. التطبيق من atanu3000؛ النشر من عملي.",
       problem: "نقل تطبيق قائم إلى خط نشر آلي قابل للتكرار.",
       architecture: ["ملفات Docker لـ React وExpress وMongoDB", "بيانات Kubernetes؛ سير عمل GitHub Actions"],
       evidence: [{ value: "3", label: "خدمات محوّاة", basis: "الواجهة الأمامية والواجهة الخلفية وقاعدة البيانات" }],

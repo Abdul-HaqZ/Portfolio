@@ -51,7 +51,7 @@ export const projects: Project[] = [
     kind: "E-invoicing workflow",
     status: "flagship",
     statusLabel: "Live demo",
-    summary: "German supplier invoices → validated structured data for XRechnung/ZUGFeRD workflows, with human review.",
+    summary: "German invoices to checked, structured data. People review the uncertain parts.",
     problem:
       "Supplier invoices arrive as messy PDFs and scans. Silent extraction errors corrupt totals, VAT, and IBANs. BelegPilot validates first and asks a human before export.",
     architecture: [
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     kind: "Enquiry-to-CRM agent",
     status: "flagship",
     statusLabel: "Live demo",
-    summary: "German customer enquiries → structured CRM leads and Sie/du-correct reply drafts. Human approval required.",
+    summary: "German enquiries to CRM leads and reply drafts. Nothing sends without approval.",
     problem:
       "Enquiries get lost in inboxes; generic agents use the wrong register and invent prices or promises. AnfragePilot makes the guardrails the product.",
     architecture: [
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     kind: "Company website · Consultation platform",
     status: "client",
     statusLabel: "Live website",
-    summary: "Company website for EvolveMyCo: services, selected work, and a bilingual consultation form for online businesses and shop/mill owners.",
+    summary: "EvolveMyCo site with services, work, and a bilingual consultation form.",
     problem: "Clients needed one clear place to understand the offer and start a consultation — including owners more comfortable in Urdu than English.",
     architecture: [
       "Next.js/TypeScript, English + Urdu RTL, original arch-wave brand identity",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     kind: "EvolveMyCo client platform",
     status: "client",
     statusLabel: "Live website",
-    summary: "Live interactive website for a Gujranwala rice miller and exporter: a code-built 3D rice plant grows through the journey from farmer to export.",
+    summary: "Rice miller and exporter in Gujranwala. A 3D plant grows from farmer to export.",
     problem: "A trust-based business needed a digital presence worthy of its heritage — answering buyer questions up front and routing enquiries without interrupting operations.",
     architecture: [
       "Next.js/TypeScript + Three.js procedural rice plant, scroll-driven growth stages",
@@ -174,7 +174,7 @@ export const projects: Project[] = [
     kind: "EvolveMyCo client project",
     status: "client",
     statusLabel: "Live preview · sample inventory",
-    summary: "Live preview for Japanese car imports to Uganda: code-built 3D car, paint configurator, landed-cost calculator, auction-grade explainer, and booking.",
+    summary: "Japanese cars for Uganda: 3D car, paint picker, landed-cost calculator, booking.",
     problem: "Buyers fear hidden landed costs and unclear condition. The site makes total cost, auction grades, and the Japan-to-Kampala journey transparent before any deposit.",
     architecture: [
       "Next.js/TypeScript + Three.js procedural car, scroll chapters, paint configurator",
@@ -203,7 +203,7 @@ export const projects: Project[] = [
     kind: "Emergency-dispatch app",
     status: "project",
     statusLabel: "Prototype",
-    summary: "Flutter app connecting patients, volunteers, and ambulances with maps, routing, and realtime requests.",
+    summary: "Flutter app linking patients, volunteers, and ambulances in real time.",
     problem: "In an emergency, finding nearby help fast is the product. Roles and request state are modelled first-class.",
     architecture: [
       "Flutter/Dart, role-based domain models",
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     kind: "Classical AI search",
     status: "project",
     statusLabel: "Course project",
-    summary: "Sudoku and 8-puzzle solvers comparing search strategies, served by a Flask API.",
+    summary: "Sudoku and 8-puzzle solvers, with search strategies compared.",
     problem: "Competing strategies on the same problem, so behaviour can be compared — not one solver that happens to work.",
     architecture: [
       "Backtracking + forward checking/CSP; state-space search",
@@ -238,7 +238,7 @@ export const projects: Project[] = [
     kind: "Frontend engineering",
     status: "project",
     statusLabel: "Sample data",
-    summary: "Events listing interface in React, TypeScript, Vite, and Tailwind. Sample data, labelled.",
+    summary: "Events listing in React and TypeScript. Sample data, labelled.",
     problem: "Reusable listing-and-detail component patterns, the same base used for EvolveMyCo client sites.",
     architecture: ["React + TypeScript components", "Vite build, Tailwind design system"],
     evidence: [{ value: "~1,050", label: "lines of TS/TSX", basis: "component-based UI" }],
@@ -252,7 +252,7 @@ export const projects: Project[] = [
     kind: "Web app + AI chat",
     status: "project",
     statusLabel: "GitHub",
-    summary: "5-day weather forecast, Chart.js visualisations, and a Gemini-powered chatbot.",
+    summary: "Five-day forecast, charts, and a Gemini chatbot.",
     problem: "Forecast data presented clearly, with a chat layer for follow-up questions.",
     architecture: ["Vanilla JavaScript, OpenWeather API", "Chart.js charts; Gemini chatbot"],
     evidence: [{ value: "5-day", label: "forecast", basis: "OpenWeather data" }],
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     kind: "Deployment engineering",
     status: "project",
     statusLabel: "GitHub",
-    summary: "Docker, Kubernetes, and GitHub Actions CI/CD around a MERN notes app. Original app by atanu3000; deployment layer mine.",
+    summary: "Docker, Kubernetes, and CI/CD for a MERN notes app. App by atanu3000; deployment mine.",
     problem: "Taking an existing app to a repeatable, automated deployment pipeline.",
     architecture: ["Dockerfiles for React, Express, MongoDB", "Kubernetes manifests; GitHub Actions workflow"],
     evidence: [{ value: "3", label: "services containerised", basis: "frontend, API, database" }],
@@ -280,30 +280,30 @@ export const building = [
   {
     name: "Prüfstand",
     status: "In development",
-    description: "German LLM evaluation and red-team harness: extraction, register, injection, and PII-leak tests in CI.",
+    description: "Tests for German LLM extraction, tone, injection, and PII leaks.",
   },
   {
     name: "REQ2Design v2",
     status: "Rebuild",
-    description: "Requirements → SRS with source-quote traceability, ambiguity flags, deterministic UML, gold-set evaluation.",
+    description: "Requirements to SRS, with sources traced and gaps flagged.",
   },
   {
     name: "TailorHub",
     status: "In development",
-    description: "Marketplace helping local tailoring businesses become discoverable and bookable online. Identity and authorization phase built and tested.",
+    description: "Local tailors, bookable online. Accounts and permissions built and tested.",
   },
   {
     name: "ProteinPocket",
     status: "Rebuild",
-    description: "Offline-first AI nutrition assistant. Rebuilding with measured evaluation before publishing.",
+    description: "Offline nutrition assistant. Rebuilding it with proper evaluation.",
   },
 ];
 
 export const principles = [
-  { title: "Measure first", body: "Labelled test sets and published numbers, failures included. Synthetic data is called synthetic." },
-  { title: "Human approval", body: "AI drafts and extracts. Humans approve anything customer-facing or written to a business system." },
-  { title: "Privacy by design", body: "PII pseudonymised before model calls. Least-privilege tools, audit logs, local models supported." },
-  { title: "Tested and shipped", body: "Typed frontends, validated backends, Docker, CI. Not tested means not finished." },
+  { title: "Measure first", body: "Test sets and numbers are public, failures included." },
+  { title: "Human approval", body: "AI drafts. People approve anything a customer sees." },
+  { title: "Privacy by design", body: "Personal data masked before model calls. Access kept minimal, actions logged." },
+  { title: "Tested and shipped", body: "Typed code, checked inputs, Docker, CI. Untested is unfinished." },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
@@ -338,12 +338,12 @@ export const experience = [
   {
     period: "2024–2025",
     title: "Coding Instructor",
-    body: "Teaching programming; explaining technical ideas simply.",
+    body: "Taught programming, in plain language.",
   },
   {
     period: "Earlier",
     title: "Co-founder — DevTorque & SixByte Technologies",
-    body: "Client requirements, product thinking, business–technology fit.",
+    body: "Client needs, product choices, business fit.",
   },
 ];
 
