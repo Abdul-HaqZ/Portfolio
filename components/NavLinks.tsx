@@ -42,7 +42,7 @@ export default function NavLinks({
       className={
         variant === "mobile"
           ? "flex flex-col gap-1 text-[15px] font-medium"
-          : "flex flex-wrap items-center gap-x-1 text-sm font-medium"
+          : "flex flex-nowrap items-center gap-x-0 text-[13px] font-medium"
       }
     >
       {items.map((item, i) => (
@@ -53,8 +53,8 @@ export default function NavLinks({
             onClick={onNavigate}
             className={
               active === item.id
-                ? "block rounded-lg px-3 py-2 text-accent-300 underline decoration-accent-400 decoration-2 underline-offset-8 lg:rounded-full lg:py-1.5"
-                : "block rounded-lg px-3 py-2 text-muted transition-colors hover:bg-white/[0.04] hover:text-white lg:rounded-full lg:py-1.5 lg:hover:bg-transparent"
+                ? "block whitespace-nowrap rounded-lg px-3 py-2 text-accent-300 underline decoration-accent-400 decoration-2 underline-offset-8 xl:rounded-full xl:px-2 xl:py-1.5"
+                : "block whitespace-nowrap rounded-lg px-3 py-2 text-muted transition-colors hover:bg-white/[0.04] hover:text-white xl:rounded-full xl:px-2 xl:py-1.5 xl:hover:bg-transparent"
             }
           >
             <span aria-hidden="true" dir="ltr" className="me-1.5 font-mono text-[11px] text-accent-400/80">

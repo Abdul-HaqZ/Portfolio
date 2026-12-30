@@ -401,8 +401,105 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {/* ---------- Personal initiatives ---------- */}
+      <section
+        id="initiatives"
+        className="relative scroll-mt-28 overflow-hidden border-y border-white/[0.06] bg-navy-900/40"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute -top-32 start-1/4 h-72 w-[32rem] max-w-none rounded-full bg-accent-400/[0.05] blur-3xl"
+        />
+        <div className="relative mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
+          <SectionHeading
+            index="07"
+            eyebrow={s.initiativesEyebrow}
+            title={s.initiativesTitle}
+            intro={s.initiativesIntro}
+          />
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {dict.initiatives.map((ch, i) => (
+              <Reveal key={ch.name} delay={i * 110} variant="drop" className="h-full">
+                <article
+                  className={`card group relative flex h-full flex-col overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift sm:p-8 ${
+                    ch.href
+                      ? "hover:border-accent-400/30"
+                      : "border-dashed opacity-90 hover:border-white/25"
+                  }`}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent-400 to-transparent transition-transform duration-500 group-hover:scale-x-100 rtl:origin-right"
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${
+                        ch.href
+                          ? "border-accent-400/40 bg-accent-400/10 text-accent-300"
+                          : "border-white/15 bg-white/[0.04] text-muted"
+                      }`}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="ms-0.5 h-4 w-4 fill-current rtl:-scale-x-100"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5.5v13l11-6.5z" />
+                      </svg>
+                    </span>
+                    <ul className="flex flex-wrap gap-1.5">
+                      {ch.chips.map((chip) => (
+                        <li key={chip} className="badge">
+                          {chip}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <h3 className="mt-6 break-words font-display text-2xl font-bold leading-snug tracking-tight text-white">
+                    {ch.name}
+                  </h3>
+                  <p className="mt-1.5 text-sm font-semibold text-accent-300">
+                    <span dir="ltr" className="inline-block">
+                      {ch.handle}
+                    </span>
+                  </p>
+                  <p className="mt-3 leading-relaxed text-slate-300">{ch.body}</p>
+                  <p className="mt-4 font-mono text-[11px] font-semibold uppercase leading-relaxed tracking-wider text-faint">
+                    {ch.meta}
+                  </p>
+                  {ch.note ? <p className="mt-3 text-xs leading-relaxed text-faint">{ch.note}</p> : null}
+                  {ch.href ? (
+                    <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-7">
+                      <a
+                        href={ch.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-secondary px-5 py-2.5 text-sm"
+                      >
+                        {ch.cta} <span aria-hidden="true">↗</span>
+                      </a>
+                      {ch.extraHref ? (
+                        <a
+                          href={ch.extraHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-sm font-semibold text-accent-300 underline decoration-accent-400/40 underline-offset-4 transition-colors hover:text-accent-400 hover:decoration-accent-400"
+                        >
+                          {ch.extraCta} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ---------- Contact ---------- */}
-      <section id="contact" className="mx-auto max-w-site scroll-mt-28 px-5 pb-20 sm:px-8 sm:pb-28">
+      <section id="contact" className="mx-auto max-w-site scroll-mt-28 px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28">
         <Reveal variant="drop">
           <div className="relative overflow-hidden rounded-3xl border border-accent-400/20 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 shadow-lift sm:p-12 lg:p-16">
             <div

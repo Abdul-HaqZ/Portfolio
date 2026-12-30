@@ -14,11 +14,12 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
     { id: "projects", href: `/${locale}#projects`, label: dict.ui.nav.projects },
     { id: "building", href: `/${locale}#building`, label: dict.ui.nav.building },
     { id: "experience", href: `/${locale}#experience`, label: dict.ui.nav.experience },
+    { id: "initiatives", href: `/${locale}#initiatives`, label: dict.ui.nav.initiatives },
     { id: "contact", href: `/${locale}#contact`, label: dict.ui.nav.contact },
   ];
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-navy-950/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-site items-center justify-between gap-3 px-5 py-3 sm:px-8">
+      <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-3 px-5 py-3 sm:px-8">
         <Link
           href={`/${locale}`}
           className="group flex min-w-0 items-center gap-2.5"
@@ -38,10 +39,10 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
         </Link>
 
         {/* Desktop nav */}
-        <nav aria-label="Primary" className="hidden min-w-0 lg:block">
+        <nav aria-label="Primary" className="hidden min-w-0 min-[1400px]:block">
           <NavLinks items={nav} />
         </nav>
-        <div className="hidden shrink-0 items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 min-[1400px]:flex">
           <LanguageSwitcher current={locale} label={dict.ui.language} />
           <a
             href={site.github}
@@ -60,7 +61,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           aria-controls="mobile-menu"
           aria-label={dict.ui.menu}
           onClick={() => setOpen((v) => !v)}
-          className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-sm font-semibold text-slate-100 transition-colors hover:border-accent-400/60 hover:text-white lg:hidden"
+          className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-sm font-semibold text-slate-100 transition-colors hover:border-accent-400/60 hover:text-white min-[1400px]:hidden"
         >
           <span aria-hidden="true" className="flex flex-col gap-[5px]">
             <span
@@ -79,7 +80,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
 
       {/* Mobile panel: full nav + languages, nothing cut off */}
       {open ? (
-        <div id="mobile-menu" className="border-t border-white/[0.07] lg:hidden">
+        <div id="mobile-menu" className="border-t border-white/[0.07] min-[1400px]:hidden">
           <div className="mx-auto max-w-site px-5 py-4 sm:px-8">
             <nav aria-label="Primary">
               <NavLinks items={nav} variant="mobile" onNavigate={() => setOpen(false)} />
