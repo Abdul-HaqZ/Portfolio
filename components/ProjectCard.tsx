@@ -92,7 +92,7 @@ export function CardActions({
 }: {
   project: Project;
   locale: Locale;
-  labels: { liveDemo: string; viewCode: string; caseStudy: string };
+  labels: { liveDemo: string; liveSite: string; viewCode: string; caseStudy: string };
 }) {
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
@@ -103,7 +103,7 @@ export function CardActions({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 rounded-full bg-accent-400 px-4 py-2 text-[13px] font-semibold text-navy-950 transition-all duration-300 hover:bg-accent-300 hover:shadow-glow"
         >
-          {labels.liveDemo}
+          {project.status === "flagship" ? labels.liveDemo : labels.liveSite}
           <span aria-hidden="true">↗</span>
         </a>
       )}

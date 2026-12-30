@@ -108,7 +108,7 @@ export default async function ProjectPage({
               rel="noopener noreferrer"
               className="btn-primary"
             >
-              {dict.ui.liveDemo}
+              {project.status === "flagship" ? dict.ui.liveDemo : dict.ui.liveSite}
               <span aria-hidden="true">↗</span>
             </a>
           )}
@@ -128,14 +128,14 @@ export default async function ProjectPage({
                   src={project.screenshot.src}
                   alt={project.screenshot.alt}
                   width={1440}
-                  height={1100}
+                  height={1000}
                   className="w-full"
                   sizes="(max-width: 768px) 100vw, 1248px"
                   priority
                 />
               </div>
               <figcaption className="border-t border-white/[0.07] px-5 py-3.5 text-sm text-muted">
-                {project.name} {d.screenshotCaption}
+                {project.name} {project.status === "flagship" ? d.screenshotCaption : d.liveCaption}
               </figcaption>
             </figure>
           </Reveal>
@@ -166,7 +166,7 @@ export default async function ProjectPage({
             </div>
             <p className="mt-4 flex items-center gap-2 text-sm text-faint">
               <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400" />
-              {d.evidenceNote}
+              {project.status === "flagship" ? d.evidenceNote : d.evidenceNoteLive}
             </p>
           </section>
         </Reveal>
@@ -226,7 +226,7 @@ export default async function ProjectPage({
               rel="noopener noreferrer"
               className="btn-primary px-7 py-3.5"
             >
-              {dict.ui.liveDemo}
+              {project.status === "flagship" ? dict.ui.liveDemo : dict.ui.liveSite}
               <span aria-hidden="true">↗</span>
             </a>
           )}

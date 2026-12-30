@@ -15,7 +15,7 @@ export default function HeroCards({
   labels,
 }: {
   projects: Project[];
-  labels: { swipe: string; next: string; prev: string; openWork: string; liveDemo: string };
+  labels: { swipe: string; next: string; prev: string; openWork: string; liveDemo: string; liveSite: string };
 }) {
   const [active, setActive] = useState(0);
   const [drag, setDrag] = useState(0);
@@ -175,7 +175,7 @@ export default function HeroCards({
                           onClick={(e) => e.stopPropagation()}
                           className="btn-primary mt-4 px-5 py-2.5 text-sm"
                         >
-                          {labels.liveDemo} <span aria-hidden="true">↗</span>
+                          {p.status === "flagship" ? labels.liveDemo : labels.liveSite} <span aria-hidden="true">↗</span>
                         </a>
                       ) : null}
                     </div>

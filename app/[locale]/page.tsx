@@ -117,7 +117,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <HeroCards
             projects={dict.projects.filter((pr) =>
-              ["belegpilot", "anfragepilot", "modern-rice-mills", "rana-japan-international", "medmappk"].includes(pr.slug),
+              ["belegpilot", "anfragepilot", "evolvemyco", "modern-rice-mills", "rana-japan-international", "medmappk"].includes(pr.slug),
             )}
             labels={{
               swipe: dict.ui.swipeCards,
@@ -125,6 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               prev: dict.ui.prevCard,
               openWork: dict.ui.openWork,
               liveDemo: dict.ui.liveDemo,
+              liveSite: dict.ui.liveSite,
             }}
           />
           </div>
@@ -215,6 +216,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               labels={{
                 filters: s.filters,
                 liveDemo: dict.ui.liveDemo,
+              liveSite: dict.ui.liveSite,
                 viewCode: dict.ui.viewCode,
                 caseStudy: dict.ui.caseStudy,
                 stackLabel: dict.ui.stackLabel,

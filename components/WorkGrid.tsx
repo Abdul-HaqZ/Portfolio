@@ -14,6 +14,7 @@ const CATEGORIES: Record<string, Category[]> = {
   anfragepilot: ["ai", "web"],
   "ai-puzzle-solver": ["ai", "web"],
   "weather-dashboard-chatbot": ["ai", "web"],
+  evolvemyco: ["client", "web"],
   "modern-rice-mills": ["client", "web"],
   "rana-japan-international": ["client", "web"],
   medmappk: ["mobile"],
@@ -32,6 +33,7 @@ export default function WorkGrid({
   labels: {
     filters: Dictionary["sections"]["filters"];
     liveDemo: string;
+    liveSite: string;
     viewCode: string;
     caseStudy: string;
     stackLabel: string;
