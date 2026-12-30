@@ -16,7 +16,7 @@ export interface ThemeLabels {
   auto: string;
 }
 
-const OPTIONS: ThemeChoice[] = ["auto", "day", "mid", "night"];
+const OPTIONS: ThemeChoice[] = ["mid", "day", "night", "auto"];
 
 function Icon({ choice }: { choice: ThemeChoice }) {
   const common = "h-4 w-4 shrink-0";
@@ -49,8 +49,10 @@ function Icon({ choice }: { choice: ThemeChoice }) {
 }
 
 /**
- * Theme chooser for the top bar. Auto (default) follows local time of
- * day with a gradually interpolated palette, refreshed every minute.
+ * Theme chooser for the top bar. Mid is the default for first-time
+ * visitors; Day/Night are manual overrides and Auto follows local time
+ * of day with a gradually interpolated palette, refreshed every minute.
+ * A stored choice is always respected.
  */
 export default function ThemeSwitcher({
   labels,
@@ -59,7 +61,7 @@ export default function ThemeSwitcher({
   labels: ThemeLabels;
   variant?: "bar" | "menu";
 }) {
-  const [choice, setChoice] = useState<ThemeChoice>("auto");
+  const [choice, setChoice] = useState<ThemeChoice>("mid");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 

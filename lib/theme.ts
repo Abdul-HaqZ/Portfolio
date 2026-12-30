@@ -1,10 +1,12 @@
 /**
  * Theme engine.
  *
- * Manual choices: "day" | "mid" | "night" — fixed palettes in globals.css
- * under [data-theme]. "auto" (the default) interpolates the same CSS
+ * Manual choices: "mid" (the default for first-time visitors) | "day" |
+ * "night" — fixed palettes in globals.css under [data-theme]. "auto"
+ * remains available in the chooser and interpolates the same CSS
  * variables by local time of day, updated every minute: night → morning
- * light → midday → afternoon → dusk → night, little by little.
+ * light → midday → afternoon → dusk → night, little by little. A stored
+ * choice always wins over the Mid default.
  *
  * Contrast safety: background/accent channels interpolate smoothly, but
  * text channels flip on a steep curve near the light/dark crossing, so
@@ -12,7 +14,8 @@
  * hours 6, 9, 13, 17, 19, 22.
  */
 
-export type ThemeChoice = "auto" | "day" | "mid" | "night";
+export type ThemeChoice = "mid" | "day" | "night" | "auto";
+export const DEFAULT_THEME_CHOICE: ThemeChoice = "mid";
 export const THEME_STORAGE_KEY = "theme-choice";
 
 type Channels = [number, number, number];
@@ -161,7 +164,7 @@ export function storedThemeChoice(): ThemeChoice {
   } catch {
     /* storage unavailable */
   }
-  return "auto";
+  return DEFAULT_THEME_CHOICE;
 }
 
 /**
@@ -171,7 +174,8 @@ export function storedThemeChoice(): ThemeChoice {
 export const themeInitScript = `(function(){try{
 var K=${JSON.stringify(AUTO_KEYFRAMES.map((k) => ({ h: k.hour, f: k.flip ?? null, p: k.palette })))};
 var T={"slate-100":1,"slate-200":1,"slate-300":1,"slate-500":1,"white":1,"muted":1,"faint":1,"line":1,"grid":1};
-var c=localStorage.getItem("${THEME_STORAGE_KEY}")||"auto";
+var c=localStorage.getItem("${THEME_STORAGE_KEY}");
+if(c!=="day"&&c!=="mid"&&c!=="night"&&c!=="auto")c="${DEFAULT_THEME_CHOICE}";
 var r=document.documentElement;r.dataset.themeChoice=c;
 if(c!=="auto"){r.dataset.theme=c;r.style.colorScheme=c==="day"?"light":"dark";return;}
 var n=new Date(),h=n.getHours()+n.getMinutes()/60,i=0;
@@ -188,4 +192,4 @@ r.dataset.theme=light?"day":(h>=16.5&&h<21?"mid":"night");
 r.style.colorScheme=light?"light":"dark";
 r.style.setProperty("--cursor-dot",light?"${CURSOR_LIGHT}":"${CURSOR_DARK}");
 r.style.setProperty("--cursor-blend",light?"multiply":"screen");
-}catch(e){document.documentElement.dataset.theme="night";}})();`;
+}catch(e){document.documentElement.dataset.theme="${DEFAULT_THEME_CHOICE}";}})();`;

@@ -11,7 +11,7 @@ import { themeInitScript } from "@/lib/theme";
 import "../globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#05080F",
+  themeColor: "#181F30",
   colorScheme: "dark",
 };
 
@@ -107,7 +107,7 @@ export default async function LocaleLayout({
   const dir = rtlLocales.includes(locale) ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir} data-theme="night" suppressHydrationWarning>
+    <html lang={locale} dir={dir} data-theme="mid" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
